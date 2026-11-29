@@ -21,7 +21,7 @@ Homebrew 官方从 macOS 26 起不再为 Intel 构建 bottle。实测 core tap �
 显式例外：
 - `opencode` / `ripgrep`：双架构公式（仍强制 `macos: :tahoe`；Intel 走本源 GHCR 瓶，Apple Silicon 走上游直链或源码构建）。
 - `afm`：仅 Apple Silicon（`depends_on arch: :arm64`）的自有输入法 cask（Intel 机直接拒绝安装）。
-- universal / 双架构 cask（`amd`、`brewui`、`doubao-ime`、`heliport`、`konsole`、`macos-tskmgr`、`palera1n`、`qwen-ime`、`winstart`、`zcode`）：同时支持 Intel 与 Apple Silicon。
+- universal / 双架构 cask（`aida67`、`amd`、`brewui`、`doubao-ime`、`heliport`、`konsole`、`macos-tskmgr`、`palera1n`、`qwen-ime`、`winstart`、`zcode`）：同时支持 Intel 与 Apple Silicon。
 
 ## 安装
 
@@ -50,7 +50,7 @@ brew install --cask bemly/tahoe/antigravity
 
 ## 收录的软件
 
-> 共收录 **154 个公式**（62 个预编译直引 + 92 个源码代编译）与 **26 个 cask**。
+> 共收录 **154 个公式**（62 个预编译直引 + 92 个源码代编译）与 **27 个 cask**。
 
 ### CLI 与开发工具 — 预编译直引公式（62 个）
 
@@ -172,11 +172,12 @@ brew install --cask bemly/tahoe/antigravity
   `abseil`、`bdw-gc`、`bison`、`brotli`、`c-ares`、`dynet`、`eigen@3`、`gettext`、`glib`、`gmp`、`gnu-sed`、`gnutls`、`guile`、`icu4c@78`、`jemalloc`、`json-c`、`libassuan`、`libev`、`libgcrypt`、`libgpg-error`、`libidn2`、`libksba`、`libnghttp2`、`libpng`、`libpsl`、`libssh`、`libssh2`、`libtasn1`、`libunistring`、`libusb`、`libyaml`、`lz4`、`lzo`、`mpdecimal`、`ncurses`、`nettle`、`npth`、`openssl@3`、`openssl@4`、`p11-kit`、`pcre2`、`pinentry`、`pixman`、`pkgconf`、`python@3.14`、`readline`、`simdjson`、`snappy`、`spirv-tools`、`sqlite`、`svt-av1`、`vulkan-loader`、`xz`、`zstd`
   *（注：`vulkan-loader` 仅运行时依赖在 core 中拥有 `all` 瓶的 `vulkan-headers`。）*
 
-### 桌面应用与输入法 — Cask（26 个）
+### 桌面应用与输入法 — Cask（27 个）
 
 | Cask | 架构 | 说明 |
 | --- | --- | --- |
 | `afm` | arm64 | AFM 拼音输入法（仅 Apple Silicon 的自有软件例外）；装进 `~/Library/Input Methods` 并自动启用输入源；锁定版本 |
+| `aida67` | universal | 硬件诊断、传感器监控与性能测试 app；从 GitHub Release 镜像；版本跟随上游 release tag |
 | `amd` | universal | 自有歌词汉化下载器 + `obcli` 命令行；镜像到本仓 Release；锁定版本 |
 | `antigravity` | Intel | Google Antigravity 智能体 IDE，**分发的是打补丁后的成品**：解包官方 Intel dmg → 静态改写 `app.asar`（中文汉化 + 补充词典 + 页内 Gemini 伴生挂件 + 禁用自动更新）→ ad-hoc 重签，安装后自动清掉 quarantine；由 `Widgets/antigravity-niang/build.sh` 复现构建；与 core 未打补丁同名 cask 不能共存 |
 | `blender` | Intel | 非官方 Blender Beta Intel 社区构建；动态跟随上游最新 beta，不锁版本；镜像到本仓 Release；与 core 的 `blender` 同 token |

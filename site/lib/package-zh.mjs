@@ -2,6 +2,7 @@ export const packageDescriptionsZh = {
   "aarch64-unknown-linux-gnu": "面向 aarch64 Linux 的 GCC 交叉工具链（Intel 主机）",
   "abseil": "C++ 通用基础库",
   "afm": "AFM 拼音输入法",
+  "aida67": "硬件诊断、传感器监控与性能测试工具",
   "amd": "带中文翻译的歌词下载器",
   "antigravity": "智能体编排平台（中文汉化与页内伴生挂件）",
   "antigravity-cli": "Google Antigravity 命令行智能体",
