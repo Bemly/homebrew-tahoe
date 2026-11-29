@@ -6,6 +6,12 @@ class Confuse < Formula
   license "ISC"
   compatibility_version 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "631d4b52b1830e192bc10aa57c731f8839774dd43a3277def48f31d79985c55e"
+    sha256 tahoe: "beb70a0a5cc7749d56ab853af0e26e4c7509b2cc85550876743083daf92f6102"
+  end
+
   depends_on arch: :x86_64
   depends_on "bemly/tahoe/pkgconf" => :build
   depends_on macos: :tahoe
