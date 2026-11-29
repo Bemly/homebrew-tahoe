@@ -1,14 +1,14 @@
 class AntigravityCli < Formula
   desc "Google Antigravity command-line agent (official Intel macOS binary)"
   homepage "https://antigravity.google/cli"
-  url "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.19-4821414830800896/darwin-x64/cli_mac_x64.tar.gz"
-  version "1.5.19"
-  sha256 "a8507272963d5a93f18bede59f6ba1efc29f6978a193a4ee5c9ad39a247b993e"
+  url "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.20-6722198040346624/darwin-x64/cli_mac_x64.tar.gz"
+  version "1.5.20"
+  sha256 "57f24d7068cf49f023759a3f930cd9aabc40e973b754d300d2a7191bbec1e13a"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "1e890fdc9aea20769c3d778ace788b0a662dbc09fb41e73f0d064d2e8e7d8e29"
-    sha256 cellar: :any_skip_relocation, tahoe: "3ec14e2a05ec0411e29d2deace438db486eafc3d35faefe1d9ed2ad3964c6a6d"
+    manifest_sha256 "5ed5eea0744e5b2245bfcb3216cd11d5fe63a634c4f76048fa280a0046f15e35"
+    sha256 cellar: :any_skip_relocation, tahoe: "9701f5d2bf0416b9001c8938c840aa28662c1777d974d6679b088639d8b51f6b"
   end
 
   depends_on arch: :x86_64
