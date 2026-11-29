@@ -6,6 +6,12 @@ class Libftdi < Formula
   license "LGPL-2.1-only"
   compatibility_version 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "79ffae97a0694df19452a6c60ddce98f5eeefa706356f66442f12da77f4ff1cf"
+    sha256 cellar: :any, tahoe: "5e56fe933aa05ed7d54da9dcf905316c73225339d0b95db7d1cffd25da9b1f8f"
+  end
+
   depends_on arch: :x86_64
   depends_on "bemly/tahoe/boost@1.85" => :no_linkage
   depends_on "bemly/tahoe/cmake" => :build
