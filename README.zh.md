@@ -50,9 +50,9 @@ brew install --cask bemly/tahoe/antigravity
 
 ## 收录的软件
 
-> 共收录 **154 个公式**（62 个预编译直引 + 92 个源码代编译）与 **27 个 cask**。
+> 共收录 **160 个公式**（64 个预编译直引 + 96 个源码代编译）与 **27 个 cask**。
 
-### CLI 与开发工具 — 预编译直引公式（62 个）
+### CLI 与开发工具 — 预编译直引公式（64 个）
 
 | 软件 | 说明 |
 | --- | --- |
@@ -89,6 +89,7 @@ brew install --cask bemly/tahoe/antigravity
 | `lima` | macOS 上的 Linux 虚拟机工具（`limactl`/`lima` 等），取官方 `lima-<ver>-Darwin-x86_64.tar.gz` 预编译包并生成补全；与 core 同名 |
 | `llvm` | 编译器基础设施，上游 19.1.7 Intel 预编译 pinned（后续版本仅 ARM64；23.x 源码编译超 6 小时 CI 上限）；thin x86_64，零依赖，keg-only；bindgen 用 `LIBCLANG_PATH` 指过去即用 |
 | `llvm-mingw` | LLVM/Clang 的 mingw-w64 交叉工具链（Intel host → Windows），版本跟 GitHub release |
+| `libjlinkarm` | SEGGER J-Link ARM SDK 库，取官方签名且公证的 Intel pkg（POST 接受下载条款）；只装 `@rpath` dylib；专有许可；自动检查升级 |
 | `mufetch` | 系统信息工具，取 release 的 `mufetch_darwin_x86_64.tar.gz` |
 | `nasm` | 官方 NASM 3.02 macOS universal 预编译包（thin x86_64，含 `nasm`/`ndisasm`）；`svt-av1` 构建依赖；与 core 同名 |
 | `ninja` | 小而快的构建系统，上游 universal 包（Intel 切片） |
@@ -110,6 +111,7 @@ brew install --cask bemly/tahoe/antigravity
 | `sevenzip` | 官方 7-Zip 26.06 Intel 预编译（`7zz`）；是 `binwalk`、`nzbget` 的运行时依赖及 `jpeg-turbo` 的构建依赖；与 core 同名 |
 | `sst` | SST 开发框架，取 `anomalyco/homebrew-tap` 的 Intel 段（`sst-mac-x86_64.tar.gz`） |
 | `starship` | 跨 Shell 提示符工具，取官方 x86_64 预编译包（`starship-x86_64-apple-darwin.tar.gz`）并生成补全；与 core 同名 |
+| `swig` | C/C++ 脚本接口生成器，取 PyPI universal2 macOS wheel（thin x86_64 后 ad-hoc 重签）；版本跟 PyPI JSON；`libftdi` 构建依赖 |
 | `swift` | 官方 Swift macOS `.pkg` 重打包，只暴露 `swift`/`swiftc`（不污染其它工具链）；版本跟 swift.org |
 | `torpedo` | `sst/torpedo` VPC 数据库访问工具，取 `anomalyco/homebrew-tap` 的 Intel 段（`torpedo-mac-x86_64.tar.gz`） |
 | `x86_64-unknown-linux-gnu` | 面向 x86_64 Linux 的 GCC 交叉工具链（Intel host 预编译，thin x86_64）；运行时依赖走本源 `guile`、`python@3.14`、`bdw-gc`、`xz`、`zstd` |
@@ -119,7 +121,7 @@ brew install --cask bemly/tahoe/antigravity
 | `z3` | 高性能定理证明器，官方 macOS x64 预编译包（`z3-<ver>-x64-osx-13.3.zip`，零依赖）；与 core 同名 |
 | `zig` | Zig 工具链，官方 `zig-x86_64-macos-<ver>.tar.xz`（Intel host）；与 core 同名 |
 
-### 源码代编译公式（38 个工具与专用栈）
+### 源码代编译公式（39 个工具与专用栈）
 
 在 `macos-26-intel` CI 上从 `homebrew/core` 或上游源码一次性编译出瓶，经 GHCR 分发。
 
@@ -133,6 +135,7 @@ brew install --cask bemly/tahoe/antigravity
 | `capstone` | 反汇编框架（`gettext`），`qemu` 依赖 |
 | `curl3` | 独立 HTTP/3 客户端（含 MASQUE/CONNECT-UDP 的 `--enable-proxy-http3`，core 没开）；改名与 core 的 curl 共存，仅提供 `curl3` 命令 |
 | `dtc` | 设备树编译器（`libyaml`），`qemu` 依赖 |
+| `flashrom` | 闪存芯片识别/读写/擦除工具，使用本源 `libftdi`、`libjaylink`、`libusb`、`openssl@4`；支持 Intel DirectHW |
 | `freeling` | 自然语言分析器套件（分词 / 词性标注 / 命名实体等），解捆自带 dynet/eigen，改用 `boost@1.85`、`dynet`、`icu4c@78`；与 core 同名 |
 | `git` | 分布式版本控制系统（macOS 用 CommonCrypto，依赖 `pcre2`/`gettext`）；与 core 同名 |
 | `gnupg` | GNU Privacy Guard（OpenPGP），使用 `gnutls`、`libusb`、`readline`、`gettext` 与 GnuPG C 库全家桶；与 core 同名 |
@@ -164,12 +167,12 @@ brew install --cask bemly/tahoe/antigravity
 | `wget` | 命令行下载工具（`libidn2`/`libpsl`/`openssl@4`/`gettext`/`libunistring`）；与 core 同名 |
 | `wimlib` | 创建 / 解包 / 修改 WIM 映像的库与 `wimlib-imagex` 工具（macOS 零运行时依赖，`pkgconf` 构建） |
 
-### 运行时依赖层 — 同名接管（54 个源码库）
+### 运行时依赖层 — 同名接管（57 个源码库）
 
 所有运行时基础设施均使用 core 原名，并按 `bemly/tahoe/<name>` 全名引用。这些 token 不能与 `homebrew/core` 共存，必须整栈切换，不能把单个同名库与 Core 版混装。`bison`、`openssl@3`、`readline` 按 core 语义保留 `keg_only`；OpenSSL 3 与 4 继续保持独立 ABI 线。
 
-- **同名接管的运行时依赖（54 个源码库，连同上述 38 个共 92 个源码代编译公式；`boost@1.85` 预编译包亦属同名依赖）**：
-  `abseil`、`bdw-gc`、`bison`、`brotli`、`c-ares`、`dynet`、`eigen@3`、`gettext`、`glib`、`gmp`、`gnu-sed`、`gnutls`、`guile`、`icu4c@78`、`jemalloc`、`json-c`、`libassuan`、`libev`、`libgcrypt`、`libgpg-error`、`libidn2`、`libksba`、`libnghttp2`、`libpng`、`libpsl`、`libssh`、`libssh2`、`libtasn1`、`libunistring`、`libusb`、`libyaml`、`lz4`、`lzo`、`mpdecimal`、`ncurses`、`nettle`、`npth`、`openssl@3`、`openssl@4`、`p11-kit`、`pcre2`、`pinentry`、`pixman`、`pkgconf`、`python@3.14`、`readline`、`simdjson`、`snappy`、`spirv-tools`、`sqlite`、`svt-av1`、`vulkan-loader`、`xz`、`zstd`
+- **同名接管的运行时依赖（57 个源码库，连同上述 39 个共 96 个源码代编译公式；`boost@1.85` 预编译包亦属同名依赖）**：
+  `abseil`、`bdw-gc`、`bison`、`brotli`、`c-ares`、`confuse`、`dynet`、`eigen@3`、`gettext`、`glib`、`gmp`、`gnu-sed`、`gnutls`、`guile`、`icu4c@78`、`jemalloc`、`json-c`、`libassuan`、`libev`、`libftdi`、`libgcrypt`、`libgpg-error`、`libidn2`、`libjaylink`、`libksba`、`libnghttp2`、`libpng`、`libpsl`、`libssh`、`libssh2`、`libtasn1`、`libunistring`、`libusb`、`libyaml`、`lz4`、`lzo`、`mpdecimal`、`ncurses`、`nettle`、`npth`、`openssl@3`、`openssl@4`、`p11-kit`、`pcre2`、`pinentry`、`pixman`、`pkgconf`、`python@3.14`、`readline`、`simdjson`、`snappy`、`spirv-tools`、`sqlite`、`svt-av1`、`vulkan-loader`、`xz`、`zstd`
   *（注：`vulkan-loader` 仅运行时依赖在 core 中拥有 `all` 瓶的 `vulkan-headers`。）*
 
 ### 桌面应用与输入法 — Cask（27 个）
@@ -213,7 +216,7 @@ Homebrew 禁止同时安装来自不同 tap 的同名公式或同 token cask—�
 `aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-gnu`、`llvm-mingw`、`cmd`、
 `deepseek-harness`、`frida-server`、`mufetch`、`sst`、`torpedo` 以及本仓独有 cask）外，
 **凡与 `homebrew/core` 同名的软件都必须先卸载另一方**（`brew uninstall <name>` /
-`brew uninstall --cask <token>`）。54 个同名运行时库也在此列：切换前先卸载依赖它们的 Core 包，
+`brew uninstall --cask <token>`）。57 个同名运行时库也在此列：切换前先卸载依赖它们的 Core 包，
 再安装本仓整栈；`keg_only` 不会消除 `Cellar/<name>` 冲突。
 
 ```bash

@@ -228,10 +228,10 @@ private func run(_ launchPath: String, _ arguments: [String]) -> (status: Int32,
 }
 
 /// GET 文本；-f 使 HTTP >= 400 走非零退出
-func curlText(_ url: String) -> (status: Int32, body: String) {
+func curlText(_ url: String, timeout: Int = 30) -> (status: Int32, body: String) {
     guard let curl = which("curl") else { return (127, "") }
     let (status, out) = run(curl, ["-fsSL", "--retry", "2", "--retry-delay", "3",
-                                   "--max-time", "30", url])
+                                   "--max-time", String(timeout), url])
     return (status, out)
 }
 
@@ -376,17 +376,23 @@ private func pinnedGitCommit(in content: String, repo: String) -> String? {
 }
 
 /// 下载到临时文件（发布包可能几百 MB，走文件不走管道）
-private func curlDownload(_ url: String) -> String? {
+func curlDownload(_ url: String, postData: [String: String]? = nil) -> String? {
     guard let curl = which("curl") else { return nil }
     let dest = FileManager.default.temporaryDirectory
         .appendingPathComponent("updater-\(UUID().uuidString)").path
-    let (status, _) = run(curl, ["-fsSL", "--retry", "2", "--retry-delay", "3",
-                                 "--max-time", "300", "-o", dest, url])
+    var args = ["-fsSL", "--retry", "2", "--retry-delay", "3", "--max-time", "300"]
+    if let postData {
+        for key in postData.keys.sorted() {
+            args += ["--data-urlencode", "\(key)=\(postData[key]!)"]
+        }
+    }
+    args += ["-o", dest, url]
+    let (status, _) = run(curl, args)
     guard status == 0 else { return nil }
     return dest
 }
 
-private func sha256(ofFile path: String) -> String? {
+func sha256(ofFile path: String) -> String? {
     let tool: (path: String, args: [String])?
     if let sha256sum = which("sha256sum") {          // Linux（coreutils）
         tool = (sha256sum, [path])

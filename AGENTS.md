@@ -43,7 +43,7 @@ Homebrew 官方从 macOS 26 起不再构建 `x86_64_tahoe` bottle（core 中为 
 homebrew-tahoe/
 ├── AGENTS.md                          # 本文件：开发约定与索引
 ├── README.md / README.zh.md           # 面向用户的使用说明（英文 / 中文）
-├── Formula/                           # 154 个公式（62 个预编译 + 92 个源码）
+├── Formula/                           # 160 个公式（64 个预编译 + 96 个源码）
 ├── Casks/                             # 27 个 cask（桌面 app / 输入法）
 ├── Patches/                           # glib / libssh2 / libtool / python 补丁
 ├── Widgets/antigravity-niang/         # antigravity 补丁成品构建（挂件源码 + asar 工具 + build.sh）
@@ -51,7 +51,7 @@ homebrew-tahoe/
 ├── audit_exceptions/                  # 装后 audit 豁免（mismatched_binary_allowlist.json）
 ├── updater/
 │   ├── UpdaterCore.swift              # 检查器共享核心（版本来源 / 比对 / 改写 / 输出协议）
-│   └── <name>.swift                   # 169 个检查器入口，与 Formula|Casks 一一同名
+│   └── <name>.swift                   # 175 个检查器入口，与 Formula|Casks 一一同名
 └── .github/workflows/
     ├── watch-updates.yml              # 每日自动 + 手动触发的批量版本 watcher（ubuntu-latest + Swift）
     ├── bottle.yml                     # 手动触发的制瓶 + 推 GHCR（macos-26-intel）
@@ -103,7 +103,7 @@ end
 
 ## 6. 当前收录
 
-> **154 个公式（62 个预编译直引 + 92 个源码包）**，`updater/` 共 169 个检查器（另有 `UpdaterCore.swift`）。
+> **160 个公式（64 个预编译直引 + 96 个源码包）**，`updater/` 共 175 个检查器（另有 `UpdaterCore.swift`）。
 
 ### 6.1 预编译直引（上游 macOS Intel 包）
 
@@ -142,6 +142,7 @@ end
 | `lima` | 2.3.0 | GitHub `lima-<ver>-Darwin-x86_64.tar.gz` | 官方预编译全套 bin/libexec/share；github 流 + `SHA256SUMS`；与 core 同名 |
 | `llvm` | 19.1.7 | GitHub `LLVM-19.1.7-macOS-X64.tar.xz` | pinned（20+ 仅 ARM64）；keg-only；`LIBCLANG_PATH` |
 | `llvm-mingw` | 20261117 | mstorsjo/llvm-mingw 预编译 | Intel host 交叉到 Windows；github 流 |
+| `libjlinkarm` | 9.98 | SEGGER 官方 `JLink_MacOSX.pkg`（Intel） | POST 接受下载条款；验签/公证；只装 `libjlinkarm` dylib 并改 `@rpath`；专有许可；customRelease 自动升级 |
 | `mufetch` | 0.1.1 | GitHub `mufetch_darwin_x86_64.tar.gz` | tar 无顶层目录；sha 走 checksums.txt |
 | `nasm` | 3.02 | 官方 `nasm-<ver>-macosx.zip` | universal 预编译 thin x86_64；SVT-AV1 构建依赖；customRelease；与 core 同名 |
 | `ninja` | 1.13.2 | GitHub `ninja-mac.zip` | universal；core 有瓶仍镜像 |
@@ -163,6 +164,7 @@ end
 | `sevenzip` | 26.06 | ip7z GitHub `7z2606-mac-x64.tar.xz` | 官方 Intel 预编译；由 `binwalk`、`nzbget`、`jpeg-turbo` 闭环引用；与 core 同名 |
 | `sst` | 4.17.2 | anomalyco raw（Intel 段） | `sst version` 取版本 |
 | `starship` | 1.27.0 | GitHub `starship-x86_64-apple-darwin.tar.gz` | 单二进制 + 生成补全；github 流；与 core 同名 |
+| `swig` | 4.5.1 | PyPI `swig-4.5.1-py3-none-macosx_10_9_universal2.whl` | 第三方 universal2 wheel，thin x86_64 后 ad-hoc 重签；customRelease 跟 PyPI JSON；libftdi 构建依赖 |
 | `swift` | 6.4.2 | swift.org 官方 `swift-<ver>-RELEASE-osx.pkg` | 重打包只暴露 `swift`/`swiftc`；customRelease |
 | `torpedo` | 0.0.13 | anomalyco raw（Intel 段） | 无版本命令，不做版本自检 |
 | `x86_64-unknown-linux-gnu` | 15.2.0 | messense 预编译（Intel host） | 203MB；`.sha256` sidecar；运行时依赖走本源 `guile`/`python@3.14`/`xz`/`zstd` |
@@ -187,10 +189,12 @@ end
 | `brotli` | 1.2.1 | core 同名接管（源码） | cmake；curl3 依赖 |
 | `c-ares` | 1.34.9 | core 同名接管（源码） | cmake；aria2/nghttp2 依赖 |
 | `capstone` | 5.0.9 | core 拷入（源码） | cmake；gettext；qemu 依赖 |
+| `confuse` | 3.4 | core 同名接管（源码） | autotools；libftdi 依赖 |
 | `curl3` | 8.23.0 | core 拷入（源码） | 改名 + `--enable-proxy-http3`；纯客户端；`brotli`/`libpsl`/`libssh2`/`libidn2`/`openssl@4`/`zstd` |
 | `dtc` | 1.8.1 | core 拷入（源码） | meson；依赖 `libyaml`；qemu 依赖 |
 | `dynet` | 2.1.2 | core 同名接管（源码） | cmake；`eigen@3` 依赖；freeling 依赖；`revision` 与 core 同步；上游 2020 停更 |
 | `eigen@3` | 3.4.1 | core 同名接管（源码） | cmake；`keg_only :versioned_formula`；`dynet` 依赖 |
+| `flashrom` | 1.8.0 | core 拷入（源码） | meson；libftdi/libjaylink/libusb/openssl@4；Intel DirectHW |
 | `freeling` | 4.2.1 | core 同名接管（源码） | cmake；解捆自带 dynet/eigen；依赖本 tap `boost@1.85`/`icu4c@78`/`dynet`；`revision` 与 core 同步 |
 | `gettext` | 1.0 | core 同名接管（源码） | autotools；libintl/libasprintf；依赖本 tap `json-c`/`libunistring` |
 | `git` | 2.56.1 | core 拷入（源码） | make；`pcre2`/`gettext`（macOS 用 CommonCrypto，`openssl@4` 仅在 `on_linux`）；与 core 同名 |
@@ -208,11 +212,13 @@ end
 | `ldid` | 2.1.5 | core 拷入（源码） | Mach-O 签名工具；依赖本仓 `libplist`/openssl@3；上游停更，锁定版本 |
 | `libassuan` | 3.0.2 | core 同名接管（源码） | autotools；`gnupg`/`pinentry` 依赖；依赖 `libgpg-error` |
 | `libev` | 4.33 | core 同名接管（源码） | autotools；nghttp2 依赖 |
+| `libftdi` | 1.5 | core 同名接管（源码） | CMake + Core 补丁；boost@1.85/confuse/libusb；swig 构建 |
 | `libgcrypt` | 1.12.4 | core 同名接管（源码） | autotools；`gnupg` 依赖；依赖 `libgpg-error` |
 | `libgpg-error` | 1.61 | core 同名接管（源码） | autotools；GnuPG 全家桶基础库；依赖 `gettext` |
 | `libidn2` | 2.3.8 | core 同名接管（源码） | autotools；curl3/gnutls/libpsl/wget 依赖 |
 | `libimobiledevice` | 1.4.0 | core 拷入（源码） | idevice 栈主包；30+ 工具；全部依赖自瓶化 |
 | `libimobiledevice-glue` | 1.3.3 | core 拷入（源码） | 依赖 `libplist` |
+| `libjaylink` | 0.5.0 | core 同名接管（源码） | meson；libusb；flashrom J-Link 依赖 |
 | `libksba` | 1.9.1 | core 同名接管（源码） | autotools；`gnupg` 依赖；依赖 `libgpg-error` |
 | `libnghttp2` | 1.71.0 | core 同名接管（源码） | lib-only；curl3/nghttp2 依赖 |
 | `libnghttp3` | 1.19.0 | core 拷入（源码） | cmake；curl3 依赖 |
@@ -271,11 +277,11 @@ end
 
 ### 6.3 同名接管与 Core 共存边界
 
-本仓的 54 个源码运行时依赖统一使用 core 原名并写全名 `bemly/tahoe/<name>`，不再保留 `fork-*` 层。Homebrew 禁止跨 tap 同时安装同名公式：Core 仍有大量反向依赖，因此用户必须从 Core 整栈切换到本 tap，不能把单个同名库与 Core 版混装。
+本仓的 57 个源码运行时依赖统一使用 core 原名并写全名 `bemly/tahoe/<name>`，不再保留 `fork-*` 层。Homebrew 禁止跨 tap 同时安装同名公式：Core 仍有大量反向依赖，因此用户必须从 Core 整栈切换到本 tap，不能把单个同名库与 Core 版混装。
 
 `bison`、`openssl@3`、`readline` 按 core 语义保留 `keg_only`；`openssl@3` 与 `openssl@4` 是不同 ABI 线，禁止互换或合并。所有同名依赖仍走 brew JSON 全量流，版本耦合补丁（如 readline）继续走 `manualSyncReason`。
 
-### 6.4 cask（26 个，桌面 app / 输入法）
+### 6.4 cask（27 个，桌面 app / 输入法）
 
 cask 无 bottle 机制：watcher 检测到新版后下载发布包、上传本仓 GitHub Release、改写 `Casks/<name>.rb`，**不触发 `bottle.yml`**。
 

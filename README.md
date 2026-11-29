@@ -61,9 +61,9 @@ brew install --cask bemly/tahoe/antigravity
 
 ## Packages
 
-> Total: **154 formulae** (62 prebuilt + 92 source-built) and **27 casks**.
+> Total: **160 formulae** (64 prebuilt + 96 source-built) and **27 casks**.
 
-### CLI & Developer Tools — Prebuilt Formulae (62)
+### CLI & Developer Tools — Prebuilt Formulae (64)
 
 | Package | Notes |
 | --- | --- |
@@ -100,6 +100,7 @@ brew install --cask bemly/tahoe/antigravity
 | `lima` | Linux virtual machines (`limactl`/`lima` and friends), official `lima-<ver>-Darwin-x86_64.tar.gz` prebuilt with generated completions; same-name conflict with core |
 | `llvm` | Compiler infrastructure, upstream 19.1.7 Intel macOS prebuilt pinned (later releases are ARM64-only; building 23.x from source exceeds the 6h CI limit); thin x86_64, zero deps, keg-only; point bindgen at it via `LIBCLANG_PATH` |
 | `llvm-mingw` | LLVM/Clang-based mingw-w64 cross toolchain (Intel host → Windows), version tracked from GitHub releases |
+| `libjlinkarm` | SEGGER J-Link ARM SDK library from the official signed/notarized Intel pkg (POST accepts download terms); `@rpath` dylib only; proprietary license; automatically tracked |
 | `mufetch` | System info tool, from `mufetch_darwin_x86_64.tar.gz` |
 | `nasm` | Official NASM 3.02 macOS universal package, thinned to x86_64 (`nasm` + `ndisasm`); build dependency of `svt-av1`; same-name conflict with core |
 | `ninja` | Small build system, upstream universal binary (Intel slice) |
@@ -121,6 +122,7 @@ brew install --cask bemly/tahoe/antigravity
 | `sevenzip` | Official 7-Zip 26.06 Intel prebuilt (`7zz`); runtime dependency of `binwalk` and `nzbget`, build dependency of `jpeg-turbo`; same-name conflict with core |
 | `sst` | SST framework, Intel-only slice of `anomalyco/homebrew-tap` (`sst-mac-x86_64.tar.gz`) |
 | `starship` | Cross-shell prompt, official x86_64 prebuilt (`starship-x86_64-apple-darwin.tar.gz`) with generated shell completions; same-name conflict with core |
+| `swig` | C/C++ scripting-interface generator, repackaged from the PyPI universal2 macOS wheel (thin x86_64, re-signed ad-hoc); version tracked from PyPI JSON; build dependency of `libftdi` |
 | `swift` | Official Swift macOS `.pkg` repackaged, exposing only `swift`/`swiftc` (no collisions with other toolchains); tracked from swift.org |
 | `torpedo` | `sst/torpedo` VPC database access tool, Intel-only slice of `anomalyco/homebrew-tap` (`torpedo-mac-x86_64.tar.gz`) |
 | `x86_64-unknown-linux-gnu` | GCC cross toolchain for x86_64 Linux (Intel host prebuilt, thin x86_64); runtime deps use this tap's `guile`, `python@3.14`, `bdw-gc`, `xz`, and `zstd` |
@@ -130,7 +132,7 @@ brew install --cask bemly/tahoe/antigravity
 | `z3` | Theorem prover, official macOS x64 prebuilt (`z3-<ver>-x64-osx-13.3.zip`, zero dependencies); same-name conflict with core |
 | `zig` | Zig toolchain, official `zig-x86_64-macos-<ver>.tar.xz` (Intel host); same-name conflict with core |
 
-### Source-Built User Formulae (38)
+### Source-Built User Formulae (39)
 
 Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources and distributed as GHCR bottles.
 
@@ -144,6 +146,7 @@ Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources an
 | `capstone` | Disassembly framework (`gettext`); bottled dependency of `qemu` |
 | `curl3` | Independent HTTP/3 client with MASQUE/CONNECT-UDP (`--enable-proxy-http3`, core doesn't enable it); renamed to coexist with core's curl, ships the `curl3` command only |
 | `dtc` | Device tree compiler (`libyaml`); bottled dependency of `qemu` |
+| `flashrom` | Flash-chip identification/read/write/erase utility, built with this tap's `libftdi`, `libjaylink`, `libusb`, and `openssl@4`; Intel DirectHW support |
 | `freeling` | Language analysis suite (tokenizing, POS tagging, NER); unbundles bundled dynet/eigen in favor of `boost@1.85`, `dynet`, `icu4c@78`; same-name conflict with core |
 | `git` | Distributed version control system (`pcre2`/`gettext` on macOS with CommonCrypto); same-name conflict with core |
 | `gnupg` | GNU Privacy Guard (OpenPGP), compiled from core sources using `gnutls`, `libusb`, `readline`, `gettext`, and the GnuPG C library stack; same-name conflict with core |
@@ -175,12 +178,12 @@ Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources an
 | `wget` | Internet file retriever (`libidn2`/`libpsl`/`openssl@4`/`gettext`/`libunistring`); same-name conflict with core |
 | `wimlib` | Library and `wimlib-imagex` tools for WIM images (zero macOS runtime dependencies, built with `pkgconf`) |
 
-### Runtime Dependency Layer — Same-Name Takeovers (54 source libraries)
+### Runtime Dependency Layer — Same-Name Takeovers (57 source libraries)
 
 All runtime infrastructure uses its core name and is referenced as `bemly/tahoe/<name>`. These tokens cannot coexist with `homebrew/core`; switch the whole dependency stack rather than mixing individual libraries. `bison`, `openssl@3`, and `readline` remain `keg_only` following core semantics, and OpenSSL 3/4 stay on separate ABI lines.
 
-- **Same-name dependency libraries (54 source-built formulae, totaling 92 source-built formulae with the 38 above; `boost@1.85` prebuilt is also a same-name dependency)**:
-  `abseil`, `bdw-gc`, `bison`, `brotli`, `c-ares`, `dynet`, `eigen@3`, `gettext`, `glib`, `gmp`, `gnu-sed`, `gnutls`, `guile`, `icu4c@78`, `jemalloc`, `json-c`, `libassuan`, `libev`, `libgcrypt`, `libgpg-error`, `libidn2`, `libksba`, `libnghttp2`, `libpng`, `libpsl`, `libssh`, `libssh2`, `libtasn1`, `libunistring`, `libusb`, `libyaml`, `lz4`, `lzo`, `mpdecimal`, `ncurses`, `nettle`, `npth`, `openssl@3`, `openssl@4`, `p11-kit`, `pcre2`, `pinentry`, `pixman`, `pkgconf`, `python@3.14`, `readline`, `simdjson`, `snappy`, `spirv-tools`, `sqlite`, `svt-av1`, `vulkan-loader`, `xz`, `zstd`
+- **Same-name dependency libraries (57 source-built formulae, totaling 96 source-built formulae with the 39 above; `boost@1.85` prebuilt is also a same-name dependency)**:
+  `abseil`, `bdw-gc`, `bison`, `brotli`, `c-ares`, `confuse`, `dynet`, `eigen@3`, `gettext`, `glib`, `gmp`, `gnu-sed`, `gnutls`, `guile`, `icu4c@78`, `jemalloc`, `json-c`, `libassuan`, `libev`, `libftdi`, `libgcrypt`, `libgpg-error`, `libidn2`, `libjaylink`, `libksba`, `libnghttp2`, `libpng`, `libpsl`, `libssh`, `libssh2`, `libtasn1`, `libunistring`, `libusb`, `libyaml`, `lz4`, `lzo`, `mpdecimal`, `ncurses`, `nettle`, `npth`, `openssl@3`, `openssl@4`, `p11-kit`, `pcre2`, `pinentry`, `pixman`, `pkgconf`, `python@3.14`, `readline`, `simdjson`, `snappy`, `spirv-tools`, `sqlite`, `svt-av1`, `vulkan-loader`, `xz`, `zstd`
   *(Note: `vulkan-loader` depends only on `vulkan-headers`, which ships an `all` bottle in `homebrew/core`.)*
 
 ### Desktop Apps & Input Methods — Casks (27)
