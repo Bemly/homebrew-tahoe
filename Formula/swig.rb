@@ -6,6 +6,12 @@ class Swig < Formula
   sha256 "ffdde0c2ca9e35792c4416abb087029d559399aa897d362c2bcb77e80c4efc16"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "54033cc77510aba6c51fb6f1ef9b389a0c98b30f00526cdba92190dbdff80093"
+    sha256 cellar: :any_skip_relocation, tahoe: "1fc6bb7ccdc1406b012d67d3b8ddd99210b0ca17352a8160ac447ec28369353e"
+  end
+
   depends_on arch: :x86_64
   depends_on macos: :tahoe
 
