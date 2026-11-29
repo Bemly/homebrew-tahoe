@@ -5,6 +5,12 @@ class Flashrom < Formula
   sha256 "654c9c61745c250cd3b5ccd0e56fc43ee76980f92a5e078420420639d66975a2"
   license "GPL-2.0-or-later"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "7605be8539cacca44a8dd61db9227ed4c9042dc7e322338e572c2c286788c31d"
+    sha256 cellar: :any, tahoe: "c1170a8ad1c25ac9d895c57f62ae8e0719fa22dcacc38be96395c44dcc8d144c"
+  end
+
   depends_on arch: :x86_64
   depends_on "bemly/tahoe/libftdi"
   depends_on "bemly/tahoe/libjaylink"
