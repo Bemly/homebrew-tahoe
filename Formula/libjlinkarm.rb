@@ -7,6 +7,12 @@ class Libjlinkarm < Formula
   version "9.98"
   sha256 "427244ba28e7129293a40d2ade37fd92f6cade4dcf7837b4d98ce6069e66af50"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "10dbc4095d06025d62d380538ef27dca1e8922932449abe0394847600edee2d5"
+    sha256 cellar: :any, tahoe: "43fdecf7d14716e4eceab0723f6af94bf1b9fbf7f2c62c18cb94a2ba4fac3d7d"
+  end
+
   depends_on arch: :x86_64
   depends_on macos: :tahoe
 
