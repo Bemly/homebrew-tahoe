@@ -6,6 +6,12 @@ class Libjaylink < Formula
   license "GPL-2.0-or-later"
   compatibility_version 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "4fd290b08e1e905fbfee979a5b21d00b1253abafefcf498d07e319b6ad1b2de3"
+    sha256 cellar: :any, tahoe: "531d261b6f565a09585b921a788215807199d0c98438f2dfbd53f85058f9032f"
+  end
+
   depends_on arch: :x86_64
   depends_on "bemly/tahoe/libusb"
   depends_on "bemly/tahoe/meson" => :build
