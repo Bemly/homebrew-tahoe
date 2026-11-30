@@ -3,15 +3,15 @@ class FridaServer < Formula
   homepage "https://frida.re"
   # frida-server 是 frida/frida 发布的裸二进制（macOS 侧只有 .xz 格式，无
   # checksums 清单——sha 由检查器下载实算）。xz 内是单文件、无顶层目录。
-  url "https://github.com/frida/frida/releases/download/17.28.1/frida-server-17.28.1-macos-x86_64.xz"
-  sha256 "43b0fa76927557754c019253aca2a43148fcf44dc9d8dc9ae7b87c6fa4a15d6d"
+  url "https://github.com/frida/frida/releases/download/17.29.0/frida-server-17.29.0-macos-x86_64.xz"
+  sha256 "0cb31656c2bf93c78736c33141f2923b5c8eed60d9a6df3950ceade899fb91ea"
   # 根 COPYING 是 wxWindows Library Licence 3.1（= LGPL-2.1 + 静态链接例外）。
   license "LGPL-2.1-only" => { with: "WxWindows-exception-3.1" }
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "ca4cc173bd5710f20b0e0b3d4d6efd6010bd7c9089c756f8169d9225e92b6346"
-    sha256 cellar: :any_skip_relocation, tahoe: "044582dbf838bd4f49ca98865fdd7ae6e2f5bb929911eb0627f8d8be518c3dfb"
+    manifest_sha256 "3998a22a440603ef26c857d0892f0ace49e696012efd8266ccf2f694388ec3ef"
+    sha256 cellar: :any_skip_relocation, tahoe: "8f57a04db2c24133d31535ee98e1bde5623a5da2b7f0a512c9f498571cd95f1e"
   end
 
   # brew 解 .xz 的 UnpackStrategy::Xz 硬依赖 xz 公式（unpack_strategy/xz.rb
