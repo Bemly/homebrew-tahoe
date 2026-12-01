@@ -1,16 +1,16 @@
 class Mercurial < Formula
   desc "Scalable distributed version control system"
   homepage "https://mercurial-scm.org/"
-  url "https://www.mercurial-scm.org/release/mercurial-7.2.4.tar.gz"
-  mirror "https://files.pythonhosted.org/packages/source/m/mercurial/mercurial-7.2.4.tar.gz"
-  sha256 "85839e0f39e6cb893a88932aa36ef661759f3c5c5de4551ad26bd9df53cb71a2"
+  url "https://www.mercurial-scm.org/release/mercurial-7.2.5.tar.gz"
+  mirror "https://files.pythonhosted.org/packages/source/m/mercurial/mercurial-7.2.5.tar.gz"
+  sha256 "717da551ddd9feb301454cd9a24623122c15d5d1929a55b71afd8ae0c0b9e239"
   license "GPL-2.0-or-later"
   compatibility_version 1
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "ae5f016991f1f13856e4aa17eb5c0d3ad5292d59d98f6efe9a3da96c15e773a5"
-    sha256 tahoe: "3e8b8a35793883a9a289da145c0e094338ae3e7edb5479c7cc2c7ccbd5254003"
+    manifest_sha256 "568863cd4c0cf58c6911e17d7498c6ffdf9d824cd4947fec148230acb25aacf3"
+    sha256 tahoe: "3bf333b584edca5d886d7571ac84b36f3f583a9727da87582c975237fa1014e0"
   end
 
   depends_on arch: :x86_64
