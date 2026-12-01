@@ -1,16 +1,17 @@
 class Node < Formula
   desc "JavaScript runtime built on V8 (Intel x86_64 for macOS Tahoe)"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v26.13.1/node-v26.13.1-darwin-x64.tar.gz"
+  url "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-x64.tar.gz"
   # brew 从 URL 尾部 darwin-x64.tar.gz 只能扫出 "64"，与真实版本不符，
   # 必须显式声明（audit 仅在声明与扫描值相同时才判冗余）
-  version "26.13.1"
-  sha256 "82bb96078a24ca50b9c9a38f2379e6be6d87171fcd400fc14c8934b3bce96e2f"
+  version "26.14.0"
+  sha256 "beb83702da2b17cef03a9b714ece776ccdc4cc424c21d6403e4f5d12d9a74ce8"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any_skip_relocation, tahoe: "ec5e82ab681d416b7229470250def1ddc9137842adaece43c3290b35de1f07c4"
+    manifest_sha256 "a0287f82b78cb24a84f6e0f61caeb0a62c346953681f0fa569db6591e44e13d1"
+    sha256 cellar: :any_skip_relocation, tahoe: "be36e3e91bfec272dcc4b954b67d8d29cfddd41e0d247b20f0d725c88c2ff1bc"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
