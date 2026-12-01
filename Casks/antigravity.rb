@@ -2,8 +2,8 @@ cask "antigravity" do
   # 版本形态：<宿主版本>-<宿主构建号>-cn<补丁序号>。补丁序号由
   # Widgets/antigravity-niang/build.sh 的 --revision 决定，宿主升版时回到 1；
   # 同一宿主版本重打补丁时人工提到 cn2 并同步改这里的 version/sha256。
-  version "2.35.2-4585983447007232-cn1"
-  sha256 "4e3ae476c46f34644b79129b91c1d2a39d0203539e72cc4c02c007c439ad11bb"
+  version "2.37.0-6712985268387840-cn1"
+  sha256 "414d21e7d41b51ebe48213848799ba0a22f8e4b74c145f9a298064e955e6a053"
 
   # 本包是「打过补丁的成品整包」，不是上游直引：官方 darwin-x64 dmg 解包后
   # 静态改写 app.asar（注入中文汉化 + 页内 Gemini 伴生挂件 + 禁用自更新）再 ad-hoc
