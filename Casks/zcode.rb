@@ -1,7 +1,7 @@
 cask "zcode" do
   arch arm: "arm64", intel: "x64"
 
-  version "4.0.0"
+  version "4.1.2"
   # 上游按架构分包（core 的 zcode cask 给的只是 macos-arm64 版）。
   # 镜像到本仓 Release（tag zcode-<ver>，双资产名沿用上游
   # ZCode-<ver>-mac-<arch>.dmg）：本 tap 政策是所有 cask 都镜像最新版；
@@ -11,8 +11,8 @@ cask "zcode" do
   # （url 行插值已覆盖新版本，不动）。
   # 注：dmg 内含 Applications -> /Applications 符号链接，公式的 DmgUnpackStrategy
   # 会崩（AGENTS.md §11.5），cask 走自己的挂载流程不受影响——这也是它做成 cask 的原因。
-  sha256 arm:   "a55661770402f80b1d69fd4fc66a2fa3b483810fe3337c636245e1cabf5cd918",
-         intel: "ab5a44862752a910151c6900d15aab47505e08ee88b1e16a01baedc4caeee244"
+  sha256 arm:   "a58339c74373c9ee45880eea7be69e3b7b8c7b5147a76473b65447f7f58e1063",
+         intel: "2b6d8ace937dec203cb718eb6b98156c6cf65977a41ecf51b3f4486ff85a2b5b"
 
   url "https://github.com/Bemly/homebrew-tahoe/releases/download/zcode-#{version}/ZCode-#{version}-mac-#{arch}.dmg"
   name "ZCode"
