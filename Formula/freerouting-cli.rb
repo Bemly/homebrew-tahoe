@@ -7,6 +7,12 @@ class FreeroutingCli < Formula
   sha256 "f10fc56f6a3683a1de179707713e6604da7422ab0b9d16ba53b10a4d7c763ee5"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "08c57079aa658206d37ed943dd697ff5a22f234a53766b399d6b4562f4f766b8"
+    sha256 cellar: :any_skip_relocation, tahoe: "0d5a2090b15d1f2c5361edd4431bfd60152de874c06108a57b655fd11e51da6d"
+  end
+
   # 上游 CLI 是 thin x86_64 裸二进制，自带 Java 运行时（约 50MB），
   # 只依赖系统库，零 brew 依赖（无需 ghc/openjdk）。GitHub 同名 GUI 桌面版
   # 走 Casks/freerouting.rb；core 未收录 freerouting。
