@@ -1,8 +1,8 @@
 class Qemu < Formula
   desc "Generic machine emulator and virtualizer"
   homepage "https://www.qemu.org/"
-  url "https://download.qemu.org/qemu-11.1.3.tar.xz"
-  sha256 "5a8289c7940dc77d3873c81a6c29ba3afe1446fc9d36e77fa1658cdbecb84b22"
+  url "https://download.qemu.org/qemu-11.1.4.tar.xz"
+  sha256 "2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458"
   license "GPL-2.0-only"
 
   compatibility_version 1
@@ -16,8 +16,8 @@ class Qemu < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "4630c8a4b73d353b7881007fd48f5c02ea2e0ae50b02c01fc842fa80785ca7d1"
-    sha256 tahoe: "515c8f782999d16dcf60f2fd3cb79cb26ce910850087a0db850aa2afca2366db"
+    manifest_sha256 "6106262279e52e08e75c280a7583e83b2caffab56e94b2c30d4004a32720b817"
+    sha256 tahoe: "1f552f5b401631f671cb92280a70cd47670e5e53c79cb076fab073b9e9b2c0cd"
   end
 
   depends_on "bemly/tahoe/bison" => :build # >= 3.0
