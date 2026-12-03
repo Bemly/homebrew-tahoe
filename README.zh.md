@@ -50,9 +50,9 @@ brew install --cask bemly/tahoe/antigravity
 
 ## 收录的软件
 
-> 共收录 **161 个公式**（65 个预编译直引 + 96 个源码代编译）与 **27 个 cask**。
+> 共收录 **164 个公式**（68 个预编译直引 + 96 个源码代编译）与 **27 个 cask**。
 
-### CLI 与开发工具 — 预编译直引公式（65 个）
+### CLI 与开发工具 — 预编译直引公式（68 个）
 
 | 软件 | 说明 |
 | --- | --- |
@@ -60,6 +60,9 @@ brew install --cask bemly/tahoe/antigravity
 | `antigravity-cli` | Google Antigravity CLI（装成 `agy` 命令），官方 Intel macOS 扁平二进制重打包；版本跟随官方 auto-updater manifest |
 | `boost@1.85` | Boost C++ 库 1.85，取第三方 `prebuilt-boost` 的 macOS x86 `static+shared` 包（预编译 dylib 补 `@rpath` 后 ad-hoc 重签）；`freeling` 依赖；与 core 同名 |
 | `bun` | JS 运行时 / 打包 / 包管理器，取官方 Intel 预编译包（`bun-darwin-x64.zip`，提供 `bun` 与 `bunx` 软链）；与 core 同名 |
+| `cabal-install` | Cabal/Hackage 命令行工具，取官方 Intel 预编译包（`cabal-install-<ver>-x86_64-apple-darwin.tar.xz`，零 brew 依赖、不含 ghc）；与 core 同名 |
+| `pandoc` | 标记格式转换工具，取官方 Intel 预编译包（`pandoc-<ver>-x86_64-macOS.zip`，含 man 页）；与 core 同名 |
+| `shellcheck` | (ba)sh 脚本静态分析与 lint 工具，取官方 Intel 预编译包（`shellcheck-v<ver>-darwin.x86_64.tar.xz`，含 man 页）；与 core 同名 |
 | `caddy` | 自带自动 HTTPS 的可扩展 Web 服务平台，上游 Intel 静态构建（`caddy_<ver>_mac_amd64.tar.gz`） |
 | `chisel` | 基于 HTTP(S) 的快速 TCP/UDP 隧道工具，官方 Intel 裸二进制（`chisel_<ver>_darwin_amd64.gz`，零依赖）；与 core 同名异物（core 版是 LLDB 命令集），先卸一方再装 |
 | `cmake` | 跨平台构建工具，上游 universal macOS 包（Intel 切片）；core 无 Intel 瓶，秒装代替源码编译 |

@@ -61,9 +61,9 @@ brew install --cask bemly/tahoe/antigravity
 
 ## Packages
 
-> Total: **161 formulae** (65 prebuilt + 96 source-built) and **27 casks**.
+> Total: **164 formulae** (68 prebuilt + 96 source-built) and **27 casks**.
 
-### CLI & Developer Tools — Prebuilt Formulae (65)
+### CLI & Developer Tools — Prebuilt Formulae (68)
 
 | Package | Notes |
 | --- | --- |
@@ -71,6 +71,9 @@ brew install --cask bemly/tahoe/antigravity
 | `antigravity-cli` | Google Antigravity CLI (`agy`), repackaged from the official Intel macOS flat binary; version tracked from the official auto-updater manifest |
 | `boost@1.85` | Boost C++ 1.85 libraries from third-party `prebuilt-boost` macOS x86 `static+shared` archive (dylibs get `@rpath` patched and re-signed ad-hoc); dependency of `freeling`; same-name conflict with core |
 | `bun` | JavaScript runtime/bundler/package manager, official Intel prebuilt (`bun-darwin-x64.zip`, ships `bun` + `bunx` symlink); same-name conflict with core |
+| `cabal-install` | CLI for Cabal/Hackage, official Intel prebuilt (`cabal-install-<ver>-x86_64-apple-darwin.tar.xz`, zero brew deps, no ghc bundled); same-name conflict with core |
+| `pandoc` | Markup format conversion tool, official Intel prebuilt (`pandoc-<ver>-x86_64-macOS.zip`, with man pages); same-name conflict with core |
+| `shellcheck` | Static analysis/lint tool for (ba)sh scripts, official Intel prebuilt (`shellcheck-v<ver>-darwin.x86_64.tar.xz`, with man page); same-name conflict with core |
 | `caddy` | Extensible web server with automatic HTTPS, Intel static build from upstream (`caddy_<ver>_mac_amd64.tar.gz`) |
 | `chisel` | Fast TCP/UDP tunnel over HTTP(S), official Intel bare binary (`chisel_<ver>_darwin_amd64.gz`, zero dependencies); shares its name with core's unrelated LLDB command set — uninstall one before installing the other |
 | `cmake` | Cross-platform build tool, upstream universal macOS package (Intel slice); core has no Intel bottle, installs in seconds instead of compiling |

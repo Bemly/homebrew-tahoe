@@ -43,7 +43,7 @@ Homebrew 官方从 macOS 26 起不再构建 `x86_64_tahoe` bottle（core 中为 
 homebrew-tahoe/
 ├── AGENTS.md                          # 本文件：开发约定与索引
 ├── README.md / README.zh.md           # 面向用户的使用说明（英文 / 中文）
-├── Formula/                           # 161 个公式（65 个预编译 + 96 个源码）
+├── Formula/                           # 164 个公式（68 个预编译 + 96 个源码）
 ├── Casks/                             # 27 个 cask（桌面 app / 输入法）
 ├── Patches/                           # glib / libssh2 / libtool / python 补丁
 ├── Widgets/antigravity-niang/         # antigravity 补丁成品构建（挂件源码 + asar 工具 + build.sh）
@@ -51,7 +51,7 @@ homebrew-tahoe/
 ├── audit_exceptions/                  # 装后 audit 豁免（mismatched_binary_allowlist.json）
 ├── updater/
 │   ├── UpdaterCore.swift              # 检查器共享核心（版本来源 / 比对 / 改写 / 输出协议）
-│   └── <name>.swift                   # 176 个检查器入口，与 Formula|Casks 一一同名
+│   └── <name>.swift                   # 179 个检查器入口，与 Formula|Casks 一一同名
 └── .github/workflows/
     ├── watch-updates.yml              # 每日自动 + 手动触发的批量版本 watcher（ubuntu-latest + Swift）
     ├── bottle.yml                     # 手动触发的制瓶 + 推 GHCR（macos-26-intel）
@@ -103,7 +103,7 @@ end
 
 ## 6. 当前收录
 
-> **161 个公式（65 个预编译直引 + 96 个源码包）**，`updater/` 共 176 个检查器（另有 `UpdaterCore.swift`）。
+> **164 个公式（68 个预编译直引 + 96 个源码包）**，`updater/` 共 179 个检查器（另有 `UpdaterCore.swift`）。
 
 ### 6.1 预编译直引（上游 macOS Intel 包）
 
@@ -113,6 +113,9 @@ end
 | `antigravity-cli` | 1.5.14 | Google GCS `antigravity-public` 的 `cli_mac_x64.tar.gz`（按构建号分目录） | 扁平裸二进制装成 `agy`；customRelease 跟官方 auto-updater manifest（只给 sha512，核心回退下载实算）；core 无同名公式 |
 | `boost@1.85` | 1.85.0 | MarkusJx/prebuilt-boost GitHub `boost-<ver>-macos-13-clang-static+shared-x86.tar.gz` | 第三方预编译 static+shared；dylib 补 `@rpath` + ad-hoc 重签；与 core 同名；freeling 依赖 |
 | `bun` | 1.4.5 | GitHub `bun-darwin-x64.zip` | 单二进制 + `bunx` 软链；显式 version 行；github 流（tag `bun-v`）+ `SHASUMS256.txt`；与 core 同名 |
+| `cabal-install` | 3.18.2.0 | GitHub `cabal-install-<ver>-x86_64-apple-darwin.tar.xz` | 官方 Intel 裸二进制（零 brew 依赖、不含 ghc）；github 流 tag `cabal-install-v` + `SHA256SUMS`；与 core 同名 |
+| `pandoc` | 3.14 | GitHub `pandoc-<ver>-x86_64-macOS.zip` | 官方 Intel 预编译（含 man 页）；github 流 tag 无 v；与 core 同名 |
+| `shellcheck` | 0.12.0 | GitHub `shellcheck-v<ver>-darwin.x86_64.tar.xz` | 官方 Intel 裸二进制 + man 页；github 流 tag 带 v；与 core 同名 |
 | `caddy` | 2.11.9 | 官方 `caddy_<ver>_mac_amd64.tar.gz` | 扁平包；H2/H3 基线；brew 模板流 |
 | `chisel` | 1.12.0 | GitHub `chisel_<ver>_darwin_amd64.gz` | gzip 裸二进制；github 流；与 core 同名异物 |
 | `cmake` | 4.5.1 | Kitware GitHub `cmake-<ver>-macos-universal.tar.gz` | universal；core 无 Intel 瓶；brew 模板流 |
