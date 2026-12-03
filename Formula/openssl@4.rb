@@ -1,9 +1,9 @@
 class OpensslAT4 < Formula
   desc "Cryptography and SSL/TLS Toolkit"
   homepage "https://openssl-library.org"
-  url "https://github.com/openssl/openssl/releases/download/openssl-4.1.0/openssl-4.1.0.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/openssl-4.1.0.tar.gz"
-  sha256 "50c17baf54cb008f6ce42d50deb4b28050a1aad711636cabd4b241c7e90cc2fd"
+  url "https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/openssl-4.1.1.tar.gz"
+  sha256 "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
   license "Apache-2.0"
   compatibility_version 1
 
@@ -14,8 +14,8 @@ class OpensslAT4 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "54c9aaaa4c116d27b2a065295f31b920728b41184c4a2d506eef33dfb42f942c"
-    sha256 tahoe: "c329ee7347b2e243a5f3427ae17976e4bb24013568d9d1f6371ea36d5a4e5c16"
+    manifest_sha256 "0bff82edf87f3e76fdb6fc5dd968e77b7839baffa3746306876d70b3f815f285"
+    sha256 tahoe: "c972e5ae1cd0b98d9ab00f9de9f1eb40ff86937a68e8435cdf786dbe9347a50f"
   end
 
 
