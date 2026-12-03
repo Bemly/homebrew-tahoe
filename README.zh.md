@@ -50,9 +50,9 @@ brew install --cask bemly/tahoe/antigravity
 
 ## 收录的软件
 
-> 共收录 **164 个公式**（68 个预编译直引 + 96 个源码代编译）与 **27 个 cask**。
+> 共收录 **165 个公式**（69 个预编译直引 + 96 个源码代编译）与 **28 个 cask**。
 
-### CLI 与开发工具 — 预编译直引公式（68 个）
+### CLI 与开发工具 — 预编译直引公式（69 个）
 
 | 软件 | 说明 |
 | --- | --- |
@@ -80,6 +80,7 @@ brew install --cask bemly/tahoe/antigravity
 | `ffserver` | 上游已移除（4.0）的流媒体服务器，最后一个静态构建 3.4.2；锁定版本不检查更新 |
 | `fish` | 友好交互式 shell，取官方 `fish-<ver>.app.zip` 内的 unix 树（universal 二进制的 Intel 切片）；版本跟随 `homebrew/core` |
 | `frida-server` | Frida 动态插桩服务端，frida/frida 官方裸二进制（仅 Intel）；需 `sudo` 运行，默认监听 `127.0.0.1:27042` |
+| `freerouting-cli` | PCB 自动布线 CLI，取官方 Intel 预编译包（`freerouting-cli-<ver>-macos-x64.tar.gz`，自带 Java 运行时、零 brew 依赖）；GUI 版见同名 cask |
 | `fzf` | 命令行模糊查找工具，上游 `fzf-<ver>-darwin_amd64.tar.gz` 单二进制；版本跟 GitHub release |
 | `gh` | GitHub 官方 CLI，直接取 `gh_<ver>_macOS_amd64.zip` |
 | `git-lfs` | Git 大文件扩展，上游 Intel 构建（带全套 man 页，`git-lfs-darwin-amd64-v<ver>.zip`）；装完手动跑一次 `git lfs install` |
@@ -179,7 +180,7 @@ brew install --cask bemly/tahoe/antigravity
   `abseil`、`bdw-gc`、`bison`、`brotli`、`c-ares`、`confuse`、`dynet`、`eigen@3`、`gettext`、`glib`、`gmp`、`gnu-sed`、`gnutls`、`guile`、`icu4c@78`、`jemalloc`、`json-c`、`libassuan`、`libev`、`libftdi`、`libgcrypt`、`libgpg-error`、`libidn2`、`libjaylink`、`libksba`、`libnghttp2`、`libpng`、`libpsl`、`libssh`、`libssh2`、`libtasn1`、`libunistring`、`libusb`、`libyaml`、`lz4`、`lzo`、`mpdecimal`、`ncurses`、`nettle`、`npth`、`openssl@3`、`openssl@4`、`p11-kit`、`pcre2`、`pinentry`、`pixman`、`pkgconf`、`python@3.14`、`readline`、`simdjson`、`snappy`、`spirv-tools`、`sqlite`、`svt-av1`、`vulkan-loader`、`xz`、`zstd`
   *（注：`vulkan-loader` 仅运行时依赖在 core 中拥有 `all` 瓶的 `vulkan-headers`。）*
 
-### 桌面应用与输入法 — Cask（27 个）
+### 桌面应用与输入法 — Cask（28 个）
 
 | Cask | 架构 | 说明 |
 | --- | --- | --- |
@@ -193,6 +194,7 @@ brew install --cask bemly/tahoe/antigravity
 | `checkra1n` | Intel | checkm8 越狱工具（core 同名 cask 因 Gatekeeper 已被 disable）；镜像；锁定版本 |
 | `doubao-ime` | universal | 豆包 AI 输入法；装进用户级 `~/Library/Input Methods`（免 sudo）并自动写入系统输入源启用；镜像 |
 | `dsh-gui` | Intel | DeepSeek Harness 桌面端；版本/sha 来自上游 nightly feed；镜像 |
+| `freerouting` | Intel | PCB 自动布线 GUI，取官方 Intel dmg（ad hoc 签名、自带 Java 运行时）；github 流 + 镜像；postflight 清 quarantine；与 CLI 版共用 release tag |
 | `github-copilot-app` | Intel | GitHub Copilot 桌面 app；镜像官方 Intel dmg；版本跟 core cask |
 | `grok-bot` | Intel | Cursor Grok Bot 桌面 agent；镜像；版本跟随 Cursor 下载页 |
 | `heliport` | universal | Intel 无线网卡客户端（`itlwmx`）；镜像；锁定版本 |

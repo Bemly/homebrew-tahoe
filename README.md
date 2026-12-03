@@ -61,9 +61,9 @@ brew install --cask bemly/tahoe/antigravity
 
 ## Packages
 
-> Total: **164 formulae** (68 prebuilt + 96 source-built) and **27 casks**.
+> Total: **165 formulae** (69 prebuilt + 96 source-built) and **28 casks**.
 
-### CLI & Developer Tools — Prebuilt Formulae (68)
+### CLI & Developer Tools — Prebuilt Formulae (69)
 
 | Package | Notes |
 | --- | --- |
@@ -91,6 +91,7 @@ brew install --cask bemly/tahoe/antigravity
 | `ffserver` | Legacy FFmpeg streaming server (last static build 3.4.2, removed upstream in 4.0); pinned, no update checks |
 | `fish` | User-friendly shell, unix tree from the official `fish-<ver>.app.zip` (Intel slice of universal binary); version tracks `homebrew/core` |
 | `frida-server` | Frida dynamic instrumentation server, upstream bare binary from `frida/frida` releases (Intel only); run with `sudo`, listens on `127.0.0.1:27042` |
+| `freerouting-cli` | PCB autorouter CLI, official Intel prebuilt (`freerouting-cli-<ver>-macos-x64.tar.gz`, bundled Java runtime, zero brew deps); GUI version available as cask |
 | `fzf` | Command-line fuzzy finder, upstream `fzf-<ver>-darwin_amd64.tar.gz` single binary; version tracked from GitHub releases |
 | `gh` | GitHub CLI, taken directly from `gh_<ver>_macOS_amd64.zip` |
 | `git-lfs` | Git extension for versioning large files, upstream Intel build with full man pages (`git-lfs-darwin-amd64-v<ver>.zip`); run `git lfs install` once after install |
@@ -190,7 +191,7 @@ All runtime infrastructure uses its core name and is referenced as `bemly/tahoe/
   `abseil`, `bdw-gc`, `bison`, `brotli`, `c-ares`, `confuse`, `dynet`, `eigen@3`, `gettext`, `glib`, `gmp`, `gnu-sed`, `gnutls`, `guile`, `icu4c@78`, `jemalloc`, `json-c`, `libassuan`, `libev`, `libftdi`, `libgcrypt`, `libgpg-error`, `libidn2`, `libjaylink`, `libksba`, `libnghttp2`, `libpng`, `libpsl`, `libssh`, `libssh2`, `libtasn1`, `libunistring`, `libusb`, `libyaml`, `lz4`, `lzo`, `mpdecimal`, `ncurses`, `nettle`, `npth`, `openssl@3`, `openssl@4`, `p11-kit`, `pcre2`, `pinentry`, `pixman`, `pkgconf`, `python@3.14`, `readline`, `simdjson`, `snappy`, `spirv-tools`, `sqlite`, `svt-av1`, `vulkan-loader`, `xz`, `zstd`
   *(Note: `vulkan-loader` depends only on `vulkan-headers`, which ships an `all` bottle in `homebrew/core`.)*
 
-### Desktop Apps & Input Methods — Casks (27)
+### Desktop Apps & Input Methods — Casks (28)
 
 | Cask | Arch | Notes |
 | --- | --- | --- |
@@ -204,6 +205,7 @@ All runtime infrastructure uses its core name and is referenced as `bemly/tahoe/
 | `checkra1n` | Intel | checkm8 jailbreak app (core's cask is disabled over Gatekeeper); mirrored; pinned |
 | `doubao-ime` | universal | Doubao AI input method; installs into `~/Library/Input Methods` (user-level, no sudo) and auto-enables system input source; mirrored |
 | `dsh-gui` | Intel | DeepSeek Harness desktop app; version/sha tracked from upstream nightly feed; mirrored |
+| `freerouting` | Intel | PCB autorouter GUI, official Intel dmg (ad hoc signed, bundled Java runtime); github stream + mirror; postflight clears quarantine; shares release tag with CLI formula |
 | `github-copilot-app` | Intel | GitHub Copilot desktop app; mirrored from official Intel dmg; version tracks core cask |
 | `grok-bot` | Intel | Cursor Grok Bot desktop agent; mirrored; version tracked from Cursor download page |
 | `heliport` | universal | Intel Wi-Fi client app (`itlwmx`); mirrored; pinned |

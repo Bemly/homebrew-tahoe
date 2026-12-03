@@ -43,15 +43,15 @@ Homebrew 官方从 macOS 26 起不再构建 `x86_64_tahoe` bottle（core 中为 
 homebrew-tahoe/
 ├── AGENTS.md                          # 本文件：开发约定与索引
 ├── README.md / README.zh.md           # 面向用户的使用说明（英文 / 中文）
-├── Formula/                           # 164 个公式（68 个预编译 + 96 个源码）
-├── Casks/                             # 27 个 cask（桌面 app / 输入法）
+├── Formula/                           # 165 个公式（69 个预编译 + 96 个源码）
+├── Casks/                             # 28 个 cask（桌面 app / 输入法）
 ├── Patches/                           # glib / libssh2 / libtool / python 补丁
 ├── Widgets/antigravity-niang/         # antigravity 补丁成品构建（挂件源码 + asar 工具 + build.sh）
 ├── Widgets/toshllm/                  # ToshLLM 源码构建、引擎 pin 校验、dmg 上传与 sidecar
 ├── audit_exceptions/                  # 装后 audit 豁免（mismatched_binary_allowlist.json）
 ├── updater/
 │   ├── UpdaterCore.swift              # 检查器共享核心（版本来源 / 比对 / 改写 / 输出协议）
-│   └── <name>.swift                   # 179 个检查器入口，与 Formula|Casks 一一同名
+│   └── <name>.swift                   # 181 个检查器入口，与 Formula|Casks 一一同名
 └── .github/workflows/
     ├── watch-updates.yml              # 每日自动 + 手动触发的批量版本 watcher（ubuntu-latest + Swift）
     ├── bottle.yml                     # 手动触发的制瓶 + 推 GHCR（macos-26-intel）
@@ -103,7 +103,7 @@ end
 
 ## 6. 当前收录
 
-> **164 个公式（68 个预编译直引 + 96 个源码包）**，`updater/` 共 179 个检查器（另有 `UpdaterCore.swift`）。
+> **165 个公式（69 个预编译直引 + 96 个源码包）**，`updater/` 共 181 个检查器（另有 `UpdaterCore.swift`）。
 
 ### 6.1 预编译直引（上游 macOS Intel 包）
 
@@ -127,6 +127,7 @@ end
 | `dotnet` | 11.0.100 | 官方 builds.dotnet.microsoft.com `dotnet-sdk-<ver>-osx-x64.tar.gz` | .NET SDK；整包进 prefix + `write_exec_script`；显式 version 行；customRelease 跟 release-metadata API；与 core 同名 |
 | `exiftool` | 13.55 | SourceForge `Image-ExifTool-<ver>.tar.gz` | 纯 Perl 直装；与 core 同名同物 |
 | `fastfetch` | 2.71.0 | GitHub `fastfetch-macos-amd64.tar.gz` | release tag 无 `v`；brew 模板流 |
+| `freerouting-cli` | 2.6.0 | GitHub `freerouting-cli-<ver>-macos-x64.tar.gz` | 官方 Intel 裸二进制（自带 Java 运行时、零 brew 依赖）；github 流 tag 带 v + checksums；与 GUI cask 共用 tag |
 | `ffmpeg` | 9.0.2 | evermeet 静态 `ffmpeg-<ver>.zip` | 单二进制；版本跟 core ffmpeg |
 | `ffplay` | 9.0.2 | evermeet 静态 `ffplay-<ver>.zip` | 同上；core 无同名公式 |
 | `ffprobe` | 9.0.2 | evermeet 静态 `ffprobe-<ver>.zip` | 同上；core 无同名公式 |
@@ -285,7 +286,7 @@ end
 
 `bison`、`openssl@3`、`readline` 按 core 语义保留 `keg_only`；`openssl@3` 与 `openssl@4` 是不同 ABI 线，禁止互换或合并。所有同名依赖仍走 brew JSON 全量流，版本耦合补丁（如 readline）继续走 `manualSyncReason`。
 
-### 6.4 cask（27 个，桌面 app / 输入法）
+### 6.4 cask（28 个，桌面 app / 输入法）
 
 cask 无 bottle 机制：watcher 检测到新版后下载发布包、上传本仓 GitHub Release、改写 `Casks/<name>.rb`，**不触发 `bottle.yml`**。
 
@@ -300,6 +301,7 @@ cask 无 bottle 机制：watcher 检测到新版后下载发布包、上传本�
 | `brewui` | 0.6.0 | universal | universal；github 流；镜像 |
 | `checkra1n` | 0.12.4 | Intel | core cask 已 disable；镜像；不检查更新 |
 | `doubao-ime` | 1.1.1 | universal | 输入法；custom API；声明式 steps；镜像 |
+| `freerouting` | 2.6.0 | Intel | 官方 macos-x64 dmg（ad hoc 签名、GPL 许可）；github 流 + 镜像；postflight 清 quarantine；与 CLI 版共用 tag |
 | `dsh-gui` | 0.2.1-rc.4 | Intel | nightly feed 判新；镜像 |
 | `github-copilot-app` | 1.4.3 | Intel | brewCask 判新；Intel dmg 实算；镜像 |
 | `grok-bot` | 1.2.3 | Intel | Cursor 下载页锚定；镜像 |
