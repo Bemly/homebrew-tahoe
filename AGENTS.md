@@ -133,7 +133,7 @@ end
 | `fzf` | 0.75.0 | GitHub `fzf-<ver>-darwin_amd64.tar.gz` | 单二进制；github 流 |
 | `gh` | 2.105.0 | GitHub `gh_<ver>_macOS_amd64.zip` | brew 模板流；sha 走 checksums.txt |
 | `git-lfs` | 3.8.1 | GitHub `git-lfs-darwin-amd64-v<ver>.zip` | 全套 man；brew 模板流 |
-| `glslang` | 16.7.0 | GitHub `glslang-<ver>-macos-universal-release.tar.gz` | 官方 universal 预编译（bin + include + 静态库）；未签名；github 流；与 core 同名 |
+| `glslang` | 16.7.0 | GitHub `glslang-<ver>-macos-universal-release.tar.gz` | 官方 universal 预编译（bin + include + 静态库）；零 brew 依赖；github 流；与 core 同名 |
 | `go` | 1.27.4 | 官方 `go<ver>.darwin-amd64.tar.gz` | 完整工具链；零依赖；显式 version 行 |
 | `h2spec` | 2.6.0 | GitHub `h2spec_darwin_amd64.tar.gz` | 单二进制；brew 模板流 |
 | `hyperfine` | 2.0.0 | GitHub `hyperfine-v<ver>-x86_64-apple-darwin.tar.gz` | 带 man/补全；brew 模板流 |
