@@ -50,9 +50,9 @@ brew install --cask bemly/tahoe/antigravity
 
 ## 收录的软件
 
-> 共收录 **160 个公式**（64 个预编译直引 + 96 个源码代编译）与 **27 个 cask**。
+> 共收录 **161 个公式**（65 个预编译直引 + 96 个源码代编译）与 **27 个 cask**。
 
-### CLI 与开发工具 — 预编译直引公式（64 个）
+### CLI 与开发工具 — 预编译直引公式（65 个）
 
 | 软件 | 说明 |
 | --- | --- |
@@ -80,6 +80,7 @@ brew install --cask bemly/tahoe/antigravity
 | `fzf` | 命令行模糊查找工具，上游 `fzf-<ver>-darwin_amd64.tar.gz` 单二进制；版本跟 GitHub release |
 | `gh` | GitHub 官方 CLI，直接取 `gh_<ver>_macOS_amd64.zip` |
 | `git-lfs` | Git 大文件扩展，上游 Intel 构建（带全套 man 页，`git-lfs-darwin-amd64-v<ver>.zip`）；装完手动跑一次 `git lfs install` |
+| `glslang` | GLSL/HLSL 着色器参考编译器，取官方 macOS universal 预编译包（`glslang-<ver>-macos-universal-release.tar.gz`，含可执行文件、头文件与静态库；上游未签名）；与 core 同名 |
 | `go` | Go 工具链，官方 `go<ver>.darwin-amd64.tar.gz`（自包含零依赖）；版本跟随 `homebrew/core` |
 | `h2spec` | HTTP/2 协议一致性测试器，官方 `h2spec_darwin_amd64.tar.gz` |
 | `hyperfine` | 命令行基准测试工具，官方 `hyperfine-v<ver>-x86_64-apple-darwin.tar.gz`（带 man 页与补全） |

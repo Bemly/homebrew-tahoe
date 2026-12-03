@@ -61,9 +61,9 @@ brew install --cask bemly/tahoe/antigravity
 
 ## Packages
 
-> Total: **160 formulae** (64 prebuilt + 96 source-built) and **27 casks**.
+> Total: **161 formulae** (65 prebuilt + 96 source-built) and **27 casks**.
 
-### CLI & Developer Tools — Prebuilt Formulae (64)
+### CLI & Developer Tools — Prebuilt Formulae (65)
 
 | Package | Notes |
 | --- | --- |
@@ -91,6 +91,7 @@ brew install --cask bemly/tahoe/antigravity
 | `fzf` | Command-line fuzzy finder, upstream `fzf-<ver>-darwin_amd64.tar.gz` single binary; version tracked from GitHub releases |
 | `gh` | GitHub CLI, taken directly from `gh_<ver>_macOS_amd64.zip` |
 | `git-lfs` | Git extension for versioning large files, upstream Intel build with full man pages (`git-lfs-darwin-amd64-v<ver>.zip`); run `git lfs install` once after install |
+| `glslang` | Reference compiler for GLSL/HLSL shading languages, official macOS universal prebuilt (`glslang-<ver>-macos-universal-release.tar.gz`, binaries + headers + static libs; unsigned upstream build); same-name conflict with core |
 | `go` | Go toolchain, official `go<ver>.darwin-amd64.tar.gz` (self-contained, zero dependencies); version tracks `homebrew/core` |
 | `h2spec` | HTTP/2 specification conformance testing tool, official `h2spec_darwin_amd64.tar.gz` |
 | `hyperfine` | Command-line benchmarking tool, official `hyperfine-v<ver>-x86_64-apple-darwin.tar.gz` with man pages and completions |
