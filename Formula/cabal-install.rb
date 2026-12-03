@@ -6,6 +6,12 @@ class CabalInstall < Formula
   sha256 "23ae56d6b4c98e6564e875d6a1a5b683a54c7102d602d6d43284b3958cbe4878"
   license "BSD-3-Clause"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "0fd13f4ddf10efe4d750c1df30bb43cb827fde628a98fbcb58d6980435fd3b5c"
+    sha256 cellar: :any_skip_relocation, tahoe: "50919aa9e17fdcd9827645085885fea54674c7743094a01ec8769cfe159050b3"
+  end
+
   # 上游 xz 包是 thin x86_64 裸二进制（cabal + plan.json），只依赖系统库，
   # 零 brew 依赖——不需要 ghc。core 的 cabal-install 构建依赖 ghc，Intel Tahoe 无瓶
   # 会源码编译（连带 ghc 编译数小时）；这里直接取官方 Intel 预编译包。
