@@ -1,16 +1,16 @@
 class Guile < Formula
   desc "GNU Ubiquitous Intelligent Language for Extensions"
   homepage "https://www.gnu.org/software/guile/"
-  url "https://ftpmirror.gnu.org/guile/guile-3.0.11.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/guile/guile-3.0.11.tar.xz"
-  sha256 "818c79d236657a7fa96fb364137cc7b41b3bdee0d65c6174ca03769559579460"
+  url "https://ftpmirror.gnu.org/guile/guile-3.0.12.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/guile/guile-3.0.12.tar.xz"
+  sha256 "3054cf7d383eb94c3e197e0cfb1389c3da07d2259a918a4166eb257badba5359"
   license "LGPL-3.0-or-later"
   compatibility_version 1
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "b04d2cb9ceb23ec50dc000cefd095a072e3fdcb554908d98783978d198c91961"
-    sha256 tahoe: "1c089dc5c5fccafaf7e51e6cac1918d9a57cc3d2dab8cfbf89939dbb793541f7"
+    manifest_sha256 "78d86fa078ce8cd468e2076f514980c0766197226075b8853eb4cd94655fd2b0"
+    sha256 tahoe: "4adbe80f0b1c724e77d9ae8b469dfb92723d140339fcc0bfee793d14d68bd080"
   end
 
   head do
