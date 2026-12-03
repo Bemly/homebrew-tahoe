@@ -4,13 +4,14 @@ class LlvmMingw < Formula
   # 上游 mstorsjo/llvm-mingw 的 macOS universal 预编译（x86_64+arm64 双切片，Intel 走 x86_64 切片）。
   # 只收 Intel host 段：本机 Intel Tahoex64 原生运行，target 覆盖 x86_64/aarch64-windows（winX64/winA64）。
   # 日期版本号（20261020）无点分段，brew 可扫出故不写 version 行；UpdaterCore 靠日期回退解析（见头注）。
-  url "https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/llvm-mingw-20261117-ucrt-macos-universal.tar.xz"
-  sha256 "98d340bbb8d46b09ad6886ffba88bd9d5415e131c316de48e6bd7647377446aa"
+  url "https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-macos-universal.tar.xz"
+  sha256 "cbf33e0d169989c45f250c01e22f6db85471def1c53474a9b408419de2f2e4fa"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any, tahoe: "f01fd81bc3cfec0ac4695e37a4fc2f2edcbeca8b5156b97518d4051ec11a127a"
+    manifest_sha256 "3a7efc21e8866be31f3885ca58f5a8221aa441283db1749e0a141777299e8ccc"
+    sha256 cellar: :any, tahoe: "3980205114c8f7c3f16343e0956762d1229d2d62482ad80cb00ff5f6497bd625"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
