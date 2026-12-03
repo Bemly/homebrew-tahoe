@@ -44,14 +44,14 @@ homebrew-tahoe/
 ├── AGENTS.md                          # 本文件：开发约定与索引
 ├── README.md / README.zh.md           # 面向用户的使用说明（英文 / 中文）
 ├── Formula/                           # 165 个公式（69 个预编译 + 96 个源码）
-├── Casks/                             # 28 个 cask（桌面 app / 输入法）
+├── Casks/                             # 29 个 cask（桌面 app / 输入法）
 ├── Patches/                           # glib / libssh2 / libtool / python 补丁
 ├── Widgets/antigravity-niang/         # antigravity 补丁成品构建（挂件源码 + asar 工具 + build.sh）
 ├── Widgets/toshllm/                  # ToshLLM 源码构建、引擎 pin 校验、dmg 上传与 sidecar
 ├── audit_exceptions/                  # 装后 audit 豁免（mismatched_binary_allowlist.json）
 ├── updater/
 │   ├── UpdaterCore.swift              # 检查器共享核心（版本来源 / 比对 / 改写 / 输出协议）
-│   └── <name>.swift                   # 181 个检查器入口，与 Formula|Casks 一一同名
+│   └── <name>.swift                   # 182 个检查器入口，与 Formula|Casks 一一同名
 └── .github/workflows/
     ├── watch-updates.yml              # 每日自动 + 手动触发的批量版本 watcher（ubuntu-latest + Swift）
     ├── bottle.yml                     # 手动触发的制瓶 + 推 GHCR（macos-26-intel）
@@ -103,7 +103,7 @@ end
 
 ## 6. 当前收录
 
-> **165 个公式（69 个预编译直引 + 96 个源码包）**，`updater/` 共 181 个检查器（另有 `UpdaterCore.swift`）。
+> **165 个公式（69 个预编译直引 + 96 个源码包）**，`updater/` 共 182 个检查器（另有 `UpdaterCore.swift`）。
 
 ### 6.1 预编译直引（上游 macOS Intel 包）
 
@@ -286,13 +286,14 @@ end
 
 `bison`、`openssl@3`、`readline` 按 core 语义保留 `keg_only`；`openssl@3` 与 `openssl@4` 是不同 ABI 线，禁止互换或合并。所有同名依赖仍走 brew JSON 全量流，版本耦合补丁（如 readline）继续走 `manualSyncReason`。
 
-### 6.4 cask（28 个，桌面 app / 输入法）
+### 6.4 cask（29 个，桌面 app / 输入法）
 
 cask 无 bottle 机制：watcher 检测到新版后下载发布包、上传本仓 GitHub Release、改写 `Casks/<name>.rb`，**不触发 `bottle.yml`**。
 
 | 软件 | 版本 | 架构 | 说明 |
 | --- | --- | --- | --- |
 | `afm` | 2026.09.15 | arm64 | 输入法；用户级 `~/Library/Input Methods`；arm64 破例；不检查更新 |
+| `activatemac` | 1.2.1 | universal | Windows 风格激活水印；universal app、Developer ID 签名+公证（免清 quarantine）；github 流；镜像 |
 | `aida67` | 0.1.0 | universal | 硬件诊断与性能测试；universal zip；github 流（tag 无 v 前缀）；镜像 |
 | `amd` | 2026.09.18 | universal | 自有软件；app + `obcli`；本地构建镜像；不检查更新 |
 | `antigravity` | 2.34.0-5887025308631040-cn1 | Intel | 官方 darwin-x64 + 汉化/补充词典/页内 DOM 挂件/禁自更新；`patched.yml` 构建并传 `.sha256` sidecar；customRelease 动态读官方下载页判新 |

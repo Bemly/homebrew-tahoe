@@ -61,7 +61,7 @@ brew install --cask bemly/tahoe/antigravity
 
 ## Packages
 
-> Total: **165 formulae** (69 prebuilt + 96 source-built) and **28 casks**.
+> Total: **165 formulae** (69 prebuilt + 96 source-built) and **29 casks**.
 
 ### CLI & Developer Tools — Prebuilt Formulae (69)
 
@@ -191,11 +191,12 @@ All runtime infrastructure uses its core name and is referenced as `bemly/tahoe/
   `abseil`, `bdw-gc`, `bison`, `brotli`, `c-ares`, `confuse`, `dynet`, `eigen@3`, `gettext`, `glib`, `gmp`, `gnu-sed`, `gnutls`, `guile`, `icu4c@78`, `jemalloc`, `json-c`, `libassuan`, `libev`, `libftdi`, `libgcrypt`, `libgpg-error`, `libidn2`, `libjaylink`, `libksba`, `libnghttp2`, `libpng`, `libpsl`, `libssh`, `libssh2`, `libtasn1`, `libunistring`, `libusb`, `libyaml`, `lz4`, `lzo`, `mpdecimal`, `ncurses`, `nettle`, `npth`, `openssl@3`, `openssl@4`, `p11-kit`, `pcre2`, `pinentry`, `pixman`, `pkgconf`, `python@3.14`, `readline`, `simdjson`, `snappy`, `spirv-tools`, `sqlite`, `svt-av1`, `vulkan-loader`, `xz`, `zstd`
   *(Note: `vulkan-loader` depends only on `vulkan-headers`, which ships an `all` bottle in `homebrew/core`.)*
 
-### Desktop Apps & Input Methods — Casks (28)
+### Desktop Apps & Input Methods — Casks (29)
 
 | Cask | Arch | Notes |
 | --- | --- | --- |
 | `afm` | arm64 | AFM pinyin input method (Apple Silicon-only exception); installs into `~/Library/Input Methods` and auto-enables input source; pinned |
+| `activatemac` | universal | Windows-style activation watermark for macOS; Developer ID-signed and notarized; github stream + mirror |
 | `aida67` | universal | Hardware diagnostics, sensor monitoring and benchmarking app; mirrored from GitHub releases; version tracked via GitHub release tag |
 | `amd` | universal | AMD lyrics downloader + `obcli` CLI; mirrored to this repo's releases; pinned |
 | `antigravity` | Intel | Google Antigravity IDE, **shipped as a patched artifact**: unpacks official Intel dmg, patches `app.asar` (Chinese localization + extra model-name dictionary + in-page Gemini companion widget; disables auto-update), re-signs ad-hoc, clears quarantine on install; built reproducibly by `Widgets/antigravity-niang/build.sh`; shares token with core's unpatched cask |
