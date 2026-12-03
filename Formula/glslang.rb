@@ -7,6 +7,12 @@ class Glslang < Formula
   sha256 "acda3719606175cb4617ef6b510ddf5048d46b9106c7c4482c377b176cb43972"
   license all_of: ["BSD-3-Clause", "GPL-3.0-or-later", "MIT", "Apache-2.0"]
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "61e672922a952658bcc2c31f6a610a35cb4bf4530a823e47b30754c3038ba5b6"
+    sha256 cellar: :any_skip_relocation, tahoe: "99357069d996eb84314142efe706efc80c0b30ecb3cdf1653226c51269bdbeb5"
+  end
+
   depends_on arch: :x86_64
   depends_on macos: :tahoe
 
