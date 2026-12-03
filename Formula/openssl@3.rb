@@ -1,8 +1,8 @@
 class OpensslAT3 < Formula
   desc "Cryptography and SSL/TLS Toolkit"
   homepage "https://openssl-library.org"
-  url "https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz"
-  sha256 "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a"
+  url "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz"
+  sha256 "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
   license "Apache-2.0"
   version_scheme 1
 
@@ -15,8 +15,8 @@ class OpensslAT3 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "11ca5d75fef6fcf456b116829b756a417c26a7dd1bc7c37eb2b372280b0a3e62"
-    sha256 tahoe: "3108785e6f7e7db6248140ec23e9830c672ca02fe72028c26121329f0bd3a9e0"
+    manifest_sha256 "fbd3c04b1b59445be836ac0c5fdc17d04cddfdedcebf6fdefe848f510fe7ad5e"
+    sha256 tahoe: "58a546bbf56c70574daaff974ec9f3261dd1d839f7ad1e8199b7856af1af9130"
   end
 
   keg_only :provided_by_macos
