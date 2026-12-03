@@ -6,6 +6,12 @@ class Pandoc < Formula
   sha256 "891708579061e7b1c1a6ce0df30ebb3cb2b6d0ca045ed3c8554ab830c1e0c270"
   license "GPL-2.0-or-later"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "bb7b92fa86b7ac1a9bdec3ace831114174948509d58fa63653ac7620e74b7932"
+    sha256 cellar: :any_skip_relocation, tahoe: "2efc684a7b738ce4474a04e8806f9c69391639467e37b14a3cfef08de0fcbf0a"
+  end
+
   # 上游 zip 是 thin x86_64 原生二进制（+ Lua 脚本 stub 与 man 页），只依赖系统库，
   # 零 brew 依赖。core 的 pandoc 构建依赖 ghc/cabal-install，Intel Tahoe 无瓶会
   # 源码编译；这里直接取官方 Intel 预编译包。
