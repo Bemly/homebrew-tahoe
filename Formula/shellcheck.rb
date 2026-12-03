@@ -7,6 +7,12 @@ class Shellcheck < Formula
   sha256 "31b90f7479ff233e612e5a30b8120bd16194bc7453e9dfdbec40328ad791850a"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "7f4bf5eb98da44c4a7675a56db99d3d7ba82194d0bce9282e4c9d88d695cdc58"
+    sha256 cellar: :any_skip_relocation, tahoe: "2799355760fec7d8d9be46f78858ffc320d07086ff8521d3b9db77207881dd47"
+  end
+
   # 上游 xz 包是 thin x86_64 裸二进制（只依赖系统库，零 brew 依赖），
   # 顶层单目录 shellcheck-v<ver>/ 内含二进制 + LICENSE + README + man 页。
   # core 的 shellcheck 构建依赖 ghc/cabal-install/pandoc，Intel Tahoe 无瓶会源码编译；
