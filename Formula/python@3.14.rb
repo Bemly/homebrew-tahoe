@@ -28,7 +28,7 @@ class PythonAT314 < Formula
   depends_on "bemly/tahoe/sqlite"
   depends_on "bemly/tahoe/xz"
   depends_on "bemly/tahoe/zstd"
-  depends_on "ca-certificates" => :no_linkage
+  depends_on "bemly/tahoe/ca-certificates" => :no_linkage
   depends_on macos: :tahoe
 
   # https://devguide.python.org/versions/#versions

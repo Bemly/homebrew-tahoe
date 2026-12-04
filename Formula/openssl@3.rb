@@ -26,7 +26,7 @@ class OpensslAT3 < Formula
   disable! date: "2031-04-08", because: :unmaintained
 
   depends_on arch: :x86_64
-  depends_on "ca-certificates" => :no_linkage
+  depends_on "bemly/tahoe/ca-certificates" => :no_linkage
   depends_on macos: :tahoe
 
   # https://openssl-library.org/post/2026-09-16-eol30/

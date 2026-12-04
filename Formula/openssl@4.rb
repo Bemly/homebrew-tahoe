@@ -20,7 +20,7 @@ class OpensslAT4 < Formula
 
 
   depends_on arch: :x86_64
-  depends_on "ca-certificates" => :no_linkage
+  depends_on "bemly/tahoe/ca-certificates" => :no_linkage
   depends_on macos: :tahoe
 
   uses_from_macos "perl" => :build

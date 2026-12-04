@@ -24,7 +24,7 @@ class PythonAT315 < Formula
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的构建。
   depends_on "bemly/tahoe/pkgconf" => :build
   depends_on arch: :x86_64
-  depends_on "ca-certificates" => :no_linkage
+  depends_on "bemly/tahoe/ca-certificates" => :no_linkage
   depends_on macos: :tahoe
   depends_on "bemly/tahoe/mpdecimal"
   depends_on "bemly/tahoe/openssl@4"

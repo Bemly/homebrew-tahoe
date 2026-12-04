@@ -42,7 +42,7 @@ class Gnutls < Formula
   depends_on "bemly/tahoe/libunistring"
   depends_on "bemly/tahoe/nettle"
   depends_on "bemly/tahoe/p11-kit"
-  depends_on "ca-certificates" => :no_linkage
+  depends_on "bemly/tahoe/ca-certificates" => :no_linkage
   depends_on macos: :tahoe
 
   # The download page links to the directory listing pages for the "Next" and
