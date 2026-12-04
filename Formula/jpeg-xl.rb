@@ -12,6 +12,12 @@ class JpegXl < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "dc4f69c39af0f906b14391bc3d066b01d465dd421627928f2078e85687267cb0"
+    sha256 cellar: :any, tahoe: "ebb8b67b770ba8a6c94707107210cfcc7d6534c61ade48431f0b3624e37918da"
+  end
+
 
   depends_on "bemly/tahoe/asciidoc" => :build
   depends_on "bemly/tahoe/cmake" => :build
