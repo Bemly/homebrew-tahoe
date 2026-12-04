@@ -7,6 +7,12 @@ class Highway < Formula
   compatibility_version 1
   head "https://github.com/google/highway.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "115290353a462e30f620a213e6d282218405276def87303569354be2b92a6e07"
+    sha256 cellar: :any, tahoe: "fbd8757bf5ab4da2562c559151346f8b152b5bf62cd09022e4fd711e2d06251b"
+  end
+
 
   depends_on "bemly/tahoe/cmake" => :build
   depends_on arch: :x86_64
