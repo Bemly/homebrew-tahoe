@@ -13,6 +13,12 @@ class SourceHighlight < Formula
     regex(/href=.*?source-highlight[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "3a7479827ac1b1b7638bd3ffad3f43316e7c34754f620fa1b1d39d6938712c9f"
+    sha256 tahoe: "bf134ed138bf5b43e4c70fc43434d76ac7fbc6a759bf90020c44f3522ad61dab"
+  end
+
 
   depends_on "bemly/tahoe/boost" => :no_linkage
   depends_on arch: :x86_64
