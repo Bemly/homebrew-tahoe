@@ -12,6 +12,12 @@ class Libtiff < Formula
     regex(/href=.*?tiff[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "ace0ca8b844c6dde32456d99edfc4fe5a75933f9cdf54ab5516c56c2a1a03640"
+    sha256 cellar: :any, tahoe: "6da76f18a490aade1a9099d35e7f60719c68a46ffa95eac07a5521af9a6b4eb7"
+  end
+
 
   depends_on "bemly/tahoe/jpeg-turbo"
   depends_on "bemly/tahoe/webp"
