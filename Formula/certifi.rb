@@ -6,6 +6,12 @@ class Certifi < Formula
   license "MPL-2.0"
   compatibility_version 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "ed8111ff48ce5c9cd251ab8ed334e297a9d81abdf1c405d35916ae5585ea22f8"
+    sha256 cellar: :any_skip_relocation, tahoe: "d6d8697d63be58f631816a8c1477f47cb1ff575d693e4d37a037f8a6d5c8a3bf"
+  end
+
 
   depends_on "bemly/tahoe/python-setuptools" => :build
   depends_on "bemly/tahoe/python@3.15" => [:build, :test]
