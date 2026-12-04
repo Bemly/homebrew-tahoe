@@ -43,7 +43,7 @@ Homebrew 官方从 macOS 26 起不再构建 `x86_64_tahoe` bottle（core 中为 
 homebrew-tahoe/
 ├── AGENTS.md                          # 本文件：开发约定与索引
 ├── README.md / README.zh.md           # 面向用户的使用说明（英文 / 中文）
-├── Formula/                           # 186 个公式（69 个预编译 + 117 个源码）
+├── Formula/                           # 187 个公式（69 个预编译 + 118 个源码）
 ├── Casks/                             # 29 个 cask（桌面 app / 输入法）
 ├── Patches/                           # glib / libssh2 / libtool / python 补丁
 ├── Widgets/antigravity-niang/         # antigravity 补丁成品构建（挂件源码 + asar 工具 + build.sh）
@@ -51,7 +51,7 @@ homebrew-tahoe/
 ├── audit_exceptions/                  # 装后 audit 豁免（mismatched_binary_allowlist.json）
 ├── updater/
 │   ├── UpdaterCore.swift              # 检查器共享核心（版本来源 / 比对 / 改写 / 输出协议）
-│   └── <name>.swift                   # 203 个检查器入口，与 Formula|Casks 一一同名
+│   └── <name>.swift                   # 204 个检查器入口，与 Formula|Casks 一一同名
 └── .github/workflows/
     ├── watch-updates.yml              # 每日自动 + 手动触发的批量版本 watcher（ubuntu-latest + Swift）
     ├── bottle.yml                     # 手动触发的制瓶 + 推 GHCR（macos-26-intel）
@@ -103,7 +103,7 @@ end
 
 ## 6. 当前收录
 
-> **186 个公式（69 个预编译直引 + 117 个源码包）**，`updater/` 共 203 个检查器（另有 `UpdaterCore.swift`）。
+> **187 个公式（69 个预编译直引 + 118 个源码包）**，`updater/` 共 204 个检查器（另有 `UpdaterCore.swift`）。
 
 ### 6.1 预编译直引（上游 macOS Intel 包）
 
@@ -184,6 +184,7 @@ end
 | 软件 | 版本 | 来源 | 备注 |
 | --- | --- | --- | --- |
 | `abseil` | 20260817.0 | core 拷入（源码） | 本仓 CMake；不构建 test helpers，移除 googletest 依赖；与 core 同名 |
+| `asciidoc` | 10.2.1 | core 同名接管（源码） | AsciiDoc 文本处理器；依赖本仓 `python@3.15`/`source-highlight`；jpeg-xl man 页构建 |
 | `ca-certificates` | 2026-12-03 | core 同名接管（源码） | Mozilla CA 根证书；零依赖；certifi 依赖 |
 | `certifi` | 2026.11.20 | core 同名接管（源码） | Python CA bundle；依赖本仓 `ca-certificates`/`python-setuptools`/`python@3.15`；sphinx-doc 依赖 |
 | `python-setuptools` | 84.2.1 | core 同名接管（源码） | Python 包管理工具；依赖本仓 `python@3.15`；certifi 构建依赖 |

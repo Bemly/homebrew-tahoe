@@ -13,7 +13,7 @@ class JpegXl < Formula
   end
 
 
-  depends_on "asciidoc" => :build
+  depends_on "bemly/tahoe/asciidoc" => :build
   depends_on "bemly/tahoe/cmake" => :build
   depends_on "docbook-xsl" => :build
   depends_on "bemly/tahoe/pkgconf" => [:build, :test]
