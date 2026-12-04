@@ -18,6 +18,12 @@ class LittleCms2 < Formula
     regex(/Little\s*CMS\s+v?(\d+(?:\.\d+)+)\s+released/im)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "47282b6106bacaa21ed72310ccbc3bc8537a10e178d9b73e0cce47b833ec333c"
+    sha256 cellar: :any, tahoe: "6fdd4324caf54447cafd0f369ade7abe33c94be49ca57b2f2c23842c50e1a4b9"
+  end
+
 
   depends_on "bemly/tahoe/jpeg-turbo"
   depends_on "bemly/tahoe/libtiff"
