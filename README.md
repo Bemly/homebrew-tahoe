@@ -61,7 +61,7 @@ brew install --cask bemly/tahoe/antigravity
 
 ## Packages
 
-> Total: **183 formulae** (69 prebuilt + 114 source-built) and **29 casks**.
+> Total: **186 formulae** (69 prebuilt + 117 source-built) and **29 casks**.
 
 ### CLI & Developer Tools — Prebuilt Formulae (69)
 
@@ -189,7 +189,7 @@ Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources an
 
 All runtime infrastructure uses its core name and is referenced as `bemly/tahoe/<name>`. These tokens cannot coexist with `homebrew/core`; switch the whole dependency stack rather than mixing individual libraries. `bison`, `openssl@3`, and `readline` remain `keg_only` following core semantics, and OpenSSL 3/4 stay on separate ABI lines.
 
-- **Same-name dependency libraries (73 source-built formulae, totaling 114 source-built formulae with the 41 above; `boost@1.85` prebuilt is also a same-name dependency)**:
+- **Same-name dependency libraries (76 source-built formulae, totaling 117 source-built formulae with the 41 above; `boost@1.85` prebuilt is also a same-name dependency)**:
   `abseil`, `bdw-gc`, `bison`, `brotli`, `c-ares`, `confuse`, `dynet`, `eigen@3`, `gettext`, `glib`, `gmp`, `gnu-sed`, `gnutls`, `guile`, `icu4c@78`, `jemalloc`, `json-c`, `libassuan`, `libev`, `libftdi`, `libgcrypt`, `libgpg-error`, `libidn2`, `libjaylink`, `libksba`, `libnghttp2`, `libpng`, `libpsl`, `libssh`, `libssh2`, `libtasn1`, `libunistring`, `libusb`, `libyaml`, `lz4`, `lzo`, `mpdecimal`, `ncurses`, `nettle`, `npth`, `openssl@3`, `openssl@4`, `p11-kit`, `pcre2`, `pinentry`, `pixman`, `pkgconf`, `python@3.14`, `readline`, `simdjson`, `snappy`, `spirv-tools`, `sqlite`, `svt-av1`, `vulkan-loader`, `webp`, `xz`, `zstd`, `aom`, `dav1d`, `libvmaf`, `boost`, `icu4c@79`, `giflib`, `highway`, `imath`, `libdeflate`, `libtiff`, `little-cms2`, `openexr`, `openjph`, `source-highlight`, `sphinx-doc`
   *(Note: `vulkan-loader` depends only on `vulkan-headers`, which ships an `all` bottle in `homebrew/core`.)*
 

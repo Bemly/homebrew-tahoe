@@ -10,7 +10,7 @@ class SphinxDoc < Formula
   head "https://github.com/sphinx-doc/sphinx.git", branch: "master"
 
 
-  depends_on "certifi"
+  depends_on "bemly/tahoe/certifi"
   depends_on "bemly/tahoe/python@3.15"
   depends_on arch: :x86_64
   depends_on macos: :tahoe
