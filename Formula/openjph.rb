@@ -7,6 +7,12 @@ class Openjph < Formula
   compatibility_version 8
   head "https://github.com/aous72/OpenJPH.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "01d7e6d83391d9bee161eb59dbe54ec014ccf3921b78885f8d4c1ea59d7ab6b2"
+    sha256 cellar: :any, tahoe: "0fefd116465e7a6e76043661676508c0c19c79497b2577700c9a1b02498d7e2d"
+  end
+
 
   depends_on "bemly/tahoe/cmake" => :build
   depends_on "bemly/tahoe/libtiff"
