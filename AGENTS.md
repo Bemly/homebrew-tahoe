@@ -43,7 +43,7 @@ Homebrew 官方从 macOS 26 起不再构建 `x86_64_tahoe` bottle（core 中为 
 homebrew-tahoe/
 ├── AGENTS.md                          # 本文件：开发约定与索引
 ├── README.md / README.zh.md           # 面向用户的使用说明（英文 / 中文）
-├── Formula/                           # 165 个公式（69 个预编译 + 96 个源码）
+├── Formula/                           # 183 个公式（69 个预编译 + 114 个源码）
 ├── Casks/                             # 29 个 cask（桌面 app / 输入法）
 ├── Patches/                           # glib / libssh2 / libtool / python 补丁
 ├── Widgets/antigravity-niang/         # antigravity 补丁成品构建（挂件源码 + asar 工具 + build.sh）
@@ -51,7 +51,7 @@ homebrew-tahoe/
 ├── audit_exceptions/                  # 装后 audit 豁免（mismatched_binary_allowlist.json）
 ├── updater/
 │   ├── UpdaterCore.swift              # 检查器共享核心（版本来源 / 比对 / 改写 / 输出协议）
-│   └── <name>.swift                   # 182 个检查器入口，与 Formula|Casks 一一同名
+│   └── <name>.swift                   # 200 个检查器入口，与 Formula|Casks 一一同名
 └── .github/workflows/
     ├── watch-updates.yml              # 每日自动 + 手动触发的批量版本 watcher（ubuntu-latest + Swift）
     ├── bottle.yml                     # 手动触发的制瓶 + 推 GHCR（macos-26-intel）
@@ -103,7 +103,7 @@ end
 
 ## 6. 当前收录
 
-> **165 个公式（69 个预编译直引 + 96 个源码包）**，`updater/` 共 182 个检查器（另有 `UpdaterCore.swift`）。
+> **183 个公式（69 个预编译直引 + 114 个源码包）**，`updater/` 共 200 个检查器（另有 `UpdaterCore.swift`）。
 
 ### 6.1 预编译直引（上游 macOS Intel 包）
 
@@ -184,6 +184,24 @@ end
 | 软件 | 版本 | 来源 | 备注 |
 | --- | --- | --- | --- |
 | `abseil` | 20260817.0 | core 拷入（源码） | 本仓 CMake；不构建 test helpers，移除 googletest 依赖；与 core 同名 |
+| `aom` | 3.15.3 | core 同名接管（源码） | AV1 编解码库；cmake；依赖本仓 `cmake`/`pkgconf`/`libvmaf`/`nasm`；libavif 依赖 |
+| `boost` | 1.92.0 | core 同名接管（源码） | C++ 库；依赖本仓 `icu4c@79`/`xz`/`zstd`；source-highlight 依赖 |
+| `dav1d` | 1.5.5 | core 同名接管（源码） | AV1 解码器；meson/ninja；依赖本仓 `nasm`；libavif 依赖 |
+| `giflib` | 6.1.3 | core 同名接管（源码） | GIF 库；webp/little-cms2/jpeg-xl 依赖 |
+| `highway` | 1.4.0 | core 同名接管（源码） | SIMD 库；本仓 cmake；jpeg-xl 依赖 |
+| `icu4c@79` | 79.1 | core 同名接管（源码） | `keg_only :shadowed_by_macos`；boost 依赖 |
+| `imath` | 3.2.3 | core 同名接管（源码） | Imath 数学库；cmake；openexr/jpeg-xl 依赖 |
+| `jpeg-xl` | 0.13.0 | core 同名接管（源码） | JPEG XL 编解码，提供 `cjxl`/`djxl`；cmake；依赖本仓 `giflib`/`highway`/`imath`/`little-cms2`/`openexr` 等 |
+| `libavif` | 1.4.2 | core 同名接管（源码） | AVIF 编解码，提供 `avifenc`/`avifdec`；cmake；依赖本仓 `aom`/`dav1d` |
+| `libdeflate` | 1.27 | core 同名接管（源码） | 快速压缩库；cmake；openexr 依赖 |
+| `libtiff` | 4.7.2 | core 同名接管（源码） | TIFF 库；依赖本仓 `webp`/`jpeg-turbo`/`xz`/`zstd` |
+| `libvmaf` | 3.2.1 | core 同名接管（源码） | 视频质量评估库；meson/ninja；aom 依赖 |
+| `little-cms2` | 2.20 | core 同名接管（源码） | Little CMS 色彩管理；依赖本仓 `jpeg-turbo`/`libtiff` |
+| `openexr` | 3.5.5 | core 同名接管（源码） | OpenEXR 库；cmake；依赖本仓 `imath`/`libdeflate`/`openjph` |
+| `openjph` | 0.33.0 | core 同名接管（源码） | JPEG2000 编码库；cmake；依赖本仓 `libtiff` |
+| `source-highlight` | 3.1.9 | core 同名接管（源码） | 源码高亮工具；autotools；依赖本仓 `boost`；asciidoc 依赖 |
+| `sphinx-doc` | 9.2.0 | core 同名接管（源码） | Python 文档生成器；依赖本仓 `python@3.15`；jpeg-xl 构建依赖 |
+| `webp` | 1.6.0 | core 同名接管（源码） | WebP 库；cmake；依赖本仓 `giflib`/`jpeg-turbo`/`libpng` |
 | `aria2` | 1.37.0 | core 拷入（源码） | autotools；`c-ares`/`libssh2`/`sqlite`/openssl@4 |
 | `audio.cpp` | 2026.11.24-0894a7cb | Bemly fork 固定 commit | CMake + in-tree ggml；Metal、三组 ASR 模型、Silero VAD 与预编译 metallib；gitHead 跟踪 main |
 | `automake` | 1.20 | core 拷入（源码） | 纯 autotools；无运行时依赖 |

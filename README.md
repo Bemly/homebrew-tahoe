@@ -61,7 +61,7 @@ brew install --cask bemly/tahoe/antigravity
 
 ## Packages
 
-> Total: **165 formulae** (69 prebuilt + 96 source-built) and **29 casks**.
+> Total: **183 formulae** (69 prebuilt + 114 source-built) and **29 casks**.
 
 ### CLI & Developer Tools — Prebuilt Formulae (69)
 
@@ -137,7 +137,7 @@ brew install --cask bemly/tahoe/antigravity
 | `z3` | Theorem prover, official macOS x64 prebuilt (`z3-<ver>-x64-osx-13.3.zip`, zero dependencies); same-name conflict with core |
 | `zig` | Zig toolchain, official `zig-x86_64-macos-<ver>.tar.xz` (Intel host); same-name conflict with core |
 
-### Source-Built User Formulae (39)
+### Source-Built User Formulae (41)
 
 Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources and distributed as GHCR bottles.
 
@@ -167,6 +167,8 @@ Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources an
 | `libtatsu` | Apple TSS library for the `libimobiledevice` stack |
 | `libusbmuxd` | USB multiplexor library for iOS devices |
 | `libzip` | ZIP archive library and tools, built with this tap's `cmake`, `xz`, and `zstd`; same-name conflict with core |
+| `jpeg-xl` | JPEG XL codec providing `cjxl`/`djxl`, built from core sources with tap dependency closure bottled on CI; same-name conflict with core |
+| `libavif` | AVIF codec providing `avifenc`/`avifdec`, built from core sources with tap `aom`/`dav1d` bottled on CI; same-name conflict with core |
 | `llama.cpp` | Bemly fork snapshot with Metal ggml, dynamic MoE, server/bench/perplexity and fingerprinted precompiled kernels; `gitHead` tracks `main` |
 | `make` | GNU make (installed as `gmake`), mirrored even though core has a tahoe bottle |
 | `mercurial` | Distributed version control system (`hg` + `chg`), built with this tap's `python@3.11`; same-name conflict with core |
@@ -187,8 +189,8 @@ Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources an
 
 All runtime infrastructure uses its core name and is referenced as `bemly/tahoe/<name>`. These tokens cannot coexist with `homebrew/core`; switch the whole dependency stack rather than mixing individual libraries. `bison`, `openssl@3`, and `readline` remain `keg_only` following core semantics, and OpenSSL 3/4 stay on separate ABI lines.
 
-- **Same-name dependency libraries (57 source-built formulae, totaling 96 source-built formulae with the 39 above; `boost@1.85` prebuilt is also a same-name dependency)**:
-  `abseil`, `bdw-gc`, `bison`, `brotli`, `c-ares`, `confuse`, `dynet`, `eigen@3`, `gettext`, `glib`, `gmp`, `gnu-sed`, `gnutls`, `guile`, `icu4c@78`, `jemalloc`, `json-c`, `libassuan`, `libev`, `libftdi`, `libgcrypt`, `libgpg-error`, `libidn2`, `libjaylink`, `libksba`, `libnghttp2`, `libpng`, `libpsl`, `libssh`, `libssh2`, `libtasn1`, `libunistring`, `libusb`, `libyaml`, `lz4`, `lzo`, `mpdecimal`, `ncurses`, `nettle`, `npth`, `openssl@3`, `openssl@4`, `p11-kit`, `pcre2`, `pinentry`, `pixman`, `pkgconf`, `python@3.14`, `readline`, `simdjson`, `snappy`, `spirv-tools`, `sqlite`, `svt-av1`, `vulkan-loader`, `xz`, `zstd`
+- **Same-name dependency libraries (73 source-built formulae, totaling 114 source-built formulae with the 41 above; `boost@1.85` prebuilt is also a same-name dependency)**:
+  `abseil`, `bdw-gc`, `bison`, `brotli`, `c-ares`, `confuse`, `dynet`, `eigen@3`, `gettext`, `glib`, `gmp`, `gnu-sed`, `gnutls`, `guile`, `icu4c@78`, `jemalloc`, `json-c`, `libassuan`, `libev`, `libftdi`, `libgcrypt`, `libgpg-error`, `libidn2`, `libjaylink`, `libksba`, `libnghttp2`, `libpng`, `libpsl`, `libssh`, `libssh2`, `libtasn1`, `libunistring`, `libusb`, `libyaml`, `lz4`, `lzo`, `mpdecimal`, `ncurses`, `nettle`, `npth`, `openssl@3`, `openssl@4`, `p11-kit`, `pcre2`, `pinentry`, `pixman`, `pkgconf`, `python@3.14`, `readline`, `simdjson`, `snappy`, `spirv-tools`, `sqlite`, `svt-av1`, `vulkan-loader`, `webp`, `xz`, `zstd`, `aom`, `dav1d`, `libvmaf`, `boost`, `icu4c@79`, `giflib`, `highway`, `imath`, `libdeflate`, `libtiff`, `little-cms2`, `openexr`, `openjph`, `source-highlight`, `sphinx-doc`
   *(Note: `vulkan-loader` depends only on `vulkan-headers`, which ships an `all` bottle in `homebrew/core`.)*
 
 ### Desktop Apps & Input Methods — Casks (29)

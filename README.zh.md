@@ -50,7 +50,7 @@ brew install --cask bemly/tahoe/antigravity
 
 ## 收录的软件
 
-> 共收录 **165 个公式**（69 个预编译直引 + 96 个源码代编译）与 **29 个 cask**。
+> 共收录 **183 个公式**（69 个预编译直引 + 114 个源码代编译）与 **29 个 cask**。
 
 ### CLI 与开发工具 — 预编译直引公式（69 个）
 
@@ -126,7 +126,7 @@ brew install --cask bemly/tahoe/antigravity
 | `z3` | 高性能定理证明器，官方 macOS x64 预编译包（`z3-<ver>-x64-osx-13.3.zip`，零依赖）；与 core 同名 |
 | `zig` | Zig 工具链，官方 `zig-x86_64-macos-<ver>.tar.xz`（Intel host）；与 core 同名 |
 
-### 源码代编译公式（39 个工具与专用栈）
+### 源码代编译公式（41 个工具与专用栈）
 
 在 `macos-26-intel` CI 上从 `homebrew/core` 或上游源码一次性编译出瓶，经 GHCR 分发。
 
@@ -156,6 +156,8 @@ brew install --cask bemly/tahoe/antigravity
 | `libtatsu` | Apple TSS 库，`libimobiledevice` 栈依赖 |
 | `libusbmuxd` | iOS 设备 USB 复用库 |
 | `libzip` | ZIP 归档库与工具，使用本源 `cmake`、`xz`、`zstd` 构建；与 core 同名 |
+| `jpeg-xl` | JPEG XL 编解码器，提供 `cjxl`/`djxl`，CI 从 core 源码连同依赖闭包代编译出瓶；与 core 同名 |
+| `libavif` | AVIF 编解码器，提供 `avifenc`/`avifdec`，CI 用本源 `aom`/`dav1d` 代编译出瓶；与 core 同名 |
 | `llama.cpp` | Bemly fork 快照，Metal ggml、动态 MoE、server/bench/perplexity 与带指纹的预编译内核；`gitHead` 跟踪 `main` |
 | `make` | GNU make（装成 `gmake`）；core 虽有 tahoe 瓶仍镜像 |
 | `mercurial` | 分布式版本控制系统（`hg` + `chg`），使用本 tap 的 `python@3.11` 现编出瓶；与 core 同名 |
@@ -177,7 +179,7 @@ brew install --cask bemly/tahoe/antigravity
 所有运行时基础设施均使用 core 原名，并按 `bemly/tahoe/<name>` 全名引用。这些 token 不能与 `homebrew/core` 共存，必须整栈切换，不能把单个同名库与 Core 版混装。`bison`、`openssl@3`、`readline` 按 core 语义保留 `keg_only`；OpenSSL 3 与 4 继续保持独立 ABI 线。
 
 - **同名接管的运行时依赖（57 个源码库，连同上述 39 个共 96 个源码代编译公式；`boost@1.85` 预编译包亦属同名依赖）**：
-  `abseil`、`bdw-gc`、`bison`、`brotli`、`c-ares`、`confuse`、`dynet`、`eigen@3`、`gettext`、`glib`、`gmp`、`gnu-sed`、`gnutls`、`guile`、`icu4c@78`、`jemalloc`、`json-c`、`libassuan`、`libev`、`libftdi`、`libgcrypt`、`libgpg-error`、`libidn2`、`libjaylink`、`libksba`、`libnghttp2`、`libpng`、`libpsl`、`libssh`、`libssh2`、`libtasn1`、`libunistring`、`libusb`、`libyaml`、`lz4`、`lzo`、`mpdecimal`、`ncurses`、`nettle`、`npth`、`openssl@3`、`openssl@4`、`p11-kit`、`pcre2`、`pinentry`、`pixman`、`pkgconf`、`python@3.14`、`readline`、`simdjson`、`snappy`、`spirv-tools`、`sqlite`、`svt-av1`、`vulkan-loader`、`xz`、`zstd`
+  `abseil`、`bdw-gc`、`bison`、`brotli`、`c-ares`、`confuse`、`dynet`、`eigen@3`、`gettext`、`glib`、`gmp`、`gnu-sed`、`gnutls`、`guile`、`icu4c@78`、`jemalloc`、`json-c`、`libassuan`、`libev`、`libftdi`、`libgcrypt`、`libgpg-error`、`libidn2`、`libjaylink`、`libksba`、`libnghttp2`、`libpng`、`libpsl`、`libssh`、`libssh2`、`libtasn1`、`libunistring`、`libusb`、`libyaml`、`lz4`、`lzo`、`mpdecimal`、`ncurses`、`nettle`、`npth`、`openssl@3`、`openssl@4`、`p11-kit`、`pcre2`、`pinentry`、`pixman`、`pkgconf`、`python@3.14`、`readline`、`simdjson`、`snappy`、`spirv-tools`、`sqlite`、`svt-av1`、`vulkan-loader`、`webp`、`xz`、`zstd`、`aom`、`dav1d`、`libvmaf`、`boost`、`icu4c@79`、`giflib`、`highway`、`imath`、`libdeflate`、`libtiff`、`little-cms2`、`openexr`、`openjph`、`source-highlight`、`sphinx-doc`
   *（注：`vulkan-loader` 仅运行时依赖在 core 中拥有 `all` 瓶的 `vulkan-headers`。）*
 
 ### 桌面应用与输入法 — Cask（29 个）
