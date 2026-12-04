@@ -6,6 +6,12 @@ class Imath < Formula
   license "BSD-3-Clause"
   compatibility_version 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "1c7259d7acfa1990a30b6e5fa2eb5f0093a4ee36e2362bd4137f549e046e1e7c"
+    sha256 cellar: :any, tahoe: "1e37d20eeaa7554a862e8db594039a133207cd297382116c494951567f2a9227"
+  end
+
 
   depends_on "bemly/tahoe/cmake" => :build
   depends_on arch: :x86_64
