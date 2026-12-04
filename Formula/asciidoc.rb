@@ -10,6 +10,12 @@ class Asciidoc < Formula
   compatibility_version 1
   head "https://github.com/asciidoc-py/asciidoc-py.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "c7e7ce142c4c6384450748e8b25576ba31d9f30e1d6632df1bb503d11f873237"
+    sha256 cellar: :any_skip_relocation, tahoe: "6aeceda6d61e396f62678771b702f3aa4c23df190bd0a563abf73ccf6983508e"
+  end
+
 
   depends_on "docbook"
   depends_on "bemly/tahoe/python@3.15"
