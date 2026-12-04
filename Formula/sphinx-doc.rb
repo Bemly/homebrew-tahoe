@@ -9,6 +9,12 @@ class SphinxDoc < Formula
   compatibility_version 1
   head "https://github.com/sphinx-doc/sphinx.git", branch: "master"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "ba97ae166ad2b4491fa6716d811984fbf9b495ca625be87998d58f0f89b159fc"
+    sha256 cellar: :any_skip_relocation, tahoe: "51ee0ae4b04399097267c29bc7343283c620f4f1a128a86c5d60fa4995cd15b0"
+  end
+
 
   depends_on "bemly/tahoe/certifi"
   depends_on "bemly/tahoe/python@3.15"
