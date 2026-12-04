@@ -6,6 +6,12 @@ class CaCertificates < Formula
   version "2026-12-03"
   license "MPL-2.0"
   compatibility_version 1
+
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "4ca0edbe8d1895835f294fc21d87efc00729986087d085fa7da36c9288a45043"
+    sha256 cellar: :any_skip_relocation, tahoe: "98ffc2d01043818ba39f67c9d66d22ab31538e5a84ee3d8a4f64c5c5ff4ca420"
+  end
   depends_on arch: :x86_64
   depends_on macos: :tahoe
 
