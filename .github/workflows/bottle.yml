@@ -426,11 +426,14 @@ jobs:
             #（如 sphinx-doc -> python@3.15 -> 本仓 pkgconf，同时 certifi 构建链引入
             # core 裸 pkgconf），同一 Cellar 名以两个 full_name 进 FormulaInstaller
             # 锁数组，macOS flock 同进程双开自锁，报 "already locked /usr/local/Cellar/pkgconf"
-            #（runs 47269616939/47272832099/47275255276 三次实测）。预先装好 pkgconf
-            # （幂等），使两者都命中已安装 keg、不再进入待装锁数组。
+            #（runs 47269616939/47272832099/47275255276 三次实测）。依赖已由下面的
+            # --only-dependencies 装齐，故此时对本体 install 加 --ignore-dependencies，
+            # 避免 FormulaInstaller 再次展开完整闭包而触发双锁。
+            ignore_deps=""
             dep_closure="$(HOMEBREW_NO_ENV_HINTS=1 brew deps --include-build --full-name "bemly/tahoe/$f" 2>/dev/null)"
             if grep -qx 'pkgconf' <<<"$dep_closure" && grep -qx 'bemly/tahoe/pkgconf' <<<"$dep_closure"; then
-              brew list --formula pkgconf >/dev/null 2>&1 || brew install --ignore-dependencies bemly/tahoe/pkgconf 2>&1 | tail -n 3
+              echo "::warning::${f} 依赖闭包含裸 pkgconf 与本仓 pkgconf 双 full_name，本体 install 用 --ignore-dependencies 规避自锁"
+              ignore_deps="--ignore-dependencies"
             fi
             # 仅当输出含 "already locked" 时对 --only-dependencies 重试（瞬时 flock），
             # 其它错误原样透传；set -e 下用 if 捕获避免提前中断。
@@ -469,9 +472,10 @@ jobs:
             # 其它错误原样透传（保留构建失败的真实性）。
             install_log="${RUNNER_TEMP}/install-${f//@/_}.log"
             for _attempt in 1 2 3; do
-              brew install --build-bottle "bemly/tahoe/$f" 2>&1 | tee "$install_log"
+              if brew install --build-bottle $ignore_deps "bemly/tahoe/$f" 2>&1 | tee "$install_log"; then
+                break
+              fi
               install_rc=${pipestatus[1]}
-              if [[ "$install_rc" -eq 0 ]]; then break; fi
               if ! grep -q "already locked" "$install_log"; then
                 exit "$install_rc"
               fi
