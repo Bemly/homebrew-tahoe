@@ -9,6 +9,12 @@ class Aom < Formula
   compatibility_version 1
   head "https://aomedia.googlesource.com/aom.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "d04cf7906d51e42961fbcfded0d2ae3be7bd006b002ead1bcb6f2b55862259cf"
+    sha256 cellar: :any, tahoe: "f7a850b724cd2e1e4d801e286ad0306d4aa2927b66c485af419fba0927398b4d"
+  end
+
 
   depends_on "bemly/tahoe/cmake" => :build
   depends_on "bemly/tahoe/pkgconf" => :build
