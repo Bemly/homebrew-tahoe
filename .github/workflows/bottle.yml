@@ -421,7 +421,35 @@ jobs:
             # 先用普通模式装齐依赖再制瓶：--build-bottle 下任一依赖无瓶即硬拒
             # （UnbottledError，如 python 大版本升级要现编；llvm/z3 实测）；普通模式
             # 无此检查，缺的倒瓶、没瓶的现编。幂等（满足即 no-op）；失败要红，不加 || true。
-            brew install --only-dependencies "bemly/tahoe/$f"
+            #
+            # 自锁防护：若依赖闭包同时含本仓全名 `bemly/tahoe/pkgconf` 与裸 `pkgconf`
+            #（如 sphinx-doc -> python@3.15 -> 本仓 pkgconf，同时 certifi 构建链引入
+            # core 裸 pkgconf），同一 Cellar 名以两个 full_name 进 FormulaInstaller
+            # 锁数组，macOS flock 同进程双开自锁，报 "already locked /usr/local/Cellar/pkgconf"
+            #（runs 47269616939/47272832099/47275255276 三次实测）。预先装好 pkgconf
+            # （幂等），使两者都命中已安装 keg、不再进入待装锁数组。
+            dep_closure="$(HOMEBREW_NO_ENV_HINTS=1 brew deps --include-build --full-name "bemly/tahoe/$f" 2>/dev/null)"
+            if grep -qx 'pkgconf' <<<"$dep_closure" && grep -qx 'bemly/tahoe/pkgconf' <<<"$dep_closure"; then
+              brew list --formula pkgconf >/dev/null 2>&1 || brew install --ignore-dependencies bemly/tahoe/pkgconf 2>&1 | tail -n 3
+            fi
+            # 仅当输出含 "already locked" 时对 --only-dependencies 重试（瞬时 flock），
+            # 其它错误原样透传；set -e 下用 if 捕获避免提前中断。
+            deps_log="${RUNNER_TEMP}/deps-${f//@/_}.log"
+            for _dattempt in 1 2 3; do
+              if brew install --only-dependencies "bemly/tahoe/$f" 2>&1 | tee "$deps_log"; then
+                break
+              fi
+              deps_rc=${pipestatus[1]}
+              if ! grep -q "already locked" "$deps_log"; then
+                exit "$deps_rc"
+              fi
+              if [[ "$_dattempt" -eq 3 ]]; then
+                echo "::error::${f} --only-dependencies 连续 3 次遭遇 keg 锁占用，放弃"
+                exit "$deps_rc"
+              fi
+              echo "::warning::${f} --only-dependencies 遭遇 keg 锁占用，等待 15s 后重试（$_dattempt/3）"
+              sleep 15
+            done
             # Homebrew 的 superenv shim 默认指向 core 的 pkg-config 公式；本仓已由
             # pkgconf 提供 pkg-config 兼容入口，必须显式覆盖环境变量，并把 shim 的
             # 固定目标链接到 pkgconf，覆盖 configure 直接调用 pkg-config 的情况。
