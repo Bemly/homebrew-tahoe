@@ -7,6 +7,12 @@ class Libavif < Formula
   license "BSD-2-Clause"
   compatibility_version 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "5692752b40c48832ac6bc85972dd76ac541fb35a776992326d0208443c94a49a"
+    sha256 cellar: :any, tahoe: "33962ec0443c0819ca583e67aa51434ac05eea5a773ed65908a3f929329a032e"
+  end
+
 
   depends_on "bemly/tahoe/cmake" => :build
   depends_on "bemly/tahoe/aom"
