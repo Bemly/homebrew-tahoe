@@ -12,6 +12,12 @@ class Webp < Formula
     regex(/libwebp[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "269ea0fc286b2bd8af1aad7fa295e6d8db06ab3516e623514bb62af2d7f5322c"
+    sha256 cellar: :any, tahoe: "91e7470dfaee10b07ca033c3526029d985d66ba15af1e3dc099740ab456946fe"
+  end
+
 
   depends_on "bemly/tahoe/cmake" => :build
   depends_on "bemly/tahoe/giflib"
