@@ -6,6 +6,12 @@ class PythonSetuptools < Formula
   license "MIT"
   compatibility_version 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "7c35d296eafe35baf2dd57610b57dd2f85b880d9e7df4a0d67edac5fef983888"
+    sha256 cellar: :any_skip_relocation, tahoe: "3c3b98f7d59765e8527487baad44fa4eebc41981078f7b14d77a233ebbf342d2"
+  end
+
 
   depends_on "bemly/tahoe/python@3.15" => [:build, :test]
   depends_on arch: :x86_64
