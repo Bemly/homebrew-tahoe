@@ -5,6 +5,12 @@ class Giflib < Formula
   sha256 "b65b66b99f0424b93525f987386f22fc5efb9da2bfc92ad4a532249aaffbab0e"
   license "MIT"
   compatibility_version 1
+
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "40eb9033cca87fcc2b517a194b98022717f6d670d9a93dfa9bca0a0e971f449b"
+    sha256 cellar: :any, tahoe: "37dd4cf5eace6dd9c9121b942fe8c9703360f752396862c4817ff2e16a7ea559"
+  end
   depends_on arch: :x86_64
   depends_on macos: :tahoe
 
