@@ -5,6 +5,12 @@ class Icu4cAT79 < Formula
   sha256 "06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99"
   license "Unicode-3.0"
   compatibility_version 1
+
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "1baebd56edfc18c70354a2cf7d54ba919c5883c68afb2101bd45b1246396ee3f"
+    sha256 cellar: :any, tahoe: "e9cecdb0c4d1b00314b21183516c680e999b156897642d9a38a3a3dc128f02dc"
+  end
   depends_on arch: :x86_64
   depends_on macos: :tahoe
 
