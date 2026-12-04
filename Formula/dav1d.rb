@@ -6,6 +6,12 @@ class Dav1d < Formula
   license "BSD-2-Clause"
   compatibility_version 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "36422b8170085a95659f2aae3eaaf7bea0a82158cb7273ba0d58a8c0c62bfdb2"
+    sha256 cellar: :any, tahoe: "ed8da7cf7ffcb535dccb9e462371d8351b3effe7e8c7cc5debb4eb0ccda04242"
+  end
+
 
   depends_on "bemly/tahoe/meson" => :build
   depends_on "bemly/tahoe/ninja" => :build
