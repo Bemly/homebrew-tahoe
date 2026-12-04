@@ -16,6 +16,12 @@ class Boost < Formula
     end
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "addcf22d23628788acae1d6555bfe501151f146dff7d5b51e96a9ddd1bbd83aa"
+    sha256 cellar: :any, tahoe: "c6d70f7a232930fc20f217a622c4a8cff506c65a770a643c99e3e8eec671f4b6"
+  end
+
 
   depends_on "bemly/tahoe/icu4c@79"
   depends_on "bemly/tahoe/xz"
