@@ -432,7 +432,28 @@ jobs:
             else
               unset PKG_CONFIG
             fi
-            brew install --build-bottle "bemly/tahoe/$f"
+            # --only-dependencies 的深层依赖链（如 sphinx-doc -> python@3.15 拉入
+            # mpdecimal/sqlite/openssl@4 等）在命令返回后，Ruby 子进程仍可能短暂持有
+            # pkgconf 等 keg 的 flock；紧接着 --build-bottle 会报
+            # "A brew install --only-dependencies process has already locked ..."
+            # 而整批失败（sphinx-doc 连续两次实测，非偶发）。锁在进程退出后即释放，
+            # 故对 install 本身重试：仅当输出含 "already locked" 时等待重来，
+            # 其它错误原样透传（保留构建失败的真实性）。
+            install_log="${RUNNER_TEMP}/install-${f//@/_}.log"
+            for _attempt in 1 2 3; do
+              brew install --build-bottle "bemly/tahoe/$f" 2>&1 | tee "$install_log"
+              install_rc=${pipestatus[1]}
+              if [[ "$install_rc" -eq 0 ]]; then break; fi
+              if ! grep -q "already locked" "$install_log"; then
+                exit "$install_rc"
+              fi
+              if [[ "$_attempt" -eq 3 ]]; then
+                echo "::error::${f} install 连续 3 次遭遇 keg 锁占用，放弃"
+                exit "$install_rc"
+              fi
+              echo "::warning::${f} install 遭遇 keg 锁占用，等待 15s 后重试（$_attempt/3）"
+              sleep 15
+            done
             brew bottle --root-url="$ROOT_URL" --json "bemly/tahoe/$f"
             # GHCR 镜像名不允许 @：node@22 → node/22（与 brew image_formula_name 一致）
             ghcr_name="${f//@//}"
