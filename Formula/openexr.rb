@@ -7,6 +7,12 @@ class Openexr < Formula
   license "BSD-3-Clause"
   compatibility_version 2
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "9a1b80507ce8978c106be5700d70406df1708ebe4527dcb4122a50b9facfb9ab"
+    sha256 cellar: :any, tahoe: "21d81178b6a9855b7289221842bd404154ba61fa9111bd2871c99d597929195a"
+  end
+
 
   depends_on "bemly/tahoe/cmake" => :build
   depends_on "bemly/tahoe/pkgconf" => :build
