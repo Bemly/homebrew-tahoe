@@ -6,6 +6,12 @@ class Libvmaf < Formula
   license "BSD-2-Clause-Patent"
   compatibility_version 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "4cbf62eca93b733fda1f2e0738aa4791a95de1d16f01473879dfe5f6f6b2d167"
+    sha256 cellar: :any, tahoe: "4d08fed77502a7e6da42200dcad2f75c74729f25efa6acfee25ead6ec92f2b5e"
+  end
+
 
   depends_on "bemly/tahoe/meson" => :build
   depends_on "bemly/tahoe/ninja" => :build
