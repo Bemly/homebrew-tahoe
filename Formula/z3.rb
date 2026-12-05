@@ -2,16 +2,16 @@ class Z3 < Formula
   desc "High-performance theorem prover"
   homepage "https://github.com/Z3Prover/z3"
   # 文件名里的 osx-13.3 会让 brew 扫成 "13.3"，必须显式声明真实版本
-  url "https://github.com/Z3Prover/z3/releases/download/z3-5.4.2/z3-5.4.2-x64-osx-13.3.zip"
-  version "5.4.2"
-  sha256 "0fe76a756f5ed63d2d92a326d3fa97f77db203285ff37722ba14ff9b8fafb3e8"
+  url "https://github.com/Z3Prover/z3/releases/download/z3-5.5.0/z3-5.5.0-x64-osx-13.3.zip"
+  version "5.5.0"
+  sha256 "20039fc7c6d9298da5deca1bee8d2f38a5ab820080fbaa9b3df02875f2c286f1"
   license "MIT"
   compatibility_version 5
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "9f0c85fcb0bd87a45e26aa8b6830c5f39558c2183ebc5e6e2599b35f41fd08b8"
-    sha256 cellar: :any, tahoe: "cf597a45d960ad46944eedbb26cba698c6f02fa4df811e5bdc0928c34126aac5"
+    manifest_sha256 "bf863f6600b19a01eb9eddd27c3263b6eb1c64e41cae9b47acbd1f8bd8567c80"
+    sha256 cellar: :any, tahoe: "dcd2f3f7da0575123b0e5693a7eabdf79055b7f4c8aba52a3bb0a0c5ff80761f"
   end
 
   depends_on arch: :x86_64
