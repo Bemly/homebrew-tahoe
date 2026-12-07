@@ -7,6 +7,12 @@ class Zoxide < Formula
   sha256 "e14c3f17aa93ff5b4478c96ed46fe364b3723a342c8cb2d9255c94b02f75ed76"
   license "MIT"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "d5b5c336d309783551bc33e672fdcf915fb1637cb96f43e068fc4ca70d283ebe"
+    sha256 cellar: :any_skip_relocation, tahoe: "ad3d49e62f9d43513e1a47367a5970aa9c79d51e2ec91195a0bd77a073b0db07"
+  end
+
   # 上游包是 thin x86_64 Mach-O，otool 只引用 libSystem/libiconv，零 brew 依赖；
   # core 有同名公式（0.10.0），二者共用 Cellar 不能并存。
   depends_on arch: :x86_64
