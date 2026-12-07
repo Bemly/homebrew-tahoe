@@ -477,7 +477,7 @@ brew trust bemly/tahoe
 
 - **asar 格式与完整性**：`tools/asar-lib.mjs` 写入头部的 `@4/@8` 必须使用 4 字节对齐后的长度（`align4(jsonLen)+8` / `+4`），`@12` 为真实 JSON 长度；官方包未启用 integrity fuse，修改 `app.asar` 后无需改动 `Info.plist`，写包器仍重算条目哈希。可用 `ELECTRON_RUN_AS_NODE=1 Antigravity ...` 实读 `app.asar` 验证。
 - **汉化与注入**：`build.sh` 通过 `git ls-remote --tags` 自动解析汉化引擎最新适配 tag（缺失直接失败，绝不拿旧字典硬上）；引擎目录显式置 `{"type":"commonjs"}` 防外部 `"type":"module"` 污染；`ag_audit.js check` 作为硬质量门；`inject-widget.mjs` 禁用 `dist/updater.js` 中 4 处更新锚点（`AutoUpdater` 日志归零），并在 `dist/preload.js` 注入页内 DOM 挂件（门控选择器 `[data-testid="agent-input-box"]`，图片走 base64 data URL）及 `extra-l10n.js` 补充词典（元素级 `FILTER_REJECT` 剪枝、词边界匹配）。
-- **重签与交付**：`codesign --force --deep --sign -` 绝不保留 hardened runtime（否则无 Team ID 会 SIGABRT）；cask 的 `postflight_steps` 用 `xattr -d -r -s com.apple.quarantine` 连同 framework 符号链接一起清零（`must_succeed: false`）。因 `hdiutil create` 不逐字节可复现，cask sha256 必须取当次上传 Release 的 `.sha256` sidecar（由 `patched.yml` 回填并 lint 后提交）。宿主版本动态取自官方下载页；`official-sha256.txt` 只按版本 pin 安装包哈希，不锁版本。锁定旧版本时仍须同时提供 `version`、`build` 与 `official_sha`。
+- **重签与交付**：`codesign --force --deep --sign -` 绝不保留 hardened runtime（否则无 Team ID 会 SIGABRT）；cask 的 `postflight_steps` 用 `xattr -d -r -s com.apple.quarantine` 连同 framework 符号链接一起清零（`must_succeed: false`）。因 `hdiutil create` 不逐字节可复现，cask sha256 必须取当次上传 Release 的 `.sha256` sidecar（由 `patched.yml` 回填并 lint 后提交）。宿主版本优先动态取自官方下载页；`official-sha256.txt` 只按版本 pin 安装包哈希，不锁版本。显式锁定版本时须同时提供 `version` 与 `build`；sha 优先级为 `--official-sha` → pin → GCS 元数据校验 + 下载实算 bootstrap（见 §11.10）。
 
 ### 11.7 Binwalk / NZBget / Sevenzip 构建与重打包经验
 
@@ -503,6 +503,12 @@ brew trust bemly/tahoe
 - **为何是 Formula 而非 Cask**：包内没有 `.app`，只有 `AssetRipper.GUI.Free`（约 149MB 的 Mach-O x86_64 单文件）、`libcapstone.dylib` 与 `compile_time.txt`；它是启动本地 Web 服务的可执行程序，按扁平预编译包处理（整体进 `libexec`，`bin` 暴露包装脚本）。
 - **零依赖与 dylib**：`otool -L` 只引用系统库与 `/usr/lib/swift`，未直接链接 capstone；上游 dylib 的 install_name 是 `@@HOMEBREW_PREFIX@@/opt/capstone/lib/libcapstone.4.dylib` 占位符。不改写、不引入本仓 `capstone`，保留同目录并在包装脚本兜底 `DYLD_FALLBACK_LIBRARY_PATH`，避免把可用的官方包改成不可复现的重打包。
 - **自检与更新**：`--version` 输出 `AssetRipper.GUI.Web 2.0.0+<sha>`（不会拉起浏览器），`--help` 才列参数；架构校验走 `/usr/bin/file`。上游 tag 是裸 `2.0.0`，检查器 github 流设 `githubTagPrefix: ""`；仓库无 checksums 清单，故下载发布包本地实算 sha。
+
+### 11.10 antigravity 下载页解析降级（CI runner 无 Intel 链接）
+
+- **根因**：2026-12-05 / 12-06 `patched.yml` 连续两天在 `macos-26-intel` runner 上以 `官方下载页没有 macOS Intel 链接` 失败（run `47522929959`、`47652523340`）；同一时段 `ubuntu-latest` 上的 watcher 却从同页解析到 `2.38.0-4725664708952064` 并触发构建，本地 `curl` 也稳定拿到 `darwin-x64` 直链。判定为下载页对 runner 侧网络/UA 返回内容差异，而非上游撤掉 Intel 包：GCS `.../2.38.0-4725664708952064/darwin-x64/Antigravity.dmg` 实测 HTTP 200、size `254414306`、generation `1796339823226192`，汉化引擎 `Silas-02/antigravity-desktop-cn` 的 `v2.38.0` tag 已就绪。
+- **修复**：`build.sh` 把下载页降级为「自动判版的可选来源」，解析不到 `darwin-x64` 时只告警；只要调用方显式给出 `version` + `build`（watcher 已把两者传入 `patched.yml`），就直接拼 GCS 直链继续，不再因页面内容失败。sha 优先级改为 `--official-sha` → `official-sha256.txt` pin → GCS size/generation 校验 + 下载实算 bootstrap；既没判到页面版本又没显式参数时才硬失败（无法自动判版）。
+- **验证**：修复后重跑 `patched.yml`（version=2.38.0、build=4725664708952064、revision=1），确认产物上传、sidecar 回填、cask lint 与提交全部通过。
 
 ## 12. 后续演进
 

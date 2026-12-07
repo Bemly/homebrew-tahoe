@@ -60,33 +60,48 @@ PIN_FILE="$WIDGET_DIR/official-sha256.txt"
 OFFICIAL_PAGE="$(mktemp)"
 HEADERS="$(mktemp)"
 trap 'rm -f "$OFFICIAL_PAGE" "$HEADERS"' EXIT
-curl -fsS "https://antigravity.google/download" -o "$OFFICIAL_PAGE"
-LATEST_HOST="$(python3 -c '
+# 下载页只是「自动判版」的可选来源：2026-12-05/06 CI 在 macos-26-intel runner
+# 上连续两天解析不到 darwin-x64（见 AGENTS.md §11.10），而 watcher 已把
+# version/build 传入 patched.yml、GCS 直链可直接拼出，页面不可用时不得阻断构建。
+LATEST_HOST=""
+if curl -fsS --max-time 30 "https://antigravity.google/download" -o "$OFFICIAL_PAGE"; then
+  LATEST_HOST="$(python3 -c '
 import re, sys
-s = open(sys.argv[1], encoding="utf-8").read()
+s = open(sys.argv[1], encoding="utf-8", errors="replace").read()
 m = re.search(r"https://storage\.googleapis\.com/antigravity-public/antigravity-hub/(\d+(?:\.\d+)+)-(\d+)/darwin-x64/Antigravity\.dmg", s)
-if not m: sys.exit("官方下载页没有 macOS Intel 链接")
-print(f"{m.group(1)}-{m.group(2)}")
-' "$OFFICIAL_PAGE")"
+print(f"{m.group(1)}-{m.group(2)}" if m else "")
+' "$OFFICIAL_PAGE" 2>/dev/null || true)"
+fi
 LATEST_APP="${LATEST_HOST%-*}"
 LATEST_BUILD="${LATEST_HOST##*-}"
 LATEST_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/${LATEST_HOST}/darwin-x64/Antigravity.dmg"
 PINNED_SHA="$(awk -v host="$LATEST_HOST" '$1==host {print $2; exit}' "$PIN_FILE" 2>/dev/null || true)"
+if [[ -z "$LATEST_HOST" ]]; then
+  printf '\033[33m[警告] 官方下载页未解析到 macOS Intel 链接；' >&2
+  if [[ -z "$APP_VERSION" || -z "$APP_BUILD" ]]; then
+    printf '且未显式指定 --version/--build，无法自动判版\033[0m\n' >&2
+    die "无法判定宿主版本：下载页无 Intel 链接且未显式锁定版本"
+  fi
+  printf '改用显式 --version/--build 的 GCS 直链继续\033[0m\n' >&2
+fi
 
 if [[ -z "$APP_VERSION" && -z "$APP_BUILD" ]]; then
   APP_VERSION="$LATEST_APP"
   APP_BUILD="$LATEST_BUILD"
   OFFICIAL_URL="$LATEST_URL"
   OFFICIAL_SHA="${OFFICIAL_SHA:-$PINNED_SHA}"
-elif [[ "$APP_VERSION" == "$LATEST_APP" ]] && [[ -z "$APP_BUILD" || "$APP_BUILD" == "$LATEST_BUILD" ]]; then
+elif [[ -n "$LATEST_HOST" && "$APP_VERSION" == "$LATEST_APP" ]] && [[ -z "$APP_BUILD" || "$APP_BUILD" == "$LATEST_BUILD" ]]; then
   APP_BUILD="$LATEST_BUILD"
   OFFICIAL_URL="$LATEST_URL"
   OFFICIAL_SHA="${OFFICIAL_SHA:-$PINNED_SHA}"
 else
   [[ -n "$APP_VERSION" ]] || die "指定 --build 时必须同时传入 --version"
   [[ -n "$APP_BUILD" ]] || die "锁定非最新宿主版本 ${APP_VERSION} 时必须同时传入 --build <构建号>（或使用 --version <版本>,<构建号>）"
-  [[ "$OFFICIAL_SHA" =~ ^[0-9a-f]{64}$ ]] || die "锁定非最新宿主版本 ${APP_VERSION}-${APP_BUILD} 时必须传入合法的 64 位 --official-sha <sha256>"
-  OFFICIAL_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/${APP_VERSION}-${APP_BUILD}/darwin-x64/Antigravity.dmg"
+  # sha 不再强制：优先 --official-sha，其次 pin；两者都缺时走下方
+  # GCS size/generation 校验 + 下载实算 bootstrap，与自动判版路径一致。
+  HOST="${APP_VERSION}-${APP_BUILD}"
+  OFFICIAL_SHA="${OFFICIAL_SHA:-$(awk -v host="$HOST" '$1==host {print $2; exit}' "$PIN_FILE" 2>/dev/null || true)}"
+  OFFICIAL_URL="https://storage.googleapis.com/antigravity-public/antigravity-hub/${HOST}/darwin-x64/Antigravity.dmg"
 fi
 HOST="${APP_VERSION}-${APP_BUILD}"
 
@@ -126,7 +141,7 @@ fi
 
 # 官方包约 240MB，按 SHA pin 缓存；新版本首次下载时按 host 临时缓存。
 say "下载官方 darwin-x64 dmg"
-echo "  官方下载页当前 Intel 版本：$LATEST_HOST"
+echo "  官方下载页当前 Intel 版本：${LATEST_HOST:-未解析到（使用显式锁定版本）}"
 echo "  本次构建版本：$HOST"
 echo "  直链 $OFFICIAL_URL"
 echo "  官方 GCS size=$EXPECTED_SIZE generation=$EXPECTED_GEN"
