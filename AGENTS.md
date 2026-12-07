@@ -519,6 +519,12 @@ brew trust bemly/tahoe
 - **shaderc（源码代编译）**：`google/shaderc` 没有 GitHub Releases（`releases/latest` 404），上游 downloads 页只有 storage.googleapis.com 的 rolling 构建产物且官方自述 "not QA / unsupported"，无法做版本化 sha pin；因此按源码公式收录，版本与三个 third_party pin 与 homebrew/core v2026.5 一致，在 `macos-26-intel` 一次性代编译出瓶。构建依赖写全名 `bemly/tahoe/cmake` 并 prepend PATH，避免裸 cmake 解析到无 Intel 瓶的 core。
 - **resource 判版陷阱**：`UpdaterCore.currentVersion` 取公式内第一处 `version "..."` 行；shaderc 的 git resource 若照抄 core 写 `version "<40位revision>"`，会被误当成公式版本并恒判 `newer-than-brew`。git resource 只写 `revision:`（版本由 revision 承担），公式版本回退到 URL 扫描的 2026.5，检查器（brew 流读 formulae.brew.sh）才报 `up-to-date`。
 
+### 11.12 shaderc 制瓶 runner 失联与分瓶规避
+
+- **现象**：2026-12-07 一次 `bottle.yml` 同时制 `shaderc,zoxide`（run `47820657260`），50 分钟后在「循环制瓶并推 GHCR」阶段 hosted runner 失联（`The hosted runner lost communication with the server`）；日志不可取、瓶块未写回、GHCR 无产物。公式列表按 shaderc 先 zoxide 后执行，两个包都未出瓶。
+- **根因判断**：shaderc 是源码包，一次构建同时展开 glslang + SPIRV-Tools + SPIRV-Headers 三个 DEPS resource 与 shaderc 本体，峰值 CPU/内存显著高于本仓既有源码包（spirv-tools 单独制瓶成功）；与 §11.7 中 Rust 工具链体积过大导致 hosted runner 失联同类。runner 失联后日志丢失，未取到具体 OOM 证据。
+- **规避**：① 分瓶——先单独制 zoxide，再单独制 shaderc，不让一个 runner 连续吃两个重任务；② shaderc 构建把 CMake 并行度降到 2（`ENV["CMAKE_BUILD_PARALLEL_LEVEL"] = "2"`）压低峰值资源。绝不因失联而放宽失败门槛或用 `continue-on-error` 掩盖。
+
 ## 12. 后续演进
 
 - [ ] 在真实多包更新下持续验证 `watch-updates.yml` → 单次 `bottle.yml` 端到端链路稳定性。

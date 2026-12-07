@@ -71,6 +71,10 @@ class Shaderc < Formula
   def install
     # 构建依赖写本仓全名；显式 prepend PATH 避免被 core 的 cmake shim 截获。
     ENV.prepend_path "PATH", Formula["bemly/tahoe/cmake"].opt_bin
+    # 一次构建要同时展开 glslang + SPIRV-Tools + SPIRV-Headers 三个 DEPS，
+    # hosted macos-26-intel runner 在默认满核并行下曾失联（见 AGENTS.md §11.12）；
+    # 降到 2 路并行压低峰值内存。只影响构建过程，不改变瓶内产物语义。
+    ENV["CMAKE_BUILD_PARALLEL_LEVEL"] = "2"
 
     resources.each do |res|
       res.stage(buildpath/"third_party"/res.name)
