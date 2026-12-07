@@ -46,6 +46,12 @@ class Shaderc < Formula
     end
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "dade55031ff4d4e466165b448b1b30b21ef23407ed5f557ae5b90cd2ce1c9c42"
+    sha256 cellar: :any, tahoe: "24e20a9c24d44efff7bc91f71bc392d8137f16951595fc687baeb6e2b97acea2"
+  end
+
   head do
     url "https://github.com/google/shaderc.git", branch: "main"
 
