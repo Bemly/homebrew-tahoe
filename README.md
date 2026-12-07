@@ -61,7 +61,7 @@ brew install --cask bemly/tahoe/antigravity
 
 ## Packages
 
-> Total: **187 formulae** (69 prebuilt + 118 source-built) and **29 casks**.
+> Total: **188 formulae** (70 prebuilt + 118 source-built) and **29 casks**.
 
 ### CLI & Developer Tools — Prebuilt Formulae (69)
 
@@ -69,6 +69,7 @@ brew install --cask bemly/tahoe/antigravity
 | --- | --- |
 | `aarch64-unknown-linux-gnu` | GCC cross toolchain targeting aarch64 Linux (Intel host prebuilt, thin x86_64); runtime deps use this tap's `guile`, `python@3.14`, `bdw-gc`, `xz`, and `zstd` |
 | `antigravity-cli` | Google Antigravity CLI (`agy`), repackaged from the official Intel macOS flat binary; version tracked from the official auto-updater manifest |
+| `assetripper` | Unity asset extractor/decompiler, official Intel prebuilt local Web GUI (`AssetRipper_mac_x64.tar.xz`, thin x86_64, zero brew deps, launched as `assetripper`); no same-name formula or cask in core |
 | `boost@1.85` | Boost C++ 1.85 libraries from third-party `prebuilt-boost` macOS x86 `static+shared` archive (dylibs get `@rpath` patched and re-signed ad-hoc); dependency of `freeling`; same-name conflict with core |
 | `bun` | JavaScript runtime/bundler/package manager, official Intel prebuilt (`bun-darwin-x64.zip`, ships `bun` + `bunx` symlink); same-name conflict with core |
 | `cabal-install` | CLI for Cabal/Hackage, official Intel prebuilt (`cabal-install-<ver>-x86_64-apple-darwin.tar.xz`, zero brew deps, no ghc bundled); same-name conflict with core |

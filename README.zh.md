@@ -50,7 +50,7 @@ brew install --cask bemly/tahoe/antigravity
 
 ## 收录的软件
 
-> 共收录 **187 个公式**（69 个预编译直引 + 118 个源码代编译）与 **29 个 cask**。
+> 共收录 **188 个公式**（70 个预编译直引 + 118 个源码代编译）与 **29 个 cask**。
 
 ### CLI 与开发工具 — 预编译直引公式（69 个）
 
@@ -58,6 +58,7 @@ brew install --cask bemly/tahoe/antigravity
 | --- | --- |
 | `aarch64-unknown-linux-gnu` | 面向 aarch64 Linux 的 GCC 交叉工具链（Intel host 预编译，thin x86_64）；运行时依赖走本源 `guile`、`python@3.14`、`bdw-gc`、`xz`、`zstd` |
 | `antigravity-cli` | Google Antigravity CLI（装成 `agy` 命令），官方 Intel macOS 扁平二进制重打包；版本跟随官方 auto-updater manifest |
+| `assetripper` | Unity 资源提取 / 反编译工具，官方 Intel 预编译本地 Web GUI（`AssetRipper_mac_x64.tar.xz`，thin x86_64、零 brew 依赖，`assetripper` 命令启动）；core 与 cask 均无同名包 |
 | `boost@1.85` | Boost C++ 库 1.85，取第三方 `prebuilt-boost` 的 macOS x86 `static+shared` 包（预编译 dylib 补 `@rpath` 后 ad-hoc 重签）；`freeling` 依赖；与 core 同名 |
 | `bun` | JS 运行时 / 打包 / 包管理器，取官方 Intel 预编译包（`bun-darwin-x64.zip`，提供 `bun` 与 `bunx` 软链）；与 core 同名 |
 | `cabal-install` | Cabal/Hackage 命令行工具，取官方 Intel 预编译包（`cabal-install-<ver>-x86_64-apple-darwin.tar.xz`，零 brew 依赖、不含 ghc）；与 core 同名 |

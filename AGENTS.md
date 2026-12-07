@@ -43,7 +43,7 @@ Homebrew 官方从 macOS 26 起不再构建 `x86_64_tahoe` bottle（core 中为 
 homebrew-tahoe/
 ├── AGENTS.md                          # 本文件：开发约定与索引
 ├── README.md / README.zh.md           # 面向用户的使用说明（英文 / 中文）
-├── Formula/                           # 187 个公式（69 个预编译 + 118 个源码）
+├── Formula/                           # 188 个公式（70 个预编译 + 118 个源码）
 ├── Casks/                             # 29 个 cask（桌面 app / 输入法）
 ├── Patches/                           # glib / libssh2 / libtool / python 补丁
 ├── Widgets/antigravity-niang/         # antigravity 补丁成品构建（挂件源码 + asar 工具 + build.sh）
@@ -51,7 +51,7 @@ homebrew-tahoe/
 ├── audit_exceptions/                  # 装后 audit 豁免（mismatched_binary_allowlist.json）
 ├── updater/
 │   ├── UpdaterCore.swift              # 检查器共享核心（版本来源 / 比对 / 改写 / 输出协议）
-│   └── <name>.swift                   # 204 个检查器入口，与 Formula|Casks 一一同名
+│   └── <name>.swift                   # 205 个检查器入口，与 Formula|Casks 一一同名
 └── .github/workflows/
     ├── watch-updates.yml              # 每日自动 + 手动触发的批量版本 watcher（ubuntu-latest + Swift）
     ├── bottle.yml                     # 手动触发的制瓶 + 推 GHCR（macos-26-intel）
@@ -103,7 +103,7 @@ end
 
 ## 6. 当前收录
 
-> **187 个公式（69 个预编译直引 + 118 个源码包）**，`updater/` 共 204 个检查器（另有 `UpdaterCore.swift`）。
+> **188 个公式（70 个预编译直引 + 118 个源码包）**，`updater/` 共 205 个检查器（另有 `UpdaterCore.swift`）。
 
 ### 6.1 预编译直引（上游 macOS Intel 包）
 
@@ -111,6 +111,7 @@ end
 | --- | --- | --- | --- |
 | `aarch64-unknown-linux-gnu` | 15.2.0 | messense 交叉工具链 GitHub Releases | 只收 Intel host 段；交叉到 aarch64 Linux；github 流 + `.sha256` sidecar；运行时依赖走本源 `guile`/`python@3.14`/`xz`/`zstd` |
 | `antigravity-cli` | 1.5.14 | Google GCS `antigravity-public` 的 `cli_mac_x64.tar.gz`（按构建号分目录） | 扁平裸二进制装成 `agy`；customRelease 跟官方 auto-updater manifest（只给 sha512，核心回退下载实算）；core 无同名公式 |
+| `assetripper` | 2.0.0 | GitHub `AssetRipper_mac_x64.tar.xz`（官方 Intel 预编译） | thin x86_64 单文件本地 Web GUI + 同目录 capstone dylib；零 brew 依赖；`--version` 自检；github 流 tag 裸版本号；core / cask 无同名 |
 | `boost@1.85` | 1.85.0 | MarkusJx/prebuilt-boost GitHub `boost-<ver>-macos-13-clang-static+shared-x86.tar.gz` | 第三方预编译 static+shared；dylib 补 `@rpath` + ad-hoc 重签；与 core 同名；freeling 依赖 |
 | `bun` | 1.4.5 | GitHub `bun-darwin-x64.zip` | 单二进制 + `bunx` 软链；显式 version 行；github 流（tag `bun-v`）+ `SHASUMS256.txt`；与 core 同名 |
 | `cabal-install` | 3.18.2.0 | GitHub `cabal-install-<ver>-x86_64-apple-darwin.tar.xz` | 官方 Intel 裸二进制（零 brew 依赖、不含 ghc）；github 流 tag `cabal-install-v` + `SHA256SUMS`；与 core 同名 |
@@ -495,6 +496,13 @@ brew trust bemly/tahoe
 - `toshllm` 保持 cask：`gitHead` 只比较 Bemly fork 的 pinned commit 与 `main` HEAD，主线领先时输出 `needs-source-build`，由 `patched.yml` 构建 dmg 并回填 Release URL/version/sha；分叉转人工同步。
 - `Widgets/toshllm/build.sh` 校验版本短 SHA 与 commit 一致，并读取 ToshLLM git tree 的 `vendor/llama.cpp`、`vendor/stable-diffusion.cpp`、`vendor/audio.cpp` gitlink，与三个公式 pin 完全一致才允许打包；不一致直接失败，避免同一 ToshLLM commit 随引擎瓶演进产出不同 App。
 - 三个引擎公式关闭 OpenSSL/OpenMP/WebP/WebM/pnpm 前端等可选外部依赖，使用 in-tree ggml、Metal 和系统 Accelerate；`bottle.yml` 先确保 Metal Toolchain 可用。llama 的内核目录必须带 `fingerprint`，sd/audio 的 `default.metallib` 在 CI 预编译。
+
+### 11.9 AssetRipper 预编译包与安装布局
+
+- **上游证据**：AssetRipper/AssetRipper 2.0.0（2026-08-24，stable）Release 提供六种平台资产；Intel macOS 为 `AssetRipper_mac_x64.tar.xz`，GitHub API `digest` 为 `sha256:1b3836f135d16845cb57595fadff5739cbb86d28caaf621005b4301dba9b5a56`，本地下载实算一致。第三方 wiki 的版本/资产清单只作线索，不作公式依据。
+- **为何是 Formula 而非 Cask**：包内没有 `.app`，只有 `AssetRipper.GUI.Free`（约 149MB 的 Mach-O x86_64 单文件）、`libcapstone.dylib` 与 `compile_time.txt`；它是启动本地 Web 服务的可执行程序，按扁平预编译包处理（整体进 `libexec`，`bin` 暴露包装脚本）。
+- **零依赖与 dylib**：`otool -L` 只引用系统库与 `/usr/lib/swift`，未直接链接 capstone；上游 dylib 的 install_name 是 `@@HOMEBREW_PREFIX@@/opt/capstone/lib/libcapstone.4.dylib` 占位符。不改写、不引入本仓 `capstone`，保留同目录并在包装脚本兜底 `DYLD_FALLBACK_LIBRARY_PATH`，避免把可用的官方包改成不可复现的重打包。
+- **自检与更新**：`--version` 输出 `AssetRipper.GUI.Web 2.0.0+<sha>`（不会拉起浏览器），`--help` 才列参数；架构校验走 `/usr/bin/file`。上游 tag 是裸 `2.0.0`，检查器 github 流设 `githubTagPrefix: ""`；仓库无 checksums 清单，故下载发布包本地实算 sha。
 
 ## 12. 后续演进
 
