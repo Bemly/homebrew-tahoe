@@ -50,9 +50,9 @@ brew install --cask bemly/tahoe/antigravity
 
 ## 收录的软件
 
-> 共收录 **188 个公式**（70 个预编译直引 + 118 个源码代编译）与 **29 个 cask**。
+> 共收录 **190 个公式**（71 个预编译直引 + 119 个源码代编译）与 **29 个 cask**。
 
-### CLI 与开发工具 — 预编译直引公式（69 个）
+### CLI 与开发工具 — 预编译直引公式（71 个）
 
 | 软件 | 说明 |
 | --- | --- |
@@ -126,8 +126,9 @@ brew install --cask bemly/tahoe/antigravity
 | `yt-dlp` | 音视频下载器，上游 universal macOS 单二进制（零依赖，不拖整套 Python 栈） |
 | `z3` | 高性能定理证明器，官方 macOS x64 预编译包（`z3-<ver>-x64-osx-13.3.zip`，零依赖）；与 core 同名 |
 | `zig` | Zig 工具链，官方 `zig-x86_64-macos-<ver>.tar.xz`（Intel host）；与 core 同名 |
+| `zoxide` | 更智能的 `cd` 命令，官方 Intel 预编译包（`zoxide-<ver>-x86_64-apple-darwin.tar.gz`，thin x86_64、零 brew 依赖，含 man 页与 bash/zsh/fish 补全）；与 core 同名 |
 
-### 源码代编译公式（41 个工具与专用栈）
+### 源码代编译公式（42 个工具与专用栈）
 
 在 `macos-26-intel` CI 上从 `homebrew/core` 或上游源码一次性编译出瓶，经 GHCR 分发。
 
@@ -169,6 +170,7 @@ brew install --cask bemly/tahoe/antigravity
 | `python@3.15` | Python 3.15 解释器（`mpdecimal`/`sqlite`/`openssl@4`/`xz`/`zstd`）；`meson` 依赖；与 core 同名 |
 | `qemu` | 通用模拟器/虚拟机（全量 68 目标，完整依赖闭包已在本仓出瓶） |
 | `sd.cpp` | Bemly Stable Diffusion fork 快照，patched Metal ggml、CLI/server 与预编译 `default.metallib`；关闭 WebP/WebM/前端；`gitHead` 跟踪 `main` |
+| `shaderc` | `glslc` / `libshaderc`，在 `macos-26-intel` 上从版本化 v2026.5 tag 现编（上游只有未版本化且自述 unsupported 的 rolling 构建）；DEPS 第三方 pin 与本仓 `cmake`；与 core 同名 |
 | `socat` | SOcket CAT 中继工具（`openssl@3`），源码现编出瓶 |
 | `vde` | 虚拟分布式以太网（Clang 26 下加 `-std=gnu17`），`qemu` 依赖 |
 | `wabt` | WebAssembly Binary Toolkit（`wat2wasm`/`wasm2wat` 等，`openssl@4`；上游 macOS 包仅 arm64） |

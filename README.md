@@ -61,9 +61,9 @@ brew install --cask bemly/tahoe/antigravity
 
 ## Packages
 
-> Total: **188 formulae** (70 prebuilt + 118 source-built) and **29 casks**.
+> Total: **190 formulae** (71 prebuilt + 119 source-built) and **29 casks**.
 
-### CLI & Developer Tools — Prebuilt Formulae (69)
+### CLI & Developer Tools — Prebuilt Formulae (71)
 
 | Package | Notes |
 | --- | --- |
@@ -137,8 +137,9 @@ brew install --cask bemly/tahoe/antigravity
 | `yt-dlp` | Feature-rich audio/video downloader, upstream universal macOS binary (zero dependencies; avoids pulling a full Python stack) |
 | `z3` | Theorem prover, official macOS x64 prebuilt (`z3-<ver>-x64-osx-13.3.zip`, zero dependencies); same-name conflict with core |
 | `zig` | Zig toolchain, official `zig-x86_64-macos-<ver>.tar.xz` (Intel host); same-name conflict with core |
+| `zoxide` | Smarter `cd` command, official Intel prebuilt (`zoxide-<ver>-x86_64-apple-darwin.tar.gz`, thin x86_64, zero brew deps, with man pages and bash/zsh/fish completions); same-name conflict with core |
 
-### Source-Built User Formulae (41)
+### Source-Built User Formulae (42)
 
 Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources and distributed as GHCR bottles.
 
@@ -180,6 +181,7 @@ Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources an
 | `python@3.15` | Python 3.15 interpreter (`mpdecimal`/`sqlite`/`openssl@4`/`xz`/`zstd`); used by `meson`; same-name conflict with core |
 | `qemu` | Generic machine emulator and virtualizer (68 targets, full tap dependency closure bottled on CI) |
 | `sd.cpp` | Bemly Stable Diffusion fork snapshot with patched Metal ggml, CLI/server and precompiled `default.metallib`; optional WebP/WebM/frontend disabled; `gitHead` tracks `main` |
+| `shaderc` | `glslc` / `libshaderc`, compiled on `macos-26-intel` from the versioned v2026.5 tag (upstream only ships unversioned, unsupported rolling builds); DEPS third-party pins and this tap's `cmake`; same-name conflict with core |
 | `socat` | SOcket CAT relay tool (`openssl@3`), compiled from source |
 | `vde` | Virtual distributed Ethernet (`-std=gnu17` for Clang 26), bottled dependency of `qemu` |
 | `wabt` | WebAssembly Binary Toolkit (`wat2wasm`/`wasm2wat` and friends, `openssl@4`; upstream macOS asset is arm64-only) |
@@ -190,7 +192,7 @@ Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources an
 
 All runtime infrastructure uses its core name and is referenced as `bemly/tahoe/<name>`. These tokens cannot coexist with `homebrew/core`; switch the whole dependency stack rather than mixing individual libraries. `bison`, `openssl@3`, and `readline` remain `keg_only` following core semantics, and OpenSSL 3/4 stay on separate ABI lines.
 
-- **Same-name dependency libraries (77 source-built formulae, totaling 118 source-built formulae with the 41 above; `boost@1.85` prebuilt is also a same-name dependency)**:
+- **Same-name dependency libraries (78 source-built formulae, totaling 119 source-built formulae with the 42 above; `boost@1.85` prebuilt is also a same-name dependency)**:
   `abseil`, `bdw-gc`, `bison`, `brotli`, `c-ares`, `confuse`, `dynet`, `eigen@3`, `gettext`, `glib`, `gmp`, `gnu-sed`, `gnutls`, `guile`, `icu4c@78`, `jemalloc`, `json-c`, `libassuan`, `libev`, `libftdi`, `libgcrypt`, `libgpg-error`, `libidn2`, `libjaylink`, `libksba`, `libnghttp2`, `libpng`, `libpsl`, `libssh`, `libssh2`, `libtasn1`, `libunistring`, `libusb`, `libyaml`, `lz4`, `lzo`, `mpdecimal`, `ncurses`, `nettle`, `npth`, `openssl@3`, `openssl@4`, `p11-kit`, `pcre2`, `pinentry`, `pixman`, `pkgconf`, `python@3.14`, `readline`, `simdjson`, `snappy`, `spirv-tools`, `sqlite`, `svt-av1`, `vulkan-loader`, `webp`, `xz`, `zstd`, `aom`, `dav1d`, `libvmaf`, `boost`, `icu4c@79`, `giflib`, `highway`, `imath`, `libdeflate`, `libtiff`, `little-cms2`, `openexr`, `openjph`, `source-highlight`, `sphinx-doc`
   *(Note: `vulkan-loader` depends only on `vulkan-headers`, which ships an `all` bottle in `homebrew/core`.)*
 

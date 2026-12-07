@@ -43,7 +43,7 @@ Homebrew 官方从 macOS 26 起不再构建 `x86_64_tahoe` bottle（core 中为 
 homebrew-tahoe/
 ├── AGENTS.md                          # 本文件：开发约定与索引
 ├── README.md / README.zh.md           # 面向用户的使用说明（英文 / 中文）
-├── Formula/                           # 188 个公式（70 个预编译 + 118 个源码）
+├── Formula/                           # 190 个公式（71 个预编译 + 119 个源码）
 ├── Casks/                             # 29 个 cask（桌面 app / 输入法）
 ├── Patches/                           # glib / libssh2 / libtool / python 补丁
 ├── Widgets/antigravity-niang/         # antigravity 补丁成品构建（挂件源码 + asar 工具 + build.sh）
@@ -51,7 +51,7 @@ homebrew-tahoe/
 ├── audit_exceptions/                  # 装后 audit 豁免（mismatched_binary_allowlist.json）
 ├── updater/
 │   ├── UpdaterCore.swift              # 检查器共享核心（版本来源 / 比对 / 改写 / 输出协议）
-│   └── <name>.swift                   # 205 个检查器入口，与 Formula|Casks 一一同名
+│   └── <name>.swift                   # 207 个检查器入口，与 Formula|Casks 一一同名
 └── .github/workflows/
     ├── watch-updates.yml              # 每日自动 + 手动触发的批量版本 watcher（ubuntu-latest + Swift）
     ├── bottle.yml                     # 手动触发的制瓶 + 推 GHCR（macos-26-intel）
@@ -103,7 +103,7 @@ end
 
 ## 6. 当前收录
 
-> **188 个公式（70 个预编译直引 + 118 个源码包）**，`updater/` 共 205 个检查器（另有 `UpdaterCore.swift`）。
+> **190 个公式（71 个预编译直引 + 119 个源码包）**，`updater/` 共 207 个检查器（另有 `UpdaterCore.swift`）。
 
 ### 6.1 预编译直引（上游 macOS Intel 包）
 
@@ -179,6 +179,7 @@ end
 | `yt-dlp` | 2026.10.26 | GitHub `yt-dlp_macos` 单二进制 | universal；零依赖；brew 模板流 |
 | `z3` | 5.3.3 | 官方 `z3-<ver>-x64-osx-13.3.zip` | 预编译；显式 version（URL 会扫成 13.3） |
 | `zig` | 0.17.1 | 官方 `zig-x86_64-macos-<ver>.tar.xz` | 预编译；与 core 同名 |
+| `zoxide` | 0.11.0 | GitHub `zoxide-<ver>-x86_64-apple-darwin.tar.gz` | 官方 Intel 预编译，thin x86_64 + man 页与三 shell 补全；零 brew 依赖；github 流；与 core 同名 |
 
 ### 6.2 源码 / 代编译（core 拷入或上游源码）
 
@@ -289,6 +290,7 @@ end
 | `qemu` | 11.1.3 | 上游源码 tar.xz | CI 代编译 68 目标；`glib`/`gnutls`/`jpeg-turbo`/`libpng`/`libusb`/`lzo`/`ncurses`/`pixman`/`capstone`/`dtc`/`libslirp`/`vde`/zstd |
 | `sd.cpp` | 2026.11.24-62953820 | Bemly fork 固定 commit | CMake + patched in-tree ggml；Metal CLI/server、关闭 WebP/WebM/前端、预编译 default.metallib；gitHead 跟踪 main |
 | `readline` | 8.3.6 | core 同名接管（源码） | 8.3 + 官方 001–006 补丁；`keg_only :shadowed_by_macos`；人工同步小版本 |
+| `shaderc` | 2026.5 | core 同名接管（源码） | `glslc` / `libshaderc`；上游无版本化预编译，CI 代编译；依赖本仓 `cmake`，DEPS 三个 resource pin；与 core 同名 |
 | `simdjson` | 5.3.0 | core 同名接管（源码） | 本 tap `cmake` |
 | `snappy` | 1.3.1 | core 同名接管（源码） | cmake；pkgconf 构建 |
 | `socat` | 1.8.1.3 | core 拷入（源码） | openssl@3；test 走回环 |
@@ -510,6 +512,12 @@ brew trust bemly/tahoe
 - **修复**：`build.sh` 把下载页降级为「自动判版的可选来源」，解析不到 `darwin-x64` 时只告警；只要调用方显式给出 `version` + `build`（watcher 已把两者传入 `patched.yml`），就直接拼 GCS 直链继续，不再因页面内容失败。sha 优先级改为 `--official-sha` → `official-sha256.txt` pin → GCS size/generation 校验 + 下载实算 bootstrap；既没判到页面版本又没显式参数时才硬失败（无法自动判版）。
 - **第二个根因（同轮暴露）**：页面修复后构建推进到 `inject-widget.mjs:75`，报 `dist/main.js 里没有汉化注入标记`。汉化引擎 v2.38.0 把 `__AG_CTX_MONITOR_START__` 降为可选模块标记（默认关闭，显式 `--context-monitor` 才注入），而注入脚本把它当成「汉化已执行」的硬判据；此时 `ag_audit.js check` 已通过、`app.asar.bak` 已存在，属判据过时而非未汉化。修复：前置检查与写回复验都改以「当前 `dist/main.js` 与 `app.asar.bak` 原始包内容不同」为准，绝不为了过门去开启原本关闭的监控模块。
 - **验证**：修复后重跑 `patched.yml`（version=2.38.0、build=4725664708952064、revision=1），确认产物上传、sidecar 回填、cask lint 与提交全部通过。
+
+### 11.11 zoxide 与 shaderc 收录决策
+
+- **zoxide（预编译直引）**：官方 v0.11.0 提供 `zoxide-0.11.0-x86_64-apple-darwin.tar.gz`（GitHub digest `e14c3f17…`），thin x86_64，只引用 libSystem/libiconv，零 brew 依赖；包内 man 页与 bash/zsh/fish 补全整体安装。core 有同名 0.10.0，共用 Cellar 不能并存。检查器走 github 流（tag 带 v）。
+- **shaderc（源码代编译）**：`google/shaderc` 没有 GitHub Releases（`releases/latest` 404），上游 downloads 页只有 storage.googleapis.com 的 rolling 构建产物且官方自述 "not QA / unsupported"，无法做版本化 sha pin；因此按源码公式收录，版本与三个 third_party pin 与 homebrew/core v2026.5 一致，在 `macos-26-intel` 一次性代编译出瓶。构建依赖写全名 `bemly/tahoe/cmake` 并 prepend PATH，避免裸 cmake 解析到无 Intel 瓶的 core。
+- **resource 判版陷阱**：`UpdaterCore.currentVersion` 取公式内第一处 `version "..."` 行；shaderc 的 git resource 若照抄 core 写 `version "<40位revision>"`，会被误当成公式版本并恒判 `newer-than-brew`。git resource 只写 `revision:`（版本由 revision 承担），公式版本回退到 URL 扫描的 2026.5，检查器（brew 流读 formulae.brew.sh）才报 `up-to-date`。
 
 ## 12. 后续演进
 
