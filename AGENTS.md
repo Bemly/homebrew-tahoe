@@ -508,6 +508,7 @@ brew trust bemly/tahoe
 
 - **根因**：2026-12-05 / 12-06 `patched.yml` 连续两天在 `macos-26-intel` runner 上以 `官方下载页没有 macOS Intel 链接` 失败（run `47522929959`、`47652523340`）；同一时段 `ubuntu-latest` 上的 watcher 却从同页解析到 `2.38.0-4725664708952064` 并触发构建，本地 `curl` 也稳定拿到 `darwin-x64` 直链。判定为下载页对 runner 侧网络/UA 返回内容差异，而非上游撤掉 Intel 包：GCS `.../2.38.0-4725664708952064/darwin-x64/Antigravity.dmg` 实测 HTTP 200、size `254414306`、generation `1796339823226192`，汉化引擎 `Silas-02/antigravity-desktop-cn` 的 `v2.38.0` tag 已就绪。
 - **修复**：`build.sh` 把下载页降级为「自动判版的可选来源」，解析不到 `darwin-x64` 时只告警；只要调用方显式给出 `version` + `build`（watcher 已把两者传入 `patched.yml`），就直接拼 GCS 直链继续，不再因页面内容失败。sha 优先级改为 `--official-sha` → `official-sha256.txt` pin → GCS size/generation 校验 + 下载实算 bootstrap；既没判到页面版本又没显式参数时才硬失败（无法自动判版）。
+- **第二个根因（同轮暴露）**：页面修复后构建推进到 `inject-widget.mjs:75`，报 `dist/main.js 里没有汉化注入标记`。汉化引擎 v2.38.0 把 `__AG_CTX_MONITOR_START__` 降为可选模块标记（默认关闭，显式 `--context-monitor` 才注入），而注入脚本把它当成「汉化已执行」的硬判据；此时 `ag_audit.js check` 已通过、`app.asar.bak` 已存在，属判据过时而非未汉化。修复：前置检查与写回复验都改以「当前 `dist/main.js` 与 `app.asar.bak` 原始包内容不同」为准，绝不为了过门去开启原本关闭的监控模块。
 - **验证**：修复后重跑 `patched.yml`（version=2.38.0、build=4725664708952064、revision=1），确认产物上传、sidecar 回填、cask lint 与提交全部通过。
 
 ## 12. 后续演进

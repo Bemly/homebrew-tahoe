@@ -27,7 +27,10 @@ const UPDATE_DISABLED_MARK = '自动更新已由 bemly/tahoe 补丁禁用';
 const WIDGET_MARK = '__AGY_WIDGET_START__';
 const PAGE_MARK = '__AGY_WIDGET_PAGE_START__';
 const L10N_MARK = '__AGY_EXTRA_L10N_START__';
-const CN_MARK = '__AG_CTX_MONITOR_START__';
+// 汉化引擎 v2.38.0 起上下文监控模块默认关闭，__AG_CTX_MONITOR_START__ 只是可选标记，
+// 不能再作为「汉化已执行」的判据。引擎无条件留下 app.asar.bak（官方原始包），
+// 改以「dist/main.js 相对原始包确有改写」为准——不为了过门去开原本关闭的模块。
+const BACKUP_SUFFIX = '.bak';
 
 // 页内 DOM 形态：UI 代码追加进宿主自己的 dist/preload.js（与汉化引擎面板同路径），
 // asar 里只放主进程模块与素材，不再有任何独立渲染层文件/窗口。
@@ -71,8 +74,15 @@ const entries = loadEntries(parsed);
 
 const main = entries.get('dist/main.js');
 if (!main) throw new Error('asar 内没有 dist/main.js，包结构不符合预期');
-if (!main.content.toString('utf8').includes(CN_MARK)) {
-  throw new Error('dist/main.js 里没有汉化注入标记 —— 请先跑汉化引擎，再注入挂件');
+const backupPath = asarPath + BACKUP_SUFFIX;
+if (!fs.existsSync(backupPath)) {
+  throw new Error('缺少 app.asar.bak 原始包备份 —— 请先跑汉化引擎，再注入挂件');
+}
+const originalMain = readEntry(parseAsar(backupPath), 'dist/main.js');
+if (!originalMain) throw new Error('app.asar.bak 内没有 dist/main.js，无法核对汉化');
+const currentMain = main.content.toString('utf8');
+if (originalMain.toString('utf8') === currentMain) {
+  throw new Error('dist/main.js 与官方原始包一致 —— 请先跑汉化引擎，再注入挂件');
 }
 
 for (const patch of updaterPatches) {
@@ -145,7 +155,7 @@ const preloadText = readEntry(verify, 'dist/preload.js').toString('utf8');
 const widgetMainText = readEntry(verify, 'dist/gyWidgetMain.js').toString('utf8');
 const checks = [
   ['main.js 含挂件注入块', mainText.includes(WIDGET_MARK) && mainText.includes("require('./gyWidgetMain.js')")],
-  ['main.js 仍含汉化注入块', mainText.includes(CN_MARK)],
+  ['main.js 仍与原始包不同（汉化改写保留）', mainText !== readEntry(parseAsar(backupPath), 'dist/main.js').toString('utf8')],
   ['updater.js 已禁自更新', updaterText.includes(UPDATE_DISABLED_MARK) && updaterText.includes('autoDownload = false') && updaterText.includes('autoInstallOnAppQuit = false')],
   ['preload.js 含页内挂件块', preloadText.includes(PAGE_MARK) && preloadText.includes('agent-input-box')],
   ['preload.js 含补充词典块', preloadText.includes(L10N_MARK) && preloadText.includes('哈基米') && preloadText.includes('编排器')],
