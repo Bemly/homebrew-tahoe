@@ -7,6 +7,12 @@ class Assetripper < Formula
   sha256 "1b3836f135d16845cb57595fadff5739cbb86d28caaf621005b4301dba9b5a56"
   license "GPL-3.0"
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "ace81600615b264caed0abd8d29fd8978c470a3ff855a77ff7e925540b81a8c5"
+    sha256 cellar: :any, tahoe: "57b5631b2d70fe8e7d62f3d46ee27791681f949b99c511475b25f3ff53f20996"
+  end
+
   # 上游包是 thin x86_64 Mach-O，otool 只引用系统库 / Swift 运行时，
   # 零 brew 运行时依赖；core 与 homebrew-cask 均无同名包。
   depends_on arch: :x86_64
