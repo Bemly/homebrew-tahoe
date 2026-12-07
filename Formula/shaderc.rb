@@ -104,9 +104,12 @@ class Shaderc < Formula
 
     arch = Utils.safe_popen_read("/usr/bin/file", "-b", bin/"glslc")
     odie "架构校验失败：#{arch.strip}" unless arch.include?("x86_64")
-    ver = Utils.safe_popen_read(bin/"glslc", "--version")[/\d+\.\d+\.\d+/]
-    odie "版本自检失败：#{ver.inspect}" if ver.blank?
-    ohai "shaderc #{ver}（#{arch.strip}）"
+    # glslc --version 首行是 "shaderc v2026.5-rc1 ..."，后续行还有
+    # spirv-tools / glslang 的版本；不能对整个输出跑通用三段数字正则，
+    # 否则会误匹配到 glslang 的 11.1.0 而假绿。只校验首行含公式版本。
+    first_line = Utils.safe_popen_read(bin/"glslc", "--version").lines.first.to_s.strip
+    odie "版本自检失败：期望 #{version}，实际 #{first_line}" unless first_line.include?(version.to_s)
+    ohai "shaderc #{version}（#{arch.strip}）"
   end
 
   def caveats
