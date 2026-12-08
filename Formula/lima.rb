@@ -1,14 +1,15 @@
 class Lima < Formula
   desc "Linux virtual machines"
   homepage "https://lima-vm.io/"
-  url "https://github.com/lima-vm/lima/releases/download/v2.3.0/lima-2.3.0-Darwin-x86_64.tar.gz"
-  sha256 "d58bc7d6b8158d638720d8c8fdb17eb58527dfead6a29a5b60f48a35ee4a65a6"
+  url "https://github.com/lima-vm/lima/releases/download/v2.3.1/lima-2.3.1-Darwin-x86_64.tar.gz"
+  sha256 "56a2c9f6a78267d333ebd48da3e254898dc5dce81eb16757e8908404de909baf"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any_skip_relocation, tahoe: "e1f5a113d163c0d446198630833798f540a68eff63c5e52bd98380d4bfdc89df"
+    manifest_sha256 "f9f261860fb97a06dd2d1991bd857cf0edbd05a6b836060d9fad9b985bc5f18d"
+    sha256 cellar: :any_skip_relocation, tahoe: "26b6e2823eeeb7ef28c663181ae24c4d7f5944076a453b317df409814be4c6be"
   end
 
   depends_on arch: :x86_64
