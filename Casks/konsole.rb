@@ -2,15 +2,15 @@ cask "konsole" do
   # KDE CI 的两个架构独立出包，版本号可能不同；各自维护 version/sha/url。
   # 每个架构镜像到本仓 Release（tag konsole-<该架构版本>），旧快照按架构清理。
   on_arm do
-    version "5524"
-    sha256 "5f7adfa47d9010b3bdf68e804448c943b17fd2c450daaedffc29e1d16ccc56b9"
-    url "https://github.com/Bemly/homebrew-tahoe/releases/download/konsole-5524/konsole-master-5524-macos-clang-arm64.dmg"
+    version "5536"
+    sha256 "ad0722e8bcef4c4eb5cb72b154ac3627657796f16eae28b4905304bd5d2f8d9a"
+    url "https://github.com/Bemly/homebrew-tahoe/releases/download/konsole-5536/konsole-master-5536-macos-clang-arm64.dmg"
   end
 
   on_intel do
-    version "5524"
-    sha256 "43847e1e4801bff7e70a957f4d9d612d21fce7492f2dd7bb2d312bc29d55f1a6"
-    url "https://github.com/Bemly/homebrew-tahoe/releases/download/konsole-5524/konsole-master-5524-macos-clang-x86_64.dmg"
+    version "5536"
+    sha256 "a81fb635133bffa3610b639bc7819471b0b2bf399d932aa461beb41684b679b9"
+    url "https://github.com/Bemly/homebrew-tahoe/releases/download/konsole-5536/konsole-master-5536-macos-clang-x86_64.dmg"
   end
 
   name "Konsole"

@@ -1,6 +1,6 @@
 cask "lody" do
-  version "0.119.0"
-  sha256 "0bd24cbd4d3d41fd9426d8a53b82e349eab2410c7685afb52d96927eeb79cb95"
+  version "0.120.0"
+  sha256 "121e1bbda4e6ea69a9fb2060a53329a2ca1000e99ecfc60a70e773d11e9a78b6"
 
   # 镜像到本仓 Release（tag lody-<ver>，资产名沿用上游 basename）：
   # 本 tap 政策是所有 cask 都镜像最新版；url 用 #{version} 双插值（tag 与资产名
@@ -8,7 +8,7 @@ cask "lody" do
   # 上游按架构分包，core cask 默认 URL 是 arm64；本 tap 只取 Intel x64 dmg。
   # 版本更新由 updater/lody.swift 跟 core cask 版本（brewCask 流），有更新时
   # 下载、上传 Release、改写本文件。
-  url "https://github.com/Bemly/homebrew-tahoe/releases/download/lody-0.119.0/Lody-0.119.0-x64.dmg"
+  url "https://github.com/Bemly/homebrew-tahoe/releases/download/lody-0.120.0/Lody-0.120.0-x64.dmg"
   name "Lody"
   desc "Share coding agent sessions across desktop and mobile"
   homepage "https://lody.ai/"

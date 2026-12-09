@@ -1,10 +1,10 @@
 cask "qwen-ime" do
-  version "1.2.70.68"
-  sha256 "2d120dd7f64fad5dea35609c87db031caf6c7c6ae056543ed0f387e7c13d1bf7"
+  version "1.3.0.70"
+  sha256 "1789a674796244b1e28a94396b633030dba6413270699ff71b3074847bdde1b0"
 
   # 镜像到本仓 Release（上游 CDN 链接带构建号与 fp token，直接引用不稳；
   # watcher 下载后上传到 qwen-ime-<ver>，URL 指 Release 资产）。
-  url "https://github.com/Bemly/homebrew-tahoe/releases/download/qwen-ime-1.2.70.68/QwenimeMac_V1.2.70.68_mac_pf8002_.zh-cn._release_.Build3316798.dmg"
+  url "https://github.com/Bemly/homebrew-tahoe/releases/download/qwen-ime-1.3.0.70/QwenimeMac_V1.3.0.70_mac_pf8002_.zh-cn._release_.Build3333952.dmg"
   name "Qwen Input Method"
   desc "Qwen AI input method"
   homepage "https://ime.qianwen.com/"
