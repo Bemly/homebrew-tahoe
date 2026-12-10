@@ -1,5 +1,5 @@
 cask "github-copilot-app" do
-  version "1.6.2"
+  version "1.7.0"
   # 上游 github/app 按架构分包：core 的 url/sha 是 darwin-arm64 的，本 tap 取
   # GitHub-Copilot-darwin-x64.dmg（主二进制 file 实测 x86_64 thin）。
   # Intel 包的 sha256 由检查器下载实算（core 那份属于另一个架构的包，不能用）。
@@ -9,9 +9,9 @@ cask "github-copilot-app" do
   # API（api/cask/github-copilot-app.json 的 .version）；上游另有 floating
   # 短链 gh.io/copilot-app-mac-intel（releases/latest/download/...）——HEAD
   # 探测不跟随跳转，检查器只能用版本化直链。
-  sha256 "69835e9fc30abc669e6ade02fa8a7aec6074fc53fd4cd549effbd98ccffd43cf"
+  sha256 "721e86bc3b84a7409a9bb0208b053800cde557599b85caac76143f8008ce174a"
 
-  url "https://github.com/Bemly/homebrew-tahoe/releases/download/github-copilot-app-1.6.2/GitHub-Copilot-darwin-x64.dmg"
+  url "https://github.com/Bemly/homebrew-tahoe/releases/download/github-copilot-app-1.7.0/GitHub-Copilot-darwin-x64.dmg"
   name "GitHub Copilot"
   desc "Native client for GitHub Copilot"
   homepage "https://github.com/github/app"
