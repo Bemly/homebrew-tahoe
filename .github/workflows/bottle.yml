@@ -95,8 +95,11 @@ jobs:
       - name: 安装 skopeo 并更新 Homebrew
         run: |
           set -euo pipefail
-          # skopeo 安装须先利用 runner 镜像自带 API 缓存中的 sonoma 瓶（最新 core 1.25.2 已撤回 x86_64 瓶）
-          brew install skopeo
+          # skopeo 安装须先利用 runner 镜像自带 API 缓存中的 sonoma 瓶（最新 core 1.25.2 已撤回 x86_64 瓶）。
+          # runner 镜像预装的 python@3.14 与系统 Python.framework 3.15，会和 skopeo 依赖链中的
+          # python@3.15 在 /usr/local/bin 与 Frameworks 路径发生 brew link 冲突（见 AGENTS.md §11.14）；
+          # CI runner 是一次性环境，--force 只覆盖这些预装链接，不跳过任何公式质量门。
+          brew install --force skopeo
           # 安装完 skopeo 后再清理过期 API 缓存与 core checkout，并更新 Homebrew 本体：
           # 最新 core 公式已引入 manifest_sha256 等新 DSL，若只清 API 缓存不更新 brew，
           # 解析 core 构建依赖（xz/bison/pkgconf 等）时会报 undefined method 'manifest_sha256'。

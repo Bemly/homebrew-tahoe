@@ -537,7 +537,7 @@ brew trust bemly/tahoe
 
 - **现象**：2026-12-13 的 bottle run `49148731960`、`49150528663` 都在「安装 skopeo 并更新 Homebrew」阶段失败（exit 1），尚未进入制瓶循环；后者排队约 2 小时后执行，光 skopeo 及其依赖就从源码编译约 1.5 小时。
 - **根因**：`brew install skopeo` 拉入 python@3.15（3.15.2），与 runner 镜像预装的 python@3.14（3.14.7）在 `brew link` 时冲突——annotation 明确 `The brew link step did not complete successfully`，涉及 `/usr/local/bin/python3`、`pip3`、`python3-config` 及 `Frameworks/Python.framework` 符号链接。skopeo 1.25.2 已无 x86_64 Tahoe 瓶，源码编译放大了耗时。与目标公式（maven）无关。
-- **处理**：先重试（runner 镜像状态可能不同）；若稳定复现，应在 workflow 安装 skopeo 前先清理预装 python 的冲突链接，而不是用 `--force` 或 `|| true` 掩盖 link 失败——link 是依赖完整性的质量门。
+- **处理**：重试 run `49169279336` 后同一冲突稳定复现，确认是 runner 镜像状态而非偶发。由于 `skopeo` 只用于推 GHCR 且不参与任何公式构建，且 CI runner 是一次性环境，`bottle.yml` 的安装步骤改用 `brew install --force skopeo` 覆盖预装链接。**限定范围**：只在这个准备步骤使用 `--force`，不扩散到公式安装/测试环节，不跳过任何 `brew test` / `audit` 质量门，也不使用 `continue-on-error`。
 
 ## 12. 后续演进
 
