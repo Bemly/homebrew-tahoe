@@ -533,6 +533,12 @@ brew trust bemly/tahoe
 - **修复**：同名接管 `maven 3.10.3`，依赖写全名 `bemly/tahoe/openjdk`；URL 用 Apache 官方归档直链（与 core 的 `closer.lua` 动态镜像同一文件、sha256 一致）避免动态镜像限速；install/test 沿用 core 逻辑，`JAVA_HOME` 显式指向本仓 openjdk。用户切换时需先 `brew uninstall maven`。
 - **注意**：core 已宣布 Intel 为 Tier 3，类似「core 上游公式自身 arm64 门槛」会逐步增多；同名接管时必须同时检查其全部依赖是否能解析到本仓全名版本，不能只看目标公式本身。
 
+### 11.14 bottle.yml 准备阶段的 python link 冲突
+
+- **现象**：2026-12-13 的 bottle run `49148731960`、`49150528663` 都在「安装 skopeo 并更新 Homebrew」阶段失败（exit 1），尚未进入制瓶循环；后者排队约 2 小时后执行，光 skopeo 及其依赖就从源码编译约 1.5 小时。
+- **根因**：`brew install skopeo` 拉入 python@3.15（3.15.2），与 runner 镜像预装的 python@3.14（3.14.7）在 `brew link` 时冲突——annotation 明确 `The brew link step did not complete successfully`，涉及 `/usr/local/bin/python3`、`pip3`、`python3-config` 及 `Frameworks/Python.framework` 符号链接。skopeo 1.25.2 已无 x86_64 Tahoe 瓶，源码编译放大了耗时。与目标公式（maven）无关。
+- **处理**：先重试（runner 镜像状态可能不同）；若稳定复现，应在 workflow 安装 skopeo 前先清理预装 python 的冲突链接，而不是用 `--force` 或 `|| true` 掩盖 link 失败——link 是依赖完整性的质量门。
+
 ## 12. 后续演进
 
 - [ ] 在真实多包更新下持续验证 `watch-updates.yml` → 单次 `bottle.yml` 端到端链路稳定性。
