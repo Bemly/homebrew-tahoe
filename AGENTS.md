@@ -43,7 +43,7 @@ Homebrew 官方从 macOS 26 起不再构建 `x86_64_tahoe` bottle（core 中为 
 homebrew-tahoe/
 ├── AGENTS.md                          # 本文件：开发约定与索引
 ├── README.md / README.zh.md           # 面向用户的使用说明（英文 / 中文）
-├── Formula/                           # 190 个公式（71 个预编译 + 119 个源码）
+├── Formula/                           # 191 个公式（71 个预编译 + 120 个源码）
 ├── Casks/                             # 29 个 cask（桌面 app / 输入法）
 ├── Patches/                           # glib / libssh2 / libtool / python 补丁
 ├── Widgets/antigravity-niang/         # antigravity 补丁成品构建（挂件源码 + asar 工具 + build.sh）
@@ -51,7 +51,7 @@ homebrew-tahoe/
 ├── audit_exceptions/                  # 装后 audit 豁免（mismatched_binary_allowlist.json）
 ├── updater/
 │   ├── UpdaterCore.swift              # 检查器共享核心（版本来源 / 比对 / 改写 / 输出协议）
-│   └── <name>.swift                   # 207 个检查器入口，与 Formula|Casks 一一同名
+│   └── <name>.swift                   # 208 个检查器入口，与 Formula|Casks 一一同名
 └── .github/workflows/
     ├── watch-updates.yml              # 每日自动 + 手动触发的批量版本 watcher（ubuntu-latest + Swift）
     ├── bottle.yml                     # 手动触发的制瓶 + 推 GHCR（macos-26-intel）
@@ -103,7 +103,7 @@ end
 
 ## 6. 当前收录
 
-> **190 个公式（71 个预编译直引 + 119 个源码包）**，`updater/` 共 207 个检查器（另有 `UpdaterCore.swift`）。
+> **191 个公式（71 个预编译直引 + 120 个源码包）**，`updater/` 共 208 个检查器（另有 `UpdaterCore.swift`）。
 
 ### 6.1 预编译直引（上游 macOS Intel 包）
 
@@ -269,6 +269,7 @@ end
 | `lzo` | 2.10 | core 同名接管（源码） | autotools；qemu 依赖 |
 | `lz4` | 1.11.1 | core 同名接管（源码） | make + cmake；zstd 依赖 |
 | `make` | 4.4.1 | core 拷入（源码） | 装成 `gmake`；与 core 同名 |
+| `maven` | 3.10.3 | core 同名接管（Java 包） | Apache 官方归档直链；依赖本仓 `openjdk`（core 版已 arm64-only，见 §11.13）；与 core 同名 |
 | `mercurial` | 7.2.4 | core 拷入（源码） | `pip install` + `contrib/chg`；依赖本 tap `python@3.11`（避开 Python 3.15 反爬补丁）；与 core 同名 |
 | `meson` | 1.12.1 | core 拷入（pip 安装） | 依赖本 tap `ninja` + `python@3.15`；与 core 同名 |
 | `mpdecimal` | 4.0.1 | core 同名接管（源码） | autotools；python 家族依赖 |
@@ -524,6 +525,13 @@ brew trust bemly/tahoe
 - **现象**：2026-12-07 一次 `bottle.yml` 同时制 `shaderc,zoxide`（run `47820657260`），50 分钟后在「循环制瓶并推 GHCR」阶段 hosted runner 失联（`The hosted runner lost communication with the server`）；日志不可取、瓶块未写回、GHCR 无产物。公式列表按 shaderc 先 zoxide 后执行，两个包都未出瓶。
 - **根因判断**：shaderc 是源码包，一次构建同时展开 glslang + SPIRV-Tools + SPIRV-Headers 三个 DEPS resource 与 shaderc 本体，峰值 CPU/内存显著高于本仓既有源码包（spirv-tools 单独制瓶成功）；与 §11.7 中 Rust 工具链体积过大导致 hosted runner 失联同类。runner 失联后日志丢失，未取到具体 OOM 证据。
 - **规避**：① 分瓶——先单独制 zoxide，再单独制 shaderc，不让一个 runner 连续吃两个重任务；② shaderc 构建把 CMake 并行度降到 2（`ENV["CMAKE_BUILD_PARALLEL_LEVEL"] = "2"`）压低峰值资源。绝不因失联而放宽失败门槛或用 `continue-on-error` 掩盖。
+
+### 11.13 maven 同名接管：core openjdk 的 arm64-only 门槛
+
+- **现象**：Intel Mac（macOS 26.7.4，x86_64）上 `brew upgrade --dry-run maven` 报 `openjdk: The arm64 architecture is required for this software.` + `Error: maven: An unsatisfied requirement failed this build.`。这是依赖解析阶段的失败，不是编译失败。
+- **根因**：core 的 `openjdk`（27.0.1.1）在 `on_macos do` 内声明 `depends_on arch: :arm64`，macOS 包只提供 aarch64；core `maven.rb` 依赖裸名 `openjdk`，按 core 命名空间解析后命中 arm64-only 公式。本仓 `bemly/tahoe/openjdk`（26.0.2.1，x86_64）虽已 shadow core 同名公式，但 core 公式的依赖不会改解析到 tap 版本——这正是 §6.3「跨 tap 同名互斥，依赖同样适用」的边界。
+- **修复**：同名接管 `maven 3.10.3`，依赖写全名 `bemly/tahoe/openjdk`；URL 用 Apache 官方归档直链（与 core 的 `closer.lua` 动态镜像同一文件、sha256 一致）避免动态镜像限速；install/test 沿用 core 逻辑，`JAVA_HOME` 显式指向本仓 openjdk。用户切换时需先 `brew uninstall maven`。
+- **注意**：core 已宣布 Intel 为 Tier 3，类似「core 上游公式自身 arm64 门槛」会逐步增多；同名接管时必须同时检查其全部依赖是否能解析到本仓全名版本，不能只看目标公式本身。
 
 ## 12. 后续演进
 

@@ -61,7 +61,7 @@ brew install --cask bemly/tahoe/antigravity
 
 ## Packages
 
-> Total: **190 formulae** (71 prebuilt + 119 source-built) and **29 casks**.
+> Total: **191 formulae** (71 prebuilt + 120 source-built) and **29 casks**.
 
 ### CLI & Developer Tools — Prebuilt Formulae (71)
 
@@ -139,7 +139,7 @@ brew install --cask bemly/tahoe/antigravity
 | `zig` | Zig toolchain, official `zig-x86_64-macos-<ver>.tar.xz` (Intel host); same-name conflict with core |
 | `zoxide` | Smarter `cd` command, official Intel prebuilt (`zoxide-<ver>-x86_64-apple-darwin.tar.gz`, thin x86_64, zero brew deps, with man pages and bash/zsh/fish completions); same-name conflict with core |
 
-### Source-Built User Formulae (42)
+### Source-Built User Formulae (43)
 
 Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources and distributed as GHCR bottles.
 
@@ -173,6 +173,7 @@ Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources an
 | `libavif` | AVIF codec providing `avifenc`/`avifdec`, built from core sources with tap `aom`/`dav1d` bottled on CI; same-name conflict with core |
 | `llama.cpp` | Bemly fork snapshot with Metal ggml, dynamic MoE, server/bench/perplexity and fingerprinted precompiled kernels; `gitHead` tracks `main` |
 | `make` | GNU make (installed as `gmake`), mirrored even though core has a tahoe bottle |
+| `maven` | Java project management (`mvn`), from Apache's official archive tarball; depends on this tap's `bemly/tahoe/openjdk` (core's openjdk is arm64-only on macOS); same-name conflict with core |
 | `mercurial` | Distributed version control system (`hg` + `chg`), built with this tap's `python@3.11`; same-name conflict with core |
 | `meson` | Fast build system, depends on this tap's `ninja` and `python@3.15` so updates never rebuild Python from source; same-name conflict with core |
 | `neofetch` | System info script (archived upstream, last release 7.1.0); pinned, no update checks |
@@ -192,7 +193,7 @@ Compiled once on `macos-26-intel` CI from `homebrew/core` or upstream sources an
 
 All runtime infrastructure uses its core name and is referenced as `bemly/tahoe/<name>`. These tokens cannot coexist with `homebrew/core`; switch the whole dependency stack rather than mixing individual libraries. `bison`, `openssl@3`, and `readline` remain `keg_only` following core semantics, and OpenSSL 3/4 stay on separate ABI lines.
 
-- **Same-name dependency libraries (78 source-built formulae, totaling 119 source-built formulae with the 42 above; `boost@1.85` prebuilt is also a same-name dependency)**:
+- **Same-name dependency libraries (79 source-built formulae, totaling 120 source-built formulae with the 43 above; `boost@1.85` prebuilt is also a same-name dependency)**:
   `abseil`, `bdw-gc`, `bison`, `brotli`, `c-ares`, `confuse`, `dynet`, `eigen@3`, `gettext`, `glib`, `gmp`, `gnu-sed`, `gnutls`, `guile`, `icu4c@78`, `jemalloc`, `json-c`, `libassuan`, `libev`, `libftdi`, `libgcrypt`, `libgpg-error`, `libidn2`, `libjaylink`, `libksba`, `libnghttp2`, `libpng`, `libpsl`, `libssh`, `libssh2`, `libtasn1`, `libunistring`, `libusb`, `libyaml`, `lz4`, `lzo`, `mpdecimal`, `ncurses`, `nettle`, `npth`, `openssl@3`, `openssl@4`, `p11-kit`, `pcre2`, `pinentry`, `pixman`, `pkgconf`, `python@3.14`, `readline`, `simdjson`, `snappy`, `spirv-tools`, `sqlite`, `svt-av1`, `vulkan-loader`, `webp`, `xz`, `zstd`, `aom`, `dav1d`, `libvmaf`, `boost`, `icu4c@79`, `giflib`, `highway`, `imath`, `libdeflate`, `libtiff`, `little-cms2`, `openexr`, `openjph`, `source-highlight`, `sphinx-doc`
   *(Note: `vulkan-loader` depends only on `vulkan-headers`, which ships an `all` bottle in `homebrew/core`.)*
 

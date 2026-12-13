@@ -50,7 +50,7 @@ brew install --cask bemly/tahoe/antigravity
 
 ## 收录的软件
 
-> 共收录 **190 个公式**（71 个预编译直引 + 119 个源码代编译）与 **29 个 cask**。
+> 共收录 **191 个公式**（71 个预编译直引 + 120 个源码代编译）与 **29 个 cask**。
 
 ### CLI 与开发工具 — 预编译直引公式（71 个）
 
@@ -128,7 +128,7 @@ brew install --cask bemly/tahoe/antigravity
 | `zig` | Zig 工具链，官方 `zig-x86_64-macos-<ver>.tar.xz`（Intel host）；与 core 同名 |
 | `zoxide` | 更智能的 `cd` 命令，官方 Intel 预编译包（`zoxide-<ver>-x86_64-apple-darwin.tar.gz`，thin x86_64、零 brew 依赖，含 man 页与 bash/zsh/fish 补全）；与 core 同名 |
 
-### 源码代编译公式（42 个工具与专用栈）
+### 源码代编译公式（43 个工具与专用栈）
 
 在 `macos-26-intel` CI 上从 `homebrew/core` 或上游源码一次性编译出瓶，经 GHCR 分发。
 
@@ -162,6 +162,7 @@ brew install --cask bemly/tahoe/antigravity
 | `libavif` | AVIF 编解码器，提供 `avifenc`/`avifdec`，CI 用本源 `aom`/`dav1d` 代编译出瓶；与 core 同名 |
 | `llama.cpp` | Bemly fork 快照，Metal ggml、动态 MoE、server/bench/perplexity 与带指纹的预编译内核；`gitHead` 跟踪 `main` |
 | `make` | GNU make（装成 `gmake`）；core 虽有 tahoe 瓶仍镜像 |
+| `maven` | Java 项目管理工具（`mvn`），取 Apache 官方归档包；依赖本仓 `bemly/tahoe/openjdk`（core 的 openjdk 在 macOS 上已 arm64-only）；与 core 同名 |
 | `mercurial` | 分布式版本控制系统（`hg` + `chg`），使用本 tap 的 `python@3.11` 现编出瓶；与 core 同名 |
 | `meson` | 快速构建系统，依赖本 tap 的 `ninja` + `python@3.15` 出瓶，不再拖 core 的源码 Python；与 core 同名 |
 | `neofetch` | 系统信息脚本（上游已归档最后一版 7.1.0）；锁定版本不检查更新 |
