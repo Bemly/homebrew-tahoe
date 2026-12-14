@@ -1,16 +1,17 @@
 class NodeAT22 < Formula
   desc "JavaScript runtime, Node.js 22 LTS (Intel x86_64 for macOS Tahoe)"
   homepage "https://nodejs.org/"
-  url "https://nodejs.org/dist/v22.23.5/node-v22.23.5-darwin-x64.tar.gz"
+  url "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-x64.tar.gz"
   # brew 从 URL 尾部 darwin-x64.tar.gz 只能扫出 "64"，与真实版本不符，
   # 必须显式声明（audit 仅在声明与扫描值相同时才判冗余）
-  version "22.23.5"
-  sha256 "c53383238206b9ae4db23c5d8a63645e2e753bec8ab51a49cc81939aa64e9422"
+  version "22.24.0"
+  sha256 "c31d8e8e0312aa534472f9bbc08745cc00df11ec32038a29a52c34a486478741"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any_skip_relocation, tahoe: "7f4e34d4cc2a1f177496969a5ac6a103b0f6ba4988306f7b861c7bc73c5b5458"
+    manifest_sha256 "6c982d46065a153384ac17fd452d23fe27e1298592e4c9a7f2f92ba5e99be65a"
+    sha256 cellar: :any_skip_relocation, tahoe: "d3ec4b1ecf63fab15807717707373f30c157d1882b9d76c234df2b2cab9791d6"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
