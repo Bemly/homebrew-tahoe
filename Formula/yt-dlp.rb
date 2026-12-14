@@ -5,14 +5,14 @@ class YtDlp < Formula
   # 零 brew 依赖；此构建无补全参数，不硬凑补全文件；见 AGENTS.md §11.3）。
   # 文件名无版本但路径段是全版本（/download/2026.08.19/），brew 能正确扫出，
   # 故不写 version 行（写了判冗余；cmake 同例，先写后删）。
-  url "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_macos"
-  sha256 "57654854886d0398a798895aadf5173e2749fbb5e249b9f3728022ab376e11fb"
+  url "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_macos"
+  sha256 "1f5896e8d8f6a29c97ce1b9831923284cbe852d086a52b9d7286065e5bbed619"
   license "Unlicense"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "7923ea14e58ea3939e4ad1a71ac6e75e8a2247aea250ec99aa41e4b3cd61394a"
-    sha256 cellar: :any_skip_relocation, tahoe: "070bd7a4298643ef971641a63f60d5cbb59d6218118a6c57360cda806cf09a5c"
+    manifest_sha256 "be8ea26117ea998b9eef45fe3103f1ddec0b63cceebd40c3e5fd63acf2368dcb"
+    sha256 cellar: :any_skip_relocation, tahoe: "dc91606b25b36bc7b29abba1f514c0713fa7f374a5d094cba50e3e5ddea4f45e"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
