@@ -381,7 +381,14 @@ jobs:
             echo "$f" >> /tmp/committed.txt
             echo "已单独提交 ${f} ${version} 的新版本与瓶块"
           }
-          for f in "${FORMULAS_SORTED[@]}"; do
+          # —— 单包制瓶主体：抽成函数，由下面的子 shell 逐个执行 ——
+          # 一个包失败不再拖垮整批（此前 set -e 直接终结循环，排在后面的包连 install 都进不去）。
+          # 写法必须三件套齐备：父进程 `set +e` 包裹调用 + 子 shell 作为**简单命令** +
+          # 子 shell 内显式 `set -e`。实测 bash 3.2：`if ! ( set -e; ... )` 里内层 set -e
+          # 被条件上下文挂起（失败后继续执行、子 shell 以 0 退出），会静默假绿；
+          # 反过来没有内层 set -e 时，父进程 set +e 又会被子 shell 继承。
+          # 附带好处：build_one 里 export/unset 的 PKG_CONFIG 随子 shell 回收，不串下一轮。
+          build_one() {
             echo "===== 处理 $f ====="
             # node 家族（node / node@24 / node@22）共用 bin/node、bin/npm 等链接。
             # runner 镜像预装了 core 的 node@24（实测 24.19.0），它的链接会直接阻塞
@@ -529,7 +536,26 @@ jobs:
             echo "pr-upload 完成：${ghcr_name}:${version}"
             rm -f *.bottle.json
             commit_formula "$f" "$version"
+          }
+          : > /tmp/failed.txt
+          for f in "${FORMULAS_SORTED[@]}"; do
+            set +e
+            ( set -e; build_one )
+            rc=$?
+            set -e
+            if [[ "$rc" -ne 0 ]]; then
+              echo "::warning::${f} 制瓶失败（exit ${rc}），跳过并继续后续公式"
+              echo "$f" >> /tmp/failed.txt
+              # 失败包留在当前目录的半成品必须清掉：brew pr-upload 按 CWD 的 *.bottle.json
+              # 枚举上传对象，残留会把别的包一起推上去或让下一轮误传。
+              rm -f ./*.bottle.tar.gz ./*.bottle.json || true
+            fi
           done
+          # 跳过不等于放过：整批跑完后仍让本步骤红，「制瓶失败门槛」照常触发。
+          if [[ -s /tmp/failed.txt ]]; then
+            echo "::error::本轮制瓶失败：$(paste -sd, /tmp/failed.txt)"
+            exit 1
+          fi
 
       # GHCR 包默认私有，匿名 brew install 会 401。GitHub 没有任何 API 能改包
       # 可见性（2026-09-03 实测：GraphQL 内省确认不存在 updatePackageVisibility
@@ -580,4 +606,5 @@ jobs:
             echo "- runner：\`macos-26-intel\`（Intel + macOS 26）"
             echo "- 瓶根地址：\`$ROOT_URL\`"
             echo "- 已逐包提交：\`$(paste -sd, /tmp/committed.txt 2>/dev/null || true)\`"
+            echo "- 本轮跳过（待重跑）：\`$(paste -sd, /tmp/failed.txt 2>/dev/null || true)\`"
           } >> "$GITHUB_STEP_SUMMARY"
