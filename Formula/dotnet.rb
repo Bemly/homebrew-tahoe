@@ -1,14 +1,15 @@
 class Dotnet < Formula
   desc ".NET SDK (official macOS x64 tarball, repackaged)"
   homepage "https://dotnet.microsoft.com/"
-  url "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-osx-x64.tar.gz"
-  version "11.0.100"
-  sha256 "7e2adb537cf3259e75261c6a2f45e4aeb461e4974573ae8ffb7b1b70f0e652f1"
+  url "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-osx-x64.tar.gz"
+  version "11.0.101"
+  sha256 "e46906134bc066ddc2a4633ef337e46a73d8c4254d6e48a7d04f564efe9ef8b9"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any, tahoe: "06d04c870425953633f38d90dacc8ebe69aec0158411a8c2a53ba7da03f9f06d"
+    manifest_sha256 "405685b9cfe1b29a3ca6b1d0a900d91836b40b92d159d56ffc61cbafc4c777e6"
+    sha256 cellar: :any, tahoe: "d23885fa63a214826b9e11143dd5a7d5a023beb0b5b44411be0d4b80e1857a81"
   end
 
   depends_on arch: :x86_64
