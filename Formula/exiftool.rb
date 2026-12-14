@@ -7,15 +7,15 @@ class Exiftool < Formula
   # 同一 sha256），本机实测 SourceForge 的 dl 跳转偶发不可达，CPAN 可兜底（见 AGENTS.md §11.1）。
   # watcher 走 brew 全量式：url / sha256 直取 formulae.brew.sh 的 urls.stable，
   # 镜像行按版本子串同步改写（见 updater/exiftool.swift）。
-  url "https://downloads.sourceforge.net/project/exiftool/Image-ExifTool-13.66.tar.gz"
-  mirror "https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.66.tar.gz"
-  sha256 "be9c8de50a16c122b19737d3793db9c4b8846aaaa6443f75ad358e3b405e3acc"
+  url "https://downloads.sourceforge.net/project/exiftool/Image-ExifTool-13.68.tar.gz"
+  mirror "https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz"
+  sha256 "5924f8d1c12f1ac2327eaa0fc59516506d3ae14fdaf5e691b025a0946c2453ef"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "5d7a18551f4a6bcc314e022b0432dad2dbc3ac38ea624289e9be328e2f2b2c9a"
-    sha256 cellar: :any_skip_relocation, tahoe: "7761b7f6f6e4ae9205c1d4139fee2ff90f32ad395c91ff5efd48b1c189f7daa4"
+    manifest_sha256 "3730c205e609c0de15a1679f50fc52e91d6116de2f267b25fc0a0f23f8b510f5"
+    sha256 cellar: :any_skip_relocation, tahoe: "e6126550d2b07e44212f4076d1968eee39b40c3b96e6ba6f3e3e8a5d6f4840c9"
   end
 
   # bottle do 块不要手填：由 bottle.yml 制瓶后自动写回（见 AGENTS.md §4 / §8）。
