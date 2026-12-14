@@ -8,6 +8,12 @@ class Maven < Formula
   license "Apache-2.0"
   compatibility_version 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "87aa9144f9cb0b61aa585f677ad7f354e20f5b1788896f4e7164b5608088e8ce"
+    sha256 cellar: :any_skip_relocation, tahoe: "e214a80045448f791c6cd0da9bc56104a8c1ddc7c501f74ae76e4bbf0ee17bde"
+  end
+
   # core 的 openjdk（27）在 macOS 上已声明 arm64-only，core maven 依赖裸名
   # openjdk 会在 Intel Mac 上直接判架构失败；本仓同名接管 openjdk 26（x86_64），
   # 依赖必须写全名（见 AGENTS.md §6.3 / §11.13）。
