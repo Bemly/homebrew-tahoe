@@ -1,13 +1,14 @@
 class Fzf < Formula
   desc "Command-line fuzzy finder"
   homepage "https://github.com/junegunn/fzf"
-  url "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-darwin_amd64.tar.gz"
-  sha256 "8fa67fa874468b8e73ecad2df82cc110026f45d10605128aaac6b191262d2844"
+  url "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_amd64.tar.gz"
+  sha256 "bd9bda839b8c317845f3e1175cf061ec5c2ddf20a29211b3785a866538814bba"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any_skip_relocation, tahoe: "8acbb0775366f52918c8c71b6b7cfe6165f67020aa86ad767da57d538e84f0bf"
+    manifest_sha256 "30cea9006f4e8727ab54965044ac61aa246a4bb12ad46d7e1ce72becd8af79ca"
+    sha256 cellar: :any_skip_relocation, tahoe: "ad3942f31d2a1219bcacf00f7a8c1fd6ae84a5f948c2a8d268b29b22d0f874f1"
   end
 
   depends_on arch: :x86_64
