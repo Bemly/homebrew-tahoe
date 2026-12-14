@@ -533,11 +533,12 @@ brew trust bemly/tahoe
 - **修复**：同名接管 `maven 3.10.3`，依赖写全名 `bemly/tahoe/openjdk`；URL 用 Apache 官方归档直链（与 core 的 `closer.lua` 动态镜像同一文件、sha256 一致）避免动态镜像限速；install/test 沿用 core 逻辑，`JAVA_HOME` 显式指向本仓 openjdk。用户切换时需先 `brew uninstall maven`。
 - **注意**：core 已宣布 Intel 为 Tier 3，类似「core 上游公式自身 arm64 门槛」会逐步增多；同名接管时必须同时检查其全部依赖是否能解析到本仓全名版本，不能只看目标公式本身。
 
-### 11.14 bottle.yml 准备阶段的 python link 冲突
+### 11.14 bottle.yml 准备阶段的 skopeo 依赖链问题
 
-- **现象**：2026-12-13 的 bottle run `49148731960`、`49150528663` 都在「安装 skopeo 并更新 Homebrew」阶段失败（exit 1），尚未进入制瓶循环；后者排队约 2 小时后执行，光 skopeo 及其依赖就从源码编译约 1.5 小时。
-- **根因**：`brew install skopeo` 拉入 python@3.15（3.15.2），与 runner 镜像预装的 python@3.14（3.14.7）在 `brew link` 时冲突——annotation 明确 `The brew link step did not complete successfully`，涉及 `/usr/local/bin/python3`、`pip3`、`python3-config` 及 `Frameworks/Python.framework` 符号链接。skopeo 1.25.2 已无 x86_64 Tahoe 瓶，源码编译放大了耗时。与目标公式（maven）无关。
-- **处理**：重试 run `49169279336` 后同一冲突稳定复现，确认是 runner 镜像状态而非偶发。由于 `skopeo` 只用于推 GHCR 且不参与任何公式构建，且 CI runner 是一次性环境，`bottle.yml` 的安装步骤改用 `brew install --force skopeo` 覆盖预装链接。**限定范围**：只在这个准备步骤使用 `--force`，不扩散到公式安装/测试环节，不跳过任何 `brew test` / `audit` 质量门，也不使用 `continue-on-error`。
+- **现象**：2026-12-13 的 bottle run `49148731960`、`49150528663` 都在「安装 skopeo 并更新 Homebrew」阶段失败（exit 1），尚未进入制瓶循环；后者排队约 2 小时后执行，光 skopeo 及其依赖就从源码编译约 1.5 小时。重试 run `49169279336` 后同样失败；随后改用 `brew install --force skopeo` 的 run `49177296700` 在编译 skopeo 依赖链时因 `libunistring 1.5` 从 `ftp.gnu.org` 下载连续超时，最终报 `Errno::EEXIST: File exists @ dir_s_mkdir - /usr/local/var/homebrew/locks` 退出。
+- **根因**：`brew install skopeo` 会拉入 `go`、`python@3.15`、`gnupg`、`libunistring` 等整条 core 源码依赖链；`python@3.15` 与 runner 镜像预装的 `python@3.14`（3.14.7）在 `brew link` 时冲突，同时 core `skopeo` 1.25.2 已撤回 x86_64 瓶，导致每次制瓶都在准备阶段耗费大量时间并暴露上游下载/锁竞态。
+- **证据与合规**：核查 `containers/skopeo` 上游 Release（`v1.25.2`）未提供任何二进制资产（`assets: []`），`go.mod` 为 `go 1.26.0` 且仓库自带 `vendor/`；core `skopeo` 1.25.2 也已撤回 x86_64 瓶。`skopeo` 仅作 CI 推 GHCR 工具使用，不进入 `Formula/` 或 GHCR。
+- **处理**：废弃 `brew install --force skopeo` 方案。`bottle.yml` 改为浅克隆上游 `containers/skopeo` `v1.25.2`、由 `actions/setup-go@v5` 读取其 `go.mod` 准备 Go 工具链，以 `CGO_ENABLED=0 GOTOOLCHAIN=local go build -mod=vendor` 直编出纯 Go 的 x86_64 `skopeo` 二进制放进 `GITHUB_PATH`，并写入用户级 `~/.config/containers/policy.json`，彻底不经过 Homebrew（`brew pr-upload` 通过 `ensure_executable!("skopeo")` 发现 PATH 中的可执行文件即可）。不跳过任何质量门，不使用 `continue-on-error`。后续升级 skopeo 时修改 `bottle.yml` 中的 `SKOPEO_VERSION` 即可。
 
 ## 12. 后续演进
 

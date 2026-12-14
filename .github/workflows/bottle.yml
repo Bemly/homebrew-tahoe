@@ -92,15 +92,45 @@ jobs:
           printf '%s\n' "${FORMULAS[@]}" | sed '/^$/d' | sort -u > /tmp/formulas.txt
           echo "本次制瓶软件：$(paste -sd, /tmp/formulas.txt)"
 
-      - name: 安装 skopeo 并更新 Homebrew
+      # skopeo 只给 brew pr-upload 推 GHCR 用（Homebrew 走 ensure_executable!，
+      # PATH 里找到就不会再 brew install）。上游 Release 不提供 macOS 二进制，
+      # core 1.25.2 也已撤回 x86_64 瓶；brew install 会把 go/python@3.15/gnupg
+      # 等整条 core 源码依赖链现编（实测 1.5h+，并触发 python link 冲突和
+      # homebrew/locks EEXIST）。这里改为用上游 vendor 源码直接编出纯 Go 的 skopeo，
+      # 不经过 brew（见 AGENTS.md §11.14）。
+      - name: 拉取 skopeo 源码
+        env:
+          SKOPEO_VERSION: v1.25.2
         run: |
           set -euo pipefail
-          # skopeo 安装须先利用 runner 镜像自带 API 缓存中的 sonoma 瓶（最新 core 1.25.2 已撤回 x86_64 瓶）。
-          # runner 镜像预装的 python@3.14 与系统 Python.framework 3.15，会和 skopeo 依赖链中的
-          # python@3.15 在 /usr/local/bin 与 Frameworks 路径发生 brew link 冲突（见 AGENTS.md §11.14）；
-          # CI runner 是一次性环境，--force 只覆盖这些预装链接，不跳过任何公式质量门。
-          brew install --force skopeo
-          # 安装完 skopeo 后再清理过期 API 缓存与 core checkout，并更新 Homebrew 本体：
+          git clone --depth 1 --branch "$SKOPEO_VERSION" \
+            https://github.com/containers/skopeo.git "$RUNNER_TEMP/skopeo-src"
+
+      - name: 准备 Go 工具链（仅编 skopeo 用）
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ runner.temp }}/skopeo-src/go.mod
+          cache: false
+
+      - name: 编译 skopeo 并更新 Homebrew
+        run: |
+          set -euo pipefail
+          bin_dir="$RUNNER_TEMP/skopeo-bin"
+          mkdir -p "$bin_dir"
+          cd "$RUNNER_TEMP/skopeo-src"
+          CGO_ENABLED=0 GOTOOLCHAIN=local go build -mod=vendor -trimpath \
+            -tags "containers_image_openpgp containers_image_ostree_stub exclude_graphdriver_btrfs exclude_graphdriver_devicemapper" \
+            -o "$bin_dir/skopeo" ./cmd/skopeo
+          cd "$GITHUB_WORKSPACE"
+          # 源码编的 skopeo 没有 brew 公式附带的 etc/containers/policy.json，
+          # 这里写到用户级默认路径 ~/.config/containers/policy.json
+          mkdir -p "$HOME/.config/containers"
+          printf '%s\n' '{"default":[{"type":"insecureAcceptAnything"}]}' \
+            > "$HOME/.config/containers/policy.json"
+          echo "$bin_dir" >> "$GITHUB_PATH"
+          "$bin_dir/skopeo" --version
+          file "$bin_dir/skopeo" | grep -q x86_64
+          # 清理过期 API 缓存与 core checkout，并更新 Homebrew 本体：
           # 最新 core 公式已引入 manifest_sha256 等新 DSL，若只清 API 缓存不更新 brew，
           # 解析 core 构建依赖（xz/bison/pkgconf 等）时会报 undefined method 'manifest_sha256'。
           # 放在软链 bemly/tahoe 之前执行，确保 brew update 不会触碰工作区。
