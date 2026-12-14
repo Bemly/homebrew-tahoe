@@ -7,14 +7,15 @@ class Go < Formula
   # 公式无 sudo 不可用；tar.gz 是 brew 原生路线（node 同例）。
   # brew 从 URL 尾部 darwin-amd64 只能扫出 "64"，与真实版本不符，
   # 必须显式声明（audit 仅在声明与扫描值相同时才判冗余；node 同款坑，见 AGENTS.md §11.1）。
-  url "https://go.dev/dl/go1.27.4.darwin-amd64.tar.gz"
-  version "1.27.4"
-  sha256 "2b799377704ef12db39bd254995d5c348c9cc8d86562ca817724390e56c38f43"
+  url "https://go.dev/dl/go1.27.5.darwin-amd64.tar.gz"
+  version "1.27.5"
+  sha256 "830cfc7aa9cac957f03908131bee2a0e0e5d5b22f1596e2b5dcdd8740e1ee597"
   license "BSD-3-Clause"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any_skip_relocation, tahoe: "c8755edfe6f5fbf1747b64ddd21e3090456b8282c777c34836c48f3ac326e72a"
+    manifest_sha256 "70069267f554c947644da7599fdb929f844ecfd92dbf7476babafde6c995e4ce"
+    sha256 cellar: :any_skip_relocation, tahoe: "6093a13e0c3d6a9b7e44fa85552d88db149c528f9371b7436e65d6d14a9045ae"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
