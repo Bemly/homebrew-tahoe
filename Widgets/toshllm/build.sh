@@ -108,6 +108,14 @@ if [[ "$upload" == true ]]; then
       --title "ToshLLM $version" \
       --notes "Source build from Bemly/toshllm commit $commit with bottled llama.cpp, sd.cpp and audio.cpp engines."
   fi
+  # 只保留最新一个：本次 tag + cask 当前引用的 tag（提交生效后收敛为一个）。
+  # 走 Widgets/release-cleanup.sh：全量枚举无窗口、删后复验；清理失败只告警，
+  # 不影响已发布产物与 cask。
+  cask_ver="$(sed -n 's/^  version "\(.*\)"$/\1/p' "$ROOT/Casks/toshllm.rb" 2>/dev/null | head -1)"
+  keep="$tag"
+  [[ -n "$cask_ver" ]] && keep="$keep,toshllm-$cask_ver"
+  "$ROOT/Widgets/release-cleanup.sh" --repo Bemly/homebrew-tahoe --formula toshllm \
+    --keep "$keep" || echo "  警告：旧 release 清理失败（不阻断构建）"
 fi
 
 echo "ToshLLM source build complete: $dmg"

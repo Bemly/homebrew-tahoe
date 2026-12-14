@@ -204,6 +204,22 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
+      # toshllm 的 Release 只留 cask 当前引用的那一个。放在提交之后：此时 main 上的
+      # cask 已指向本次 tag，删旧不会让任何已发布 URL 404；lint/提交失败时 success()
+      # 会跳过本步，旧 tag 原样保留。清理失败只告警，不回滚已发布产物。
+      - name: 清理 toshllm 旧 Release（只保留 cask 当前引用的）
+        if: success() && inputs.package == 'toshllm' && !inputs.skip_build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          keep="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/toshllm.rb | head -1)"
+          if [[ -z "$keep" ]]; then
+            echo "::warning::读不到 Casks/toshllm.rb 的 version，跳过旧 Release 清理"
+            exit 0
+          fi
+          Widgets/release-cleanup.sh --repo "$GITHUB_REPOSITORY" --formula toshllm \
+            --keep "toshllm-$keep" || echo "::warning::toshllm 旧 Release 清理失败（不阻断）"
+
       - name: 打印 sidecar 与最终 cask 行
         if: always()
         run: |

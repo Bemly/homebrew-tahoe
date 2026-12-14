@@ -473,6 +473,7 @@ brew trust bemly/tahoe
 ### 11.5 Cask 镜像与声明式 Steps
 
 - **全 cask 镜像策略**：所有 cask 均镜像最新版至本仓 Release（tag `<name>-<ver>`，空格与 `%20` 替换成 `.`），`deleteOldCaskReleases` 只删「`<name>-` 后紧跟数字」的旧 tag（防误删 `lceda-` 下的 `lceda-pro-*`）；`konsole` 两架构版本独立，清理时保留 ARM/Intel 各自的当前 tag。
+- **旧 Release 清理必须全量枚举（2026-12-14 起）**：`gh release list --limit N` 是「取最新 N 条」的窗口，仓库 Release 总数一旦超过窗口，窗口外的旧 tag 永远进不了循环 → **静默漏删且不告警**（`toshllm` 每日快照会持续把水位推高）。现在 `updater/UpdaterCore.swift` 的 `deleteOldCaskReleases` 与 `Widgets/release-cleanup.sh`（`antigravity`/`toshllm` 构建脚本共用）统一走 `gh api --paginate` 全量分页，契约：`--keep` 为空直接拒绝执行；枚举失败/超时只告警、一条不删；删后复枚举点名残留；`RELEASE_CLEANUP_DRY_RUN=1` 只打印、`RELEASE_CLEANUP_TIMEOUT` 覆盖单次 gh 超时。改动这类逻辑必须先用假 `gh` 做 fixture mock 验证「不多删、不漏删」，再对真实仓库只读 dry-run。`toshllm` 的 Release 只留 cask 当前引用的那一个，清理放在 `patched.yml` 提交成功之后（提交/lint 失败则跳过，避免删掉 main 仍在引用的 tag）。
 - **容器与命名**：zip 内含多文件套 dmg 时用 `container nested: "<name>.dmg"`；`Cask/ArrayAlphabetization` 按 `line.strip.downcase` 排序（如 `com.*` 排在大写开头的目录名之前）。
 - **声明式 steps 与输入法**：brew 7 禁止命令式 `preflight`/`postflight`，统一用 `preflight_steps` / `postflight_steps`（内部使用 `{{staged_path}}` / `{{appdir}}` token，写家目录配置需声明 `writable_paths` + `writable_base: :home`）。输入法直接解出真身装到 `~/Library/Input Methods`（免 sudo）、`set_permissions` 加 `u+w`、幂等写入 `AppleEnabledInputSources` 并重启 `cfprefsd` / `TextInputMenuAgent` / `SystemUIServer`。
 

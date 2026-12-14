@@ -44,6 +44,7 @@ import Darwin
 import Glibc
 #endif
 import Foundation
+import Dispatch
 
 /// 自定义版本来源的一次发布信息
 struct UpstreamRelease {
@@ -1802,46 +1803,119 @@ func runCheck(_ config: CheckConfig) {
 }
 
 /// 清理某 cask 的旧版 GitHub Release：只保留 keepTag，其余 tagName 形如 "<formula>-*" 的旧 release 全删。
-/// 用于 workbuddy 等走 Release 分发的 cask——每次发新版后把旧 release 清掉，避免旧资产堆积。
 private func deleteOldCaskReleases(repo: String, formula: String, keepTag: String) {
     deleteOldCaskReleases(repo: repo, formula: formula, keepTags: Set([keepTag]))
 }
 
-private func deleteOldCaskReleases(repo: String, formula: String, keepTags: Set<String>) {
-    guard let gh = which("gh") else { return }
-
-    // gh release list 默认只回前 30 个，给足上限；--json 拿 tagName 列表
-    let (listStatus, listOut) = run(gh, ["release", "list", "--repo", repo,
-                                         "--exclude-drafts", "--limit", "100", "--json", "tagName"])
-    guard listStatus == 0 else {
-        print("::warning::列出 Release 失败，跳过旧版清理")
+/// 清理某 cask 的旧版 GitHub Release（全量枚举；判据与 Widgets/release-cleanup.sh 一致）。
+/// internal 而非 private：mock 测试要直接调它验证「不多删、不漏删」。
+///
+/// 旧实现用 `gh release list --limit 100`——那是「取最新 N 条」的窗口：仓库 Release
+/// 总数一旦超过窗口，窗口外的旧 tag 永远进不了循环，于是**静默漏删**且不报任何告警
+/// （toshllm 的每日快照会持续把水位推高，第一批被漏掉的就是最久没更新的 cask）。
+/// 现在改用 `gh api --paginate` 走完全部分页，没有窗口。
+func deleteOldCaskReleases(repo: String, formula: String, keepTags: Set<String>) {
+    guard let gh = which("gh") else {
+        print("::warning::未找到 gh CLI，跳过 \(formula) 的旧版清理")
         return
     }
-    // 注意：`gh release list --json tagName` 回的是对象数组
-    // [{"tagName":"..."}]，不是字符串数组——直接 as? [String] 恒失败
-    // （2026-09-04 实测：旧版清理从未真正跑起来过），必须先取 tagName 字段。
-    guard let data = listOut.data(using: .utf8),
-          let items = (try? JSONSerialization.jsonObject(with: data)) as? [[String: Any]] else {
-        print("::warning::解析 Release 列表失败，跳过旧版清理")
+    // keepTags 为空说明调用方没拿到本次版本号——此时删任何一条都可能删掉正在使用的
+    // Release，必须拒绝执行：宁可留旧 tag，也不能误删。
+    guard !keepTags.isEmpty else {
+        print("::warning::\(formula) 的保留 tag（--keep）为空，拒绝清理（防止误删正在使用的 Release）")
         return
     }
-    let tags = items.compactMap { $0["tagName"] as? String }
+    let dryRunValue = (ProcessInfo.processInfo.environment["RELEASE_CLEANUP_DRY_RUN"] ?? "").lowercased()
+    let dryRun = ["1", "true", "yes"].contains(dryRunValue)
 
-    let prefix = "\(formula)-"
-    for tag in tags {
-        guard !keepTags.contains(tag), tag.hasPrefix(prefix) else { continue }
-        // 前缀可能撞到另一个 cask 的名字（lceda vs lceda-pro）：
-        // `lceda-` 也匹配 `lceda-pro-4.1.100`，无脑删会把隔壁 cask 的
-        // Release 清掉。版本号一律以数字开头，只认「前缀 + 数字」才算本 cask
-        // 的旧版（2026-11-14 实测，嘉立创双版入库时发现）。
-        let remainder = tag.dropFirst(prefix.count)
-        guard remainder.first?.isNumber == true else { continue }
-        print("清理旧版 Release：\(tag)")
-        let (delStatus, _) = run(gh, ["release", "delete", tag, "--repo", repo, "--yes"])
-        if delStatus == 0 {
+    // gh 自身没有请求超时：网络抖动时 --paginate 会长时间挂住，把整个 checker 拖到
+    // job 超时。这里给每次 gh 调用设上界，超时按失败处理（只告警，绝不删）。
+    // 可用 RELEASE_CLEANUP_TIMEOUT 覆盖（秒），便于本地/测试压缩等待。
+    let timeout = TimeInterval(ProcessInfo.processInfo.environment["RELEASE_CLEANUP_TIMEOUT"] ?? "") ?? 120
+    func runBounded(_ arguments: [String]) -> (status: Int32, stdout: String) {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: gh)
+        process.arguments = arguments
+        let stdout = Pipe()
+        process.standardOutput = stdout
+        process.standardError = Pipe()
+        do { try process.run() } catch { return (127, "") }
+        let watchdog = DispatchWorkItem { if process.isRunning { process.terminate() } }
+        DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: watchdog)
+        let data = stdout.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        watchdog.cancel()
+        return (process.terminationStatus, String(data: data, encoding: .utf8) ?? "")
+    }
+
+    /// 非 draft 的 tag 全量清单；失败返回 nil（调用方放弃清理，绝不猜）。
+    func listTags() -> [String]? {
+        let (status, out) = runBounded(["api", "--paginate",
+                                        "repos/\(repo)/releases?per_page=100",
+                                        "--jq", ".[] | [(.draft|tostring), .tag_name] | @tsv"])
+        guard status == 0 else { return nil }
+        return out.split(separator: "\n").compactMap { line -> String? in
+            let cols = line.split(separator: "\t", omittingEmptySubsequences: false)
+            guard cols.count >= 2, cols[0] == "false" else { return nil }
+            return String(cols[1])
+        }
+    }
+
+    /// 本 cask 的陈旧 tag：前缀 + 数字（防误删隔壁 lceda-pro / blender@lts），且不在 keepTags。
+    func staleTags(from listing: [String]) -> [String] {
+        let prefix = "\(formula)-"
+        return listing.filter { tag in
+            guard tag.hasPrefix(prefix) else { return false }
+            let remainder = tag.dropFirst(prefix.count)
+            guard remainder.first?.isNumber == true else { return false }
+            return !keepTags.contains(tag)
+        }
+    }
+
+    guard let listing = listTags() else {
+        print("::warning::列出 Release 失败，跳过 \(formula) 的旧版清理")
+        return
+    }
+    let stale = staleTags(from: listing)
+    print("\(formula) 旧版清理：全量枚举 \(listing.count) 条，待清理 \(stale.count) 条"
+          + "（保留 \(keepTags.sorted().joined(separator: ", "))）")
+
+    var failed = 0
+    for tag in stale {
+        if dryRun {
+            print("[dry-run] 将删除 Release：\(tag)")
+            continue
+        }
+        let (status, _) = runBounded(["release", "delete", tag, "--repo", repo, "--yes"])
+        if status == 0 {
             print("已删除旧版 Release：\(tag)")
         } else {
-            print("::warning::删除旧版 Release \(tag) 失败，跳过（不影响发版结果）。")
+            failed += 1
+            print("::warning::删除旧版 Release \(tag) 失败，跳过（不影响发版结果）")
         }
+    }
+    if dryRun {
+        print("\(formula) 旧版清理：dry-run 结束，未删除任何 Release")
+        return
+    }
+
+    // 没删东西就没有漏删可言，跳过复验（watcher 每天每个 cask 都要跑一遍，
+    // 省掉这次全量枚举能把整轮 API 调用砍半）。
+    guard !stale.isEmpty else { return }
+
+    // 删后复枚举：漏删必须显式点名告警，绝不能静默。
+    if let after = listTags() {
+        let leftover = staleTags(from: after)
+        if leftover.isEmpty {
+            print("\(formula) 旧版清理：复验通过，无陈旧 Release 残留")
+        } else {
+            print("::warning::\(formula) 仍有未清掉的旧版 Release（删除失败或权限不足）："
+                  + leftover.joined(separator: ", "))
+        }
+    } else {
+        print("::warning::删除后复枚举失败，无法确认 \(formula) 的旧 Release 是否清干净")
+    }
+    if failed > 0 {
+        print("::warning::\(formula) 本次有 \(failed) 个旧版 Release 删除失败")
     }
 }

@@ -276,17 +276,17 @@ if [[ "$UPLOAD" == true ]]; then
     gh release create "$TAG" --repo bemly/homebrew-tahoe --title "$TAG" --notes-file "$WIDGET_DIR/RELEASE-NOTES.template" \
       "$OUT_DMG#$DMG_NAME" "$OUT_DMG.sha256#$(basename "$OUT_DMG").sha256"
   fi
-  # 本仓 cask 政策：每个 cask 的 Release 只留最新一个（见 AGENTS.md §11.5）。本包的产物由
-  # 脚本构建、不走 updater 的 deleteOldCaskReleases，所以这里自己清同前缀旧 tag。
-  # 只认「antigravity- 后接数字」，避免误删别的前缀同名 release。
-  say "清理旧 release（只保留 ${TAG}）"
-  gh release list --repo bemly/homebrew-tahoe --json tagName --jq '.[].tagName' \
-    --limit 200 2>/dev/null | while read -r old; do
-      if [[ "$old" == antigravity-* && "$old" != "$TAG" && "${old#antigravity-}" =~ ^[0-9] ]]; then
-        echo "  删除 $old"
-        gh release delete "$old" --yes --repo bemly/homebrew-tahoe || echo "  警告：删除 $old 失败（不阻断）"
-      fi
-    done
+  # 本仓 cask 政策：每个 cask 的 Release 只留最新一个（见 AGENTS.md §11.5）。
+  # 清理统一走 Widgets/release-cleanup.sh：全量枚举（没有 --limit 窗口，窗口外的旧 tag
+  # 不会再静默漏删）、删后复枚举点名告警、--keep 为空即拒绝执行。
+  # 这里同时保留「cask 当前引用的 tag」：lint/提交若失败，main 上的 cask 仍指向旧 tag，
+  # 删掉它会让 brew install 直接 404；cask 提交生效后下一轮自动收敛到一个。
+  say "清理旧 release（保留 ${TAG} 与 cask 当前引用的 tag）"
+  cask_ver="$(sed -n 's/^  version "\(.*\)"$/\1/p' "$REPO_DIR/Casks/antigravity.rb" 2>/dev/null | head -1)"
+  keep="$TAG"
+  [[ -n "$cask_ver" ]] && keep="$keep,antigravity-$cask_ver"
+  "$REPO_DIR/Widgets/release-cleanup.sh" --repo bemly/homebrew-tahoe --formula antigravity \
+    --keep "$keep" || echo "  警告：旧 release 清理失败（不阻断构建）"
   echo "  已上传（cask url 指向本仓 Release，检查器读 .sha256 sidecar）"
 fi
 
