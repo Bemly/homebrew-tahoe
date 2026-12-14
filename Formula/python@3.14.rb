@@ -1,8 +1,8 @@
 class PythonAT314 < Formula
   desc "Interpreted, interactive, object-oriented programming language"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tgz"
-  sha256 "9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192"
+  url "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz"
+  sha256 "f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4"
   license "Python-2.0"
   compatibility_version 1
 
@@ -13,8 +13,8 @@ class PythonAT314 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "711abe19e7d4fd4ed37381d463bf81b70b7e30211e9b69f1568ecf111e4f9481"
-    sha256 tahoe: "2cb9d1003d36055b9cbb5032b129ec47b0aad469e54448c0118526b49499ec81"
+    manifest_sha256 "4b591c7c9dbdab1755e86a0fcc364cc92a10887157d00ffd31cd9e47fb51cf57"
+    sha256 tahoe: "195b5fa7040152fd6acfed691f9771e6e95f713131ac72ff00345dc365e957f7"
   end
 
   deprecate! date: "2030-11-01", because: :deprecated_upstream
