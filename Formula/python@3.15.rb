@@ -1,8 +1,8 @@
 class PythonAT315 < Formula
   desc "Interpreted, interactive, object-oriented programming language"
   homepage "https://www.python.org/"
-  url "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tgz"
-  sha256 "f74e1db0eabd651cd01e4e2a00201bd41866abe74869ab716f9bf33cbbaa0943"
+  url "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tgz"
+  sha256 "c2ff884704a084b8c9ef7b63f4ab2f1c533901fad36be52cfac6835be8e6baf6"
   license "Python-2.0"
   compatibility_version 1
 
@@ -13,8 +13,8 @@ class PythonAT315 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "e50b59951e8d0a04533ea05b155feda311f8bf91721d3c47d6566cf59a74d079"
-    sha256 tahoe: "ddd1f928929c84200b115fa4a33fc59798c4a46f56d18c3bdd50c10141ed9489"
+    manifest_sha256 "a387dc3fd2aab79f836fd077c5b853125e8d777106ee6a8303138ac2961fc9be"
+    sha256 tahoe: "c2a8a502f112097f972843ff028b2bccd4f44983da0b0f1488068b7584800f2b"
   end
 
   # https://devguide.python.org/versions/#versions
