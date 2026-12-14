@@ -4,13 +4,14 @@ class Scrcpy < Formula
   # 上游官方 macOS x86_64 预编译包（thin x86_64，otool 全系统库，SDL/ffmpeg 已静态链入，
   # 零 brew 依赖；附带 universal adb 与设备端 scrcpy-server；见 AGENTS.md §11.1）。
   # 单一顶层目录（scrcpy-macos-x86_64-v<ver>/），brew 会下降进入，故直接用相对路径。
-  url "https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-macos-x86_64-v5.0.1.tar.gz"
-  sha256 "31a5467a9e907f162b093267cbbab1276b15c6e709c2ea8159566a8d165beb50"
+  url "https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-macos-x86_64-v5.1.tar.gz"
+  sha256 "54a6b3184c72d6fb1a0dda7cb1f38cc6c83ea76f1d8d5ff221fe1a6870a2af93"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any_skip_relocation, tahoe: "c7427dbdc8eb33e8e58135777aece438bdca515e8e51633ebd106e645741ac91"
+    manifest_sha256 "fb6654175b3e3f76490ba2dc0d542cdd183cb575a103c3eb13607eda5108b4b8"
+    sha256 cellar: :any_skip_relocation, tahoe: "6163ad6c2beeefc10ca21aa347185234d3fa28423502e639d4f0c1044a9e2561"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
