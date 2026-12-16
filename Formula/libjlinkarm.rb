@@ -4,13 +4,13 @@ class Libjlinkarm < Formula
   url "https://www.segger.com/downloads/jlink/JLink_MacOSX.pkg",
       using: :post,
       data: { accept_license_agreement: "accepted", submit: "Download software" }
-  version "10.12"
-  sha256 "680efb5fa412106f77e682bd1754b00914fc6ce5018e5e0169421f84fb120c8f"
+  version "10.14"
+  sha256 "a7b07c37a8fe13148b55e64f38854e2640e8c51cd02e11b77399781743c41850"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "ce16fe9b9deb722772ee094c965eca8403454116cdfc5edf17ec87b292a1719a"
-    sha256 cellar: :any, tahoe: "daa562e52853378e5af06cfa1f32f8e74ff0694ed6e7c4428fa1816214dfcaa6"
+    manifest_sha256 "125d5ce9bd9270ca2ebd3e800cfd28788e5d4850759bdd812f940b63f8a0a437"
+    sha256 cellar: :any, tahoe: "59cb691bb2f8e3bd26185eb0466f0fa8a921a65ea2909b0e2f0baa586e7e8b8a"
   end
 
   depends_on arch: :x86_64
