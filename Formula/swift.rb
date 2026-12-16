@@ -1,14 +1,14 @@
 class Swift < Formula
   desc "Open-source Swift toolchain (official macOS package, repackaged)"
   homepage "https://swift.org/"
-  url "https://download.swift.org/swift-6.4.3-release/xcode/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-osx.pkg"
-  sha256 "ccbfc46b166625613286abfa63b6e974b5b6a7c2205e5bc9e52d09f6e051e859"
+  url "https://download.swift.org/swift-6.4.4-release/xcode/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-osx.pkg"
+  sha256 "8ecb914aee986ea04776d845a1c9409293ff125e212945763bb6890756c005e1"
   license "Apache-2.0"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "fd1dd27c43829a6080d9afa8aabbf043af26171726b9e5fac3b03ffa7952e2cf"
-    sha256 cellar: :any, tahoe: "529824889e2d515323a3135d2158cd85ef894bfafb711cca633504ed8b48895b"
+    manifest_sha256 "fc0988340d441bd37a3cc85d4dbe563028da2187388cf362df4de2915d7467b6"
+    sha256 cellar: :any, tahoe: "b74320de800765762adfc3d4b3995432ef1836f0cc5282235e0b068fbe46d886"
   end
 
   depends_on arch: :x86_64
