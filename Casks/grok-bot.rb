@@ -1,6 +1,6 @@
 cask "grok-bot" do
-  version "1.11.2"
-  sha256 "184045130056281bd7fbfebb4569015985699a619f0d54b4e07bd04eb0786d66"
+  version "1.11.3"
+  sha256 "b720372c629a5718287c9514c3f295f4d1f2b8e131b9d5abb94fcc29292e32b1"
 
   # 镜像到本仓 Release（tag grok-bot-<ver>，资产名沿用上游 basename）：
   # 本 tap 政策是所有 cask 都镜像最新版；url 用 #{version} 双插值（tag 与资产名
@@ -8,7 +8,7 @@ cask "grok-bot" do
   # _x64 同 darwin-amd64 一样会致盲版本检测，见 AGENTS.md §11.1）。
   # 版本更新由 updater/grok-bot.swift 跟 cursor 下载页（customRelease 抓取），
   # 有更新时下载、上传 Release、改写本文件。
-  url "https://github.com/Bemly/homebrew-tahoe/releases/download/grok-bot-1.11.2/Grok_Bot_1.11.2_x64.dmg"
+  url "https://github.com/Bemly/homebrew-tahoe/releases/download/grok-bot-1.11.3/Grok_Bot_1.11.3_x64.dmg"
   name "Grok Bot"
   desc "AI teammates you can give real work to"
   homepage "https://cursor.com/cn/download/bot"
