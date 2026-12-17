@@ -2,14 +2,14 @@ class Gh < Formula
   desc "GitHub CLI (Intel x86_64 build for macOS Tahoe)"
   homepage "https://cli.github.com/"
   # 版本号由 brew 从 URL 扫描得出，不重复声明 version（否则 audit 判为冗余）
-  url "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_amd64.zip"
-  sha256 "fdaeb8bc75e2af94ef5beb57723c9d7521e546070479dffa370f98de95f006be"
+  url "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_amd64.zip"
+  sha256 "6cbee34b495083414c5d24539741b1cd0628ac96f8ee1007ca205f1a4a3f50c4"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "6819f4cc1dba7a18a85fd44485be683328026440f78f3cbdf8ba0c63273acba0"
-    sha256 cellar: :any_skip_relocation, tahoe: "4c8a12566792769120732d39aeb0f31149cf587e175a66915951df81db66c1bd"
+    manifest_sha256 "ffd3dc24b7b2022b738c8845aad24fb55eb50c8c2637b57420e60ba6a72e91d1"
+    sha256 cellar: :any_skip_relocation, tahoe: "d847abb5fb098d462720a673b106e561527296f07ad727825611c9acf870fd17"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
