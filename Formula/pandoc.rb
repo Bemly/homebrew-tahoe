@@ -2,14 +2,14 @@ class Pandoc < Formula
   desc "Swiss-army knife of markup format conversion"
   homepage "https://pandoc.org/"
   # 版本号由 brew 从 URL 路径段与文件名扫描得出（3.14），不重复声明 version。
-  url "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-x86_64-macOS.zip"
-  sha256 "891708579061e7b1c1a6ce0df30ebb3cb2b6d0ca045ed3c8554ab830c1e0c270"
+  url "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-x86_64-macOS.zip"
+  sha256 "90e0c66d00fb4dd2333c11d26498f57093548a68e58a1d0f5ffe874dd8624ca8"
   license "GPL-2.0-or-later"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "bb7b92fa86b7ac1a9bdec3ace831114174948509d58fa63653ac7620e74b7932"
-    sha256 cellar: :any_skip_relocation, tahoe: "2efc684a7b738ce4474a04e8806f9c69391639467e37b14a3cfef08de0fcbf0a"
+    manifest_sha256 "cdbb210d4924b669e0e18f5ca82c0f77e4a2fe1f86f8d336b992119a8a87f721"
+    sha256 cellar: :any_skip_relocation, tahoe: "233837c5bdc83be9636c43f092c694a45a6969b3b4958ff3d02482f744024e94"
   end
 
   # 上游 zip 是 thin x86_64 原生二进制（+ Lua 脚本 stub 与 man 页），只依赖系统库，
