@@ -1,8 +1,8 @@
 class JpegTurbo < Formula
   desc "JPEG image codec that aids compression and decompression"
   homepage "https://www.libjpeg-turbo.org/"
-  url "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.1/libjpeg-turbo-3.2.1.dmg", using: :nounzip
-  sha256 "10cf9233f771089166da8f0d6cd014294ebae93e1212ef033fbc548dc622ce74"
+  url "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/libjpeg-turbo-3.2.2.dmg", using: :nounzip
+  sha256 "e5b131d22a9efc6c7460086d85844376c5c923576ed512b51848ee1c1639ea6c"
   license all_of: [
     "IJG", # libjpeg API library and programs
     "Zlib", # libjpeg-turbo SIMD source code
@@ -19,8 +19,8 @@ class JpegTurbo < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "50c38659674dc11f32f7a860bd56120d0683ba1d8f126cf4afa817b2a995b8af"
-    sha256 cellar: :any, tahoe: "8f69eb0cc654ab607fea62ab22785626e0e054078a84e53bfc89d9ecfacfa163"
+    manifest_sha256 "d0e3281295bacea3235afd5cf941f1db0e7766ed755b858536be7ba2c3227e43"
+    sha256 cellar: :any, tahoe: "194b785a975dea684179218ed7712d2401142a80aa84c26ad4109ef1bb24902c"
   end
 
   depends_on "bemly/tahoe/sevenzip" => :build
