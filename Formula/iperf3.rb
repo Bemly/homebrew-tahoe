@@ -7,13 +7,14 @@ class Iperf3 < Formula
   # install 用通配不写死；版本判据走 brew iperf3 stable，资产发现逻辑见
   # updater/iperf3.swift（expanded_assets 抓取 + HEAD 探测兜底）。
   # 版本在路径段（/download/3.21/），brew 可扫描，无需 version 行（compose 同例）。
-  url "https://github.com/userdocs/iperf3-static/releases/download/3.22.1/iperf3-amd64-osx-15"
-  sha256 "497e0a3f2be9f02f87459fac8f0d2904a6dae6025dc80241b722a0114d06db71"
+  url "https://github.com/userdocs/iperf3-static/releases/download/3.22.2/iperf3-amd64-osx-26"
+  sha256 "72da1146cf6fb458f7526f4055b4ce175d7c0d242bdfaaba3255223487703b74"
   license "BSD-3-Clause"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any_skip_relocation, tahoe: "857f4cb347480551db8728d007180045381c98e7590dbb9706cc5a864594c234"
+    manifest_sha256 "b85b5b98e0604c607512db3b4d35b11203decf9ff0a00f11c6c6bc26d98644cc"
+    sha256 cellar: :any_skip_relocation, tahoe: "8b0034bbdeed4e18ca344ef3cc23fb55c6408bdeb6a7ddead68b824f1cd97535"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
