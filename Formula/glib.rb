@@ -3,8 +3,8 @@ class Glib < Formula
 
   desc "Core application library for C"
   homepage "https://docs.gtk.org/glib/"
-  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz"
-  sha256 "edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd"
+  url "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"
+  sha256 "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574"
   license "LGPL-2.1-or-later"
   compatibility_version 1
 
@@ -15,8 +15,8 @@ class Glib < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "848c9b3ac16428233ae5d880239ea3eab46d02bfb06b699564e1c3a7bd7f5da9"
-    sha256 tahoe: "224ad7746863b27c60b43c89fc84e8d0075a5d7e732045ec938d49a8fb7aa6ec"
+    manifest_sha256 "7c2af5e3bd68903bc5c4fd4a19dd990f925be11a0a33be4d2e6698705a7bae06"
+    sha256 tahoe: "01b98fa7da2e3c6e8a76e60c654b32acf848021a9e637312b863b426481065cd"
   end
 
   depends_on "bemly/tahoe/gettext" => :build
