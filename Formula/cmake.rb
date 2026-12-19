@@ -6,18 +6,19 @@ class Cmake < Formula
   # 主 url 用 Kitware GitHub release：全段都是全版本号，无版本目录段——
   # cmake.org 的 /v4.4/ 目录段会让检查器的 url 解析先命中 "4.4"（brew 自身扫描不受
   # 影响，实测 stable 仍为 4.4.4，故不写 version 行，写了判冗余）。
-  url "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-macos-universal.tar.gz"
-  mirror "https://cmake.org/files/v4.5/cmake-4.5.1-macos-universal.tar.gz"
-  mirror "http://cmake.org/files/v4.5/cmake-4.5.1-macos-universal.tar.gz"
+  url "https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2-macos-universal.tar.gz"
+  mirror "https://cmake.org/files/v4.5/cmake-4.5.2-macos-universal.tar.gz"
+  mirror "http://cmake.org/files/v4.5/cmake-4.5.2-macos-universal.tar.gz"
   # cmake 在 core curl 的递归依赖树里（nghttp3 等构建要它），audit 强制要求至少一条
   # 明文 http 镜像（core 的 cmake 用 fresh-center 同例）；cmake.org 的 http 会 301
   # 到 https，同文件，brew 跟随跳转，纯为过审。
-  sha256 "e1fb288543e4eb2a410e385ecebc64323bda51f0205782f2b094ccd5d572ca2d"
+  sha256 "55d0cc30ab949dfa074a84cce5b90b45554ed035e032cd6470bc8dae09e86778"
   license "BSD-3-Clause"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any, tahoe: "81b964ca796ebc4ee228eecc2ef7d498ea1b6634c50c3174a5768472e7a7a597"
+    manifest_sha256 "3455e8a2b201408a0a823c4b7ceef08463e1c9cceb805c910de9db7a0fac381a"
+    sha256 cellar: :any, tahoe: "ba3e9d87807da7da046e47c7361e23e8248b28ec4ad96723ddaeeb0340627d49"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
