@@ -6,16 +6,15 @@ class Libtatsu < Formula
   # 本机验证需先挪开 /usr/local/lib/libcurl.a——curl3 的静态库，无配套 .dylib，
   # -lcurl 被迫静态链接缺 ICU 符号，见 AGENTS.md §11.2）。
   # revision 行与 core 同步：上游发新版时若 core 掉 revision，此行手工删。
-  url "https://github.com/libimobiledevice/libtatsu/releases/download/1.1.1/libtatsu-1.1.1.tar.bz2"
-  sha256 "18f471f131c1d55ccc02fa09565d870030c6ce92f737b89fe1b3849941ebb303"
+  url "https://github.com/libimobiledevice/libtatsu/releases/download/1.2.0/libtatsu-1.2.0.tar.bz2"
+  sha256 "db7aa8129d942ab176391eb8e175f7bf514fedf738adf7a757e85025bbf28796"
   license "LGPL-2.1-or-later"
-  revision 1
   head "https://github.com/libimobiledevice/libtatsu.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "a70b1482a118ab92476cb0b76b256b40e8ad44c426de29f133f3ad61a1bc1857"
-    sha256 cellar: :any, tahoe: "f2c4fa732d814a4e8660514c0c2b0579af778d7e749a56d8a60058df68bbb6f3"
+    manifest_sha256 "7d4c06a9ef003d4415301856c3b5dbdbed401cabfb8255fc5dd0cb570206d983"
+    sha256 cellar: :any, tahoe: "8c0b417bf492d1178e7f1de54d738f48cc13a01f0d6462f5a2477495343b7f66"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
