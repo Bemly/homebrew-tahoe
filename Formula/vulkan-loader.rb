@@ -1,8 +1,8 @@
 class VulkanLoader < Formula
   desc "Vulkan ICD Loader"
   homepage "https://github.com/KhronosGroup/Vulkan-Loader"
-  url "https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "941eff558fc74f248745fb7df367640cf89a8457f216dae498a74ae14b6ba6f7"
+  url "https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "9cee8f35624609197e5d9893867bd49b6be2c527099925bf782c916883abaff3"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/KhronosGroup/Vulkan-Loader.git", branch: "main"
@@ -14,8 +14,8 @@ class VulkanLoader < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "973b33d09459af757b5c53c6f6c66b3f5e5242c8d4c9c7ee4e829c2da82be602"
-    sha256 cellar: :any, tahoe: "b1e2b6d493dff9ff5cd6dca1db6dc5adc667aa132158bbdd713dcf9e3cac1beb"
+    manifest_sha256 "8fd63a52c2a9bdb536cb35f88413cde04001ad4172f38caf2c96af5ac0db70e6"
+    sha256 cellar: :any, tahoe: "86850eeaba217ec0ab1896964553afdca6a9adc057d15df989115b351d9c60cc"
   end
 
   depends_on "bemly/tahoe/pkgconf" => :build
