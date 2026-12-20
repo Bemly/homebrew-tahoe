@@ -1,17 +1,17 @@
 class Libnghttp3 < Formula
   desc "HTTP/3 library written in C"
   homepage "https://nghttp2.org/nghttp3/"
-  url "https://github.com/ngtcp2/nghttp3/releases/download/v1.19.0/nghttp3-1.19.0.tar.xz"
-  mirror "http://fresh-center.net/linux/www/nghttp3-1.19.0.tar.xz"
-  sha256 "228e17f5cc3d4de7bfced9912bd09de30e7f45741cc47503cf88d3fa9209e155"
+  url "https://github.com/ngtcp2/nghttp3/releases/download/v1.20.0/nghttp3-1.20.0.tar.xz"
+  mirror "http://fresh-center.net/linux/www/nghttp3-1.20.0.tar.xz"
+  sha256 "f1a1e398cf4351e9f9949165cb8e5051888762e1c69dc0b0d47deb348d1d7864"
   license "MIT"
   compatibility_version 1
   head "https://github.com/ngtcp2/nghttp3.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "c4830b37b121ab787783adf1e8a7707e601c8084eec1aec181ddb086ab1e81bd"
-    sha256 cellar: :any, tahoe: "883369a92e331eb6bfa0223fcc866b95e3fbea9a6f93e68b93efbc23af544360"
+    manifest_sha256 "42a0a64cfa464cbf99dfb93e4b0585fc0796a08a65ffc9d1d07f7ecdbdd0ab8f"
+    sha256 cellar: :any, tahoe: "b6d68a6ec782a56acd07c7e090b98e747d7706fd7051fc8bdde13fa9ad0b7ab4"
   end
 
   depends_on "bemly/tahoe/cmake" => :build
