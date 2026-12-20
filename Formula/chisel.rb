@@ -3,13 +3,14 @@ class Chisel < Formula
   homepage "https://github.com/jpillora/chisel"
   # 上游官方 darwin_amd64 裸二进制（gzip 单文件，gunzip -N 还原为 chisel）。
   # 版本号由 brew 从 URL 扫描得出，不重复声明 version（否则 audit 判为冗余）。
-  url "https://github.com/jpillora/chisel/releases/download/v1.12.0/chisel_1.12.0_darwin_amd64.gz"
-  sha256 "4aeae36c867f11c8e8c3f2b913a0e063ea3c6d29e1c14a52ed2e6eef8cfc4395"
+  url "https://github.com/jpillora/chisel/releases/download/v1.13.1/chisel_1.13.1_darwin_amd64.gz"
+  sha256 "88f5bc1907629a2e001596ded6885802bda1904fbfdd6ab84503f9c702219c6e"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any_skip_relocation, tahoe: "2c45cf8964b075981f164bbc5aaebe09553e25acddedcee876dd524ce910acb9"
+    manifest_sha256 "5a396a17f81e443fd56856eaecb8ce9eb3e2032653385a062e5abacfae210367"
+    sha256 cellar: :any_skip_relocation, tahoe: "1e137d45cd6fa5635e97ccce1ad84737d786296dd833f7da926abb3fd66ddf53"
   end
 
   # bottle do 块不要手填：由 bottle.yml 制瓶后自动写回（见 AGENTS.md §4 / §8）。
