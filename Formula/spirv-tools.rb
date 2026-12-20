@@ -1,8 +1,8 @@
 class SpirvTools < Formula
   desc "API and commands for processing SPIR-V modules"
   homepage "https://github.com/KhronosGroup/SPIRV-Tools"
-  url "https://github.com/KhronosGroup/SPIRV-Tools/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz"
-  sha256 "e6c83a215538fbfd265ccf398d3877985055df1273dbed73912bd05307664688"
+  url "https://github.com/KhronosGroup/SPIRV-Tools/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+  sha256 "0be17a836252c1337b9a9a77a77d3d9fcc7bf6f6c9b13b8c5106639b96a838a7"
   license "Apache-2.0"
   version_scheme 1
   compatibility_version 1
@@ -15,7 +15,8 @@ class SpirvTools < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any, tahoe: "939f523bd6c4e7efb6301cc892452fc918f0aa1ef40c3fe2f18dddfc89b081c9"
+    manifest_sha256 "e774c4c3b36682b13d077c1bee246ea783f341481a65f59944244a14cb2a6f39"
+    sha256 cellar: :any, tahoe: "f2c647bda73c8d1556436d0fa432350edade250d788c65f3a218efd1af66f72f"
   end
 
   depends_on "spirv-headers" => :build
