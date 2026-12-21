@@ -394,7 +394,7 @@ cask 无 bottle 机制：watcher 检测到新版后下载发布包、上传本�
 - **构建环境**：必须 `macos-26-intel` 才生成 `x86_64_tahoe` 标签；瓶只含当前公式自身 Cellar 内容，不含依赖，因此全部运行时依赖必须已在本仓出瓶并写全名引用。
 - **核心实现细节（`bottle.yml`）**：
   - 将 `$GITHUB_WORKSPACE` 软链到 `Taps/bemly/homebrew-tahoe` 并 `brew trust bemly/tahoe`，`brew bottle --merge --write` 才会改到工作区文件。
-  - 批内依赖做拓扑排序（被依赖者先出瓶）；安装前清理 runner 预装的冲突 keg（`node@24`、`cmake`、Python 3.11 等）及本批用到的同源依赖。
+  - 批内依赖做拓扑排序（被依赖者先出瓶）；安装前清理 runner 预装的冲突 keg（`node@24`、`cmake`、Python 3.11、`rust` 等）及本批用到的同源依赖。
   - 先 `brew install --only-dependencies` 再 `--build-bottle` + `brew bottle`；版本号取 `brew list --versions`。
   - **推送前删整个包重建**：GitHub 禁止删除最后一个带标签版本，而 `pr-upload` 撞已存在标签会直接报错，因此先通过 `DELETE users/{owner}/packages/container/tahoe%2F<pkg>` 删除旧包再由 `pr-upload` 重建（重建会继承公开状态，后续仍有匿名可拉体检）。
   - **逐包提交**：watcher 只把公式候选补丁上传为 `formula-updates` artifact；`bottle.yml` 检出 `main` 后下载并应用补丁，每包 `pr-upload` 成功后立即通过独立 main worktree 把该包相对 `origin/main` 的「版本+瓶块」补丁提交并推送。后续包失败或 job 被取消时，已完成包不受影响，未完成包仍保持 `main` 旧版；全程不创建分支。
@@ -540,6 +540,14 @@ brew trust bemly/tahoe
 - **根因**：`brew install skopeo` 会拉入 `go`、`python@3.15`、`gnupg`、`libunistring` 等整条 core 源码依赖链；`python@3.15` 与 runner 镜像预装的 `python@3.14`（3.14.7）在 `brew link` 时冲突，同时 core `skopeo` 1.25.2 已撤回 x86_64 瓶，导致每次制瓶都在准备阶段耗费大量时间并暴露上游下载/锁竞态。
 - **证据与合规**：核查 `containers/skopeo` 上游 Release（`v1.25.2`）未提供任何二进制资产（`assets: []`），`go.mod` 为 `go 1.26.0` 且仓库自带 `vendor/`；core `skopeo` 1.25.2 也已撤回 x86_64 瓶。`skopeo` 仅作 CI 推 GHCR 工具使用，不进入 `Formula/` 或 GHCR。
 - **处理**：废弃 `brew install --force skopeo` 方案。`bottle.yml` 改为浅克隆上游 `containers/skopeo` `v1.25.2`、由 `actions/setup-go@v5` 读取其 `go.mod` 准备 Go 工具链，以 `CGO_ENABLED=0 GOTOOLCHAIN=local go build -mod=vendor` 直编出纯 Go 的 x86_64 `skopeo` 二进制放进 `GITHUB_PATH`，并写入用户级 `~/.config/containers/policy.json`，彻底不经过 Homebrew（`brew pr-upload` 通过 `ensure_executable!("skopeo")` 发现 PATH 中的可执行文件即可）。不跳过任何质量门，不使用 `continue-on-error`。后续升级 skopeo 时修改 `bottle.yml` 中的 `SKOPEO_VERSION` 即可。
+
+### 11.15 rustup 每日制瓶失败：core rust 的代理垫片撞名
+
+- **现象**：2026-12-18 / 19 / 20 / 21 连续四轮 `bottle.yml` 都在 rustup 上失败（run `50274885266` / `50473815076` / `50610719428` / `50792173501`），rustup 是每轮唯一或最后的失败包，日志固定为：`Could not symlink bin/cargo` → `is a symlink belonging to rust` → `rustup 制瓶失败（exit 1）`。
+- **根因**：`macos-26-intel` 镜像预装了 core `rust` 1.98.0，它已把 `cargo` / `rustc` / `rustdoc` / `rustfmt` / `clippy-driver` / `cargo-*` / `rust-gdb*` / `rust-lldb` 等 10 个代理链接进 `/usr/local/bin`；本仓 `rustup` 为对齐 core 行为刻意安装同一批垫片，于是 `keg.link` 抛 `Keg::ConflictError`。`formula_installer.rb` 对该异常走 `ofail`（置 `Homebrew.failed=true`），`brew install --build-bottle` 因此返回 1，`set -e` 在 `brew bottle` 之前终止 —— 瓶子根本没生成。
+- **死循环成因**：瓶没出，`main` 的 `rustup` 就停在旧版（1.29.3，GHCR 只有这一个 tahoe 层），watcher 每天仍按上游 `release-stable.toml` 判出 1.29.4 并再次触发制瓶，于是每天重复同一次失败。
+- **修复**：`bottle.yml` 的 `build_one` 在 node / Python 清理块后新增 rust 清理 —— `brew uninstall --force --ignore-dependencies rust`，再兜底删除 `/usr/local/bin` 中仍指向 `Cellar/rust/` 的残留链接（预装 keg 登记不全时 uninstall 不清链接）；与 `node@24` 同法，runner 一次性环境安全。本仓无公式 `depends_on "rust"`（binwalk 用内嵌 Rust 1.91.1 工具链），卸载不会误伤依赖。
+- **验证**：链接清扫片段用 fixture 前缀单测过（只删 `Cellar/rust/*` 目标，保留 node 链接与实体文件，`set -euo pipefail` 下退出码 0）；workflow YAML 与抽取出的 16KB 制瓶脚本分别过 `ruby -ryaml` 与 macOS bash 3.2 的 `bash -n`。出瓶以真实 `bottle.yml` 跑通为准（见 §10.1）。
 
 ## 12. 后续演进
 

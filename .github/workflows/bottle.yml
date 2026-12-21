@@ -411,6 +411,24 @@ jobs:
                      2to3-3.15 idle3.15 pydoc3.15 python3.15 python3.15-config pip3.15 wheel3.15; do
               rm -f "${BREW_PREFIX}/bin/${b}"
             done
+            # rustup 的 13 个代理垫片（cargo / rustc / rustdoc / rustfmt / clippy-driver …）
+            # 与 runner 镜像预装的 core rust（实测 1.98.0）同名，后者已把它们链接进
+            # /usr/local/bin，本仓 rustup 的 link 阶段必然 Keg::ConflictError：
+            #   "Could not symlink bin/cargo … is a symlink belonging to rust"
+            # formula_installer.rb 对该异常走 ofail（Homebrew.failed=true），于是
+            # `brew install --build-bottle` 返回 1、set -e 在 brew bottle 之前终止，
+            # 每日 watcher 因此永远出不了瓶（2026-12-18/19/20/21 连续四轮，rustup 是
+            # 唯一失败包，见 AGENTS.md §11.15）。与 node 同法处理：先强卸 core rust，
+            # 再兜底删掉仍指向 Cellar/rust/ 的残留链接（预装 keg 登记不全时 uninstall
+            # 不会清链接）；runner 是一次性环境，安全。
+            brew uninstall --force --ignore-dependencies rust >/dev/null 2>&1 || true
+            for link in "${BREW_PREFIX}/bin/"*; do
+              [ -L "$link" ] || continue
+              case "$(readlink "$link" 2>/dev/null)" in
+                *Cellar/rust/*) rm -f "$link" ;;
+              esac
+            done
+
             # 清理 runner 预装的旧版 headers，避免命中旧版 vulkan-headers / spirv-headers
             brew uninstall --force --ignore-dependencies vulkan-headers spirv-headers >/dev/null 2>&1 || true
 
