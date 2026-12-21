@@ -1,17 +1,11 @@
 class SdCpp < Formula
   desc "Stable Diffusion inference in C/C++ with the Bemly Metal fork"
   homepage "https://github.com/Bemly/stable-diffusion.cpp"
-  url "https://github.com/Bemly/stable-diffusion.cpp/archive/629538202c950eb45d86bb8d7b254ed4972b6404.tar.gz"
-  sha256 "010f6fb714ff8bf4f8ebb1ab8b2c09c401284be91b4407d180d984a595f6cb36"
-  version "2026.11.24-62953820"
+  url "https://github.com/Bemly/stable-diffusion.cpp/archive/323f5686dcc1414f4216f844dce2aa5c839def19.tar.gz"
+  sha256 "0304a87f70ab5c9cbbbe2ef49a30e9d7c29ed9ce5088295c4129a6c5f67ff4f2"
+  version "2026.12.21-323f5686"
   license "MIT"
   compatibility_version 1
-
-  bottle do
-    root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "086341c734e524f9abd2a26c25e428bc381e0d59a1a4ef45502034cd09cc7db7"
-    sha256 cellar: :any_skip_relocation, tahoe: "ad96007091a0ad2606faf583bf07dc7d1fc91e0d76bbdb0eea9a145dfab444fe"
-  end
 
   depends_on "bemly/tahoe/cmake" => :build
   depends_on "bemly/tahoe/ninja" => :build
