@@ -1,8 +1,8 @@
 class Pcre2 < Formula
   desc "Perl compatible regular expressions library with a new API"
   homepage "https://www.pcre.org/"
-  url "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2"
-  sha256 "53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384"
+  url "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.bz2"
+  sha256 "7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d"
   license "BSD-3-Clause"
   compatibility_version 1
 
@@ -13,8 +13,8 @@ class Pcre2 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "0479550757944ccc40b2fb53e19fb406b115e6307524df113fe01b1bfb3858ad"
-    sha256 cellar: :any, tahoe: "8568cb27211fd436fa8962f0e9792e93c1a8d2fd659d9c6c9d41a3c5dd1becce"
+    manifest_sha256 "1bdb5572aaea56ebbc8e4427fa5cf4fc53f1b591cb3747c5637a61287b90f26f"
+    sha256 cellar: :any, tahoe: "fbc6e5b85532f57405595f9f50db871fd921ce7d1192d6e03a38707ebab59e7b"
   end
 
   head do
