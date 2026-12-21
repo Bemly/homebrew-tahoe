@@ -7,6 +7,12 @@ class AudioCpp < Formula
   license "Apache-2.0"
   compatibility_version 1
 
+  bottle do
+    root_url "https://ghcr.io/v2/bemly/tahoe"
+    manifest_sha256 "7b1293af17b7389de06eb4728ee1ff0af5e774864acdefb9b86b441627b30b0e"
+    sha256 cellar: :any_skip_relocation, tahoe: "e17d40b9530fd382a9556bff78da62845010aa563bffc7e93184765869a9a2d3"
+  end
+
   depends_on "bemly/tahoe/cmake" => :build
   depends_on "bemly/tahoe/ninja" => :build
   depends_on "bemly/tahoe/pkgconf" => :build
