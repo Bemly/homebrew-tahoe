@@ -8,13 +8,14 @@ class Fish < Formula
   # base 内 fish 为 universal（arm64+x86_64），x86_64 切片原生运行
   # （universal 含 x86_64 即满足 Intel 要求，doubao-ime 同例）。
   # 版本号由 brew 从 URL 扫描得出，不重复声明 version（否则 audit 判为冗余）。
-  url "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3.app.zip"
-  sha256 "3619fa92d540ed0dff4816594429290550d21b92226e0523457e5f0242c5e9a8"
+  url "https://github.com/fish-shell/fish-shell/releases/download/4.10.0/fish-4.10.0.app.zip"
+  sha256 "4d57140838d1f05701c67bce1282c8dde1fc7d1f6ba5693e9dfe8ac14229ceb1"
   license "GPL-2.0-only"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    sha256 cellar: :any_skip_relocation, tahoe: "a7fa05cc98edac948f9f62d58e8b51075a4c8eabfd5bdd99176b99afbdb0257c"
+    manifest_sha256 "6e48ba11bcc6b2db6dda984c9f839a1a3e9dc26efdb92991722c0c8d7a82f9cc"
+    sha256 cellar: :any_skip_relocation, tahoe: "150d234301cfe82c424c875300d0d219631b9adf5bd343760f0626233d38620f"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
