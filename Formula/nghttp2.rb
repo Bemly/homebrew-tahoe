@@ -1,14 +1,14 @@
 class Nghttp2 < Formula
   desc "HTTP/2 C Library"
   homepage "https://nghttp2.org/"
-  url "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.gz"
-  sha256 "0cdd35ecec77919b4b7b245f87fe8d2216e3d62da854eb0838c594ff058042fc"
+  url "https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.gz"
+  sha256 "443b05d6cae9ffe934257d350c6fb93a68d0a082503f09030a08f4b32d798dcd"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "2eff732c4c7f64aea5b45f3e01bf4da2a212af6e9dce04080fb67de565f26e39"
-    sha256 cellar: :any, tahoe: "5f25d4a961c9c4988000adf5fafc15039c8deb1e5f1769a330cd2820669dd2d4"
+    manifest_sha256 "4a189d19871cfe7d3fded1e702984a25eebce2bf5f9a7ed54162479acdda89a5"
+    sha256 cellar: :any, tahoe: "5071d5ebae3dcf25cf272c52a5f9972621a297c7eae3e8d6c6756ad64f54cb42"
   end
 
   head do
