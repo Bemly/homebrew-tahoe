@@ -1,16 +1,16 @@
 class AudioCpp < Formula
   desc "On-device speech and audio inference with the Bemly Metal fork"
   homepage "https://github.com/Bemly/audio.cpp"
-  url "https://github.com/Bemly/audio.cpp/archive/0894a7cb9fd1efb3bce8dab7066b19bea33222b0.tar.gz"
-  sha256 "25584ae2899c35f56346f6d0ddf208596c2c104873e76490ec42e498d5706f7f"
-  version "2026.11.24-0894a7cb"
+  url "https://github.com/Bemly/audio.cpp/archive/95817a1de5e17caddff86a1c28750267174a06bf.tar.gz"
+  sha256 "01387404979a42d1e1dad30501acbdcc3f9e09968779cdeffb3b8c7bf8e5574d"
+  version "2026.12.21-95817a1d"
   license "Apache-2.0"
   compatibility_version 1
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "1dfdb5d8a0fa1c7a86bc1b8773a499c7cda41ab9896faf386adc7ad01d40448d"
-    sha256 cellar: :any_skip_relocation, tahoe: "617cdeab91fff18c4dda11880f4d076516f7f9b9256561fb5bd2d833b10aa210"
+    manifest_sha256 "11bdc5742d7b37592bf4092581f2972684d3988022102c474152115f9944faed"
+    sha256 cellar: :any_skip_relocation, tahoe: "f74ec044ec95723c438863e2c10129c1aef468733e323534aaaade2682c91139"
   end
 
   depends_on "bemly/tahoe/cmake" => :build
