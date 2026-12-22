@@ -3,16 +3,16 @@ require "digest"
 class LlamaCpp < Formula
   desc "LLM inference in C/C++ with the Bemly ToshGEMM fork"
   homepage "https://github.com/Bemly/llama.cpp"
-  url "https://github.com/Bemly/llama.cpp/archive/6a6de2cd34a5244916a8032b5d830eaaf0fd4c49.tar.gz"
-  sha256 "cbc6b6f9ab7273f5e0690764b43edf54f1a96dc5ecc56387804c39bc8cbe7122"
-  version "2026.11.24-6a6de2cd"
+  url "https://github.com/Bemly/llama.cpp/archive/752ed02ebf9da676d687c6fb463c9f85b1cfdf38.tar.gz"
+  sha256 "fde66ec59d6b1ef6e08f5f664b1ba09f746b64c9bcf0456c7d7a94cdd3a793bc"
+  version "2026.12.22-752ed02e"
   license "MIT"
   compatibility_version 1
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "807ddbec8203245ff15111dccf9dc18547fd2333331df1a74fcd4de1a66ee67d"
-    sha256 cellar: :any_skip_relocation, tahoe: "7b57d4176b5654eb953b078a02d1820f20bf9f9f1c0ae155c17bcb58a99e655a"
+    manifest_sha256 "df9de6c2f12a0d1e4ff0aa8f1d3396bcf442fc0b582aaeef15125a24b13c2178"
+    sha256 cellar: :any_skip_relocation, tahoe: "30bf4a1eff809ce44e63e6ab18a3831379662aeaf32b054dc8408f444d940274"
   end
 
   # The fork's hybrid memory caller passes a replay argument that the recurrent constructor does not accept.
