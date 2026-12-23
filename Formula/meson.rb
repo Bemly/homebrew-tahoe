@@ -1,16 +1,16 @@
 class Meson < Formula
   desc "Fast and user friendly build system"
   homepage "https://mesonbuild.com/"
-  url "https://github.com/mesonbuild/meson/releases/download/1.13.0/meson-1.13.0.tar.gz"
-  sha256 "9c689a80a73bd51d98868f463f3554a64e4def838a609c2bfd223f048b0c2d02"
+  url "https://github.com/mesonbuild/meson/releases/download/1.13.1/meson-1.13.1.tar.gz"
+  sha256 "5d9174368bcbd90902a8283311ac28f8d8a4aca7e0a01a8da4d547917add3cf2"
   license "Apache-2.0"
   compatibility_version 1
   head "https://github.com/mesonbuild/meson.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "23923cf00f6a9f859a56a9175cb0761a9049503e5c73fb56c4ab65adb2c0a573"
-    sha256 cellar: :any_skip_relocation, tahoe: "532fd0b0f2a53525c842c87bf292433a3918eea07a98bc38ffff4ca154e0d214"
+    manifest_sha256 "0d359436b947058ec22e6ac9751d7492523b30c842001538631292190c0c39c9"
+    sha256 cellar: :any_skip_relocation, tahoe: "c3a40e97bcd152ea3107a0ab885c93a2376ec94806dac09683b3644a03cad142"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的构建。
