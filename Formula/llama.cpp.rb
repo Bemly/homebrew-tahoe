@@ -15,11 +15,6 @@ class LlamaCpp < Formula
     sha256 cellar: :any_skip_relocation, tahoe: "30bf4a1eff809ce44e63e6ab18a3831379662aeaf32b054dc8408f444d940274"
   end
 
-  # The fork's hybrid memory caller passes a replay argument that the recurrent constructor does not accept.
-  patch do
-    file "Patches/llama.cpp/recurrent-constructor.diff"
-  end
-
   depends_on "bemly/tahoe/cmake" => :build
   depends_on "bemly/tahoe/ninja" => :build
   depends_on "bemly/tahoe/pkgconf" => :build
