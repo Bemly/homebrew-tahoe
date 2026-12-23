@@ -11,8 +11,8 @@ class LlamaCpp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "a522934a9cc985104ce311854d2fc29c297008e360f49949d68c2709926a1812"
-    sha256 cellar: :any_skip_relocation, tahoe: "bd73fbd4a5679de63a0ce5720fd003cc2d5d6748cf8c1a8d3624415a01d113db"
+    manifest_sha256 "9b6a40fa5bb8073432b6ebc5d1e380d3103e77bbe35f3be99b4d3add58ffa318"
+    sha256 cellar: :any_skip_relocation, tahoe: "612e6b1c9c9d02d5db33abd640f946aac1aa4b920db65509471938ca469024f6"
   end
 
   depends_on "bemly/tahoe/cmake" => :build
