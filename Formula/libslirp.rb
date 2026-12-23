@@ -1,8 +1,8 @@
 class Libslirp < Formula
   desc "General purpose TCP-IP emulator"
   homepage "https://gitlab.freedesktop.org/slirp/libslirp"
-  url "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.8/libslirp-v4.9.8.tar.gz"
-  sha256 "8e6419aba575d9b35a188ae3c1f2c4ba5140469100823561122bd890e5b94bae"
+  url "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v4.9.9/libslirp-v4.9.9.tar.gz"
+  sha256 "687025a9920bbb2ac22359b7fba0a29f445d2707d40e3177b1c4609f5cadf2e3"
   license "BSD-3-Clause"
 
   compatibility_version 1
@@ -14,8 +14,8 @@ class Libslirp < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "031afd4036aaa18bfde89270188a4fde8fc76dc0cd4ffee4f5ad625c398ceb8c"
-    sha256 cellar: :any, tahoe: "6378cbd4c297b0f0f76eadfcc078ddeeacbd273c7bf7c49b4ee7edd5bdb2e003"
+    manifest_sha256 "dc04d0736b94fa9c38a20d1cc97a71bb9132460779e594af897a6370e071ee8b"
+    sha256 cellar: :any, tahoe: "0fdda25340f489c12222bd4ddfa39ce9b33fa47d00fab7973aabff912c3d428e"
   end
 
   depends_on "bemly/tahoe/meson" => :build
