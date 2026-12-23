@@ -3,16 +3,16 @@ require "digest"
 class LlamaCpp < Formula
   desc "LLM inference in C/C++ with the Bemly ToshGEMM fork"
   homepage "https://github.com/Bemly/llama.cpp"
-  url "https://github.com/Bemly/llama.cpp/archive/752ed02ebf9da676d687c6fb463c9f85b1cfdf38.tar.gz"
-  sha256 "fde66ec59d6b1ef6e08f5f664b1ba09f746b64c9bcf0456c7d7a94cdd3a793bc"
-  version "2026.12.22-752ed02e"
+  url "https://github.com/Bemly/llama.cpp/archive/4a4325fd495a056336e3fb8554a3f36aa8f61aab.tar.gz"
+  sha256 "5118cc3d810f6535403de107b584e5288fb4df193e37b90b381fd6f35e11c35a"
+  version "2026.12.23-4a4325fd"
   license "MIT"
   compatibility_version 1
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "df9de6c2f12a0d1e4ff0aa8f1d3396bcf442fc0b582aaeef15125a24b13c2178"
-    sha256 cellar: :any_skip_relocation, tahoe: "30bf4a1eff809ce44e63e6ab18a3831379662aeaf32b054dc8408f444d940274"
+    manifest_sha256 "a522934a9cc985104ce311854d2fc29c297008e360f49949d68c2709926a1812"
+    sha256 cellar: :any_skip_relocation, tahoe: "bd73fbd4a5679de63a0ce5720fd003cc2d5d6748cf8c1a8d3624415a01d113db"
   end
 
   depends_on "bemly/tahoe/cmake" => :build
