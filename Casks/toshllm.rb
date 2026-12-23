@@ -1,6 +1,6 @@
 cask "toshllm" do
   version "2026.12.23-cb4d6897"
-  sha256 "fcc98da4bba60db1c60fcb0767e74de081f0c05603047be09df2345bc6292228"
+  sha256 "b133c41e156aacef3d9269c7b9c2dfa1f8c0832810e6406e892c1ea37d925de6"
 
   # 源码构建自 Bemly/toshllm 的固定 commit，watcher 比较 main HEAD，
   # 落后时由 patched.yml 构建 dmg、上传本仓 Release 并回填版本/sha。
