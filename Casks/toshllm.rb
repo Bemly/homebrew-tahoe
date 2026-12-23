@@ -1,10 +1,10 @@
 cask "toshllm" do
-  version "2026.12.22-018d9e88"
-  sha256 "869d28a3afd9a1d56da37bf62e144f0da499dc9191e7863ddec10433c2821291"
+  version "2026.12.23-cb4d6897"
+  sha256 "fcc98da4bba60db1c60fcb0767e74de081f0c05603047be09df2345bc6292228"
 
   # 源码构建自 Bemly/toshllm 的固定 commit，watcher 比较 main HEAD，
   # 落后时由 patched.yml 构建 dmg、上传本仓 Release 并回填版本/sha。
-  # source: https://github.com/Bemly/toshllm/archive/018d9e8812038fc2c74ed41b81af6eaa508db6d0.tar.gz
+  # source: https://github.com/Bemly/toshllm/archive/cb4d68975e5feadec069fb0c65dd0d5fd6539478.tar.gz
   url "https://github.com/Bemly/homebrew-tahoe/releases/download/toshllm-#{version}/ToshLLM-v#{version}.dmg"
   name "ToshLLM"
   desc "Run local LLMs on Intel hardware with AMD GPU acceleration"
