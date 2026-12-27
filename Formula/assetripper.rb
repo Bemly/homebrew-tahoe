@@ -3,14 +3,14 @@ class Assetripper < Formula
   homepage "https://assetripper.com"
   # 官方 2.0.0 Release 的 macOS Intel 预编译包：AssetRipper_mac_x64.tar.xz。
   # 版本号可从 URL 路径段 /download/2.0.0/ 扫出，不重复写 version 行（audit 判冗余）。
-  url "https://github.com/AssetRipper/AssetRipper/releases/download/2.0.0/AssetRipper_mac_x64.tar.xz"
-  sha256 "1b3836f135d16845cb57595fadff5739cbb86d28caaf621005b4301dba9b5a56"
+  url "https://github.com/AssetRipper/AssetRipper/releases/download/2.1.0/AssetRipper_mac_x64.tar.xz"
+  sha256 "07b9e86671855eb68ac839ce8f350cf956cc742066c3135c5433a93eff273df3"
   license "GPL-3.0"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "ace81600615b264caed0abd8d29fd8978c470a3ff855a77ff7e925540b81a8c5"
-    sha256 cellar: :any, tahoe: "57b5631b2d70fe8e7d62f3d46ee27791681f949b99c511475b25f3ff53f20996"
+    manifest_sha256 "61466ea295c400a4b6d848dea735f863b6a524fb5372eb71f74e2df573b41849"
+    sha256 cellar: :any, tahoe: "6ed80fc3e2627e8ba9a0831d0ab50983b3fbc170135e44e1b310577117b2586f"
   end
 
   # 上游包是 thin x86_64 Mach-O，otool 只引用系统库 / Swift 运行时，
