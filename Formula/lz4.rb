@@ -1,10 +1,10 @@
 class Lz4 < Formula
   desc "Extremely Fast Compression algorithm"
   homepage "https://lz4.github.io/lz4/"
-  url "https://github.com/lz4/lz4/archive/refs/tags/v1.11.1.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/lz4-1.11.1.tar.gz"
-  mirror "http://fresh-center.net/linux/misc/legacy/lz4-1.11.1.tar.gz"
-  sha256 "683fed08a844ad012196381e40badf80c0bbe4962959761416d41c9e67d77ec7"
+  url "https://github.com/lz4/lz4/archive/refs/tags/v1.12.0.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/lz4-1.12.0.tar.gz"
+  mirror "http://fresh-center.net/linux/misc/legacy/lz4-1.12.0.tar.gz"
+  sha256 "90da509d3f0e5d4c6457ab1046a32c986a8e0785ab899086df1cffbcc2220954"
   license "BSD-2-Clause"
   compatibility_version 1
 
@@ -17,8 +17,8 @@ class Lz4 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "70db0a222fb6452dc49646283f6ec6817f978cb90f578d3a50e8070849a44ab6"
-    sha256 cellar: :any, tahoe: "f29f886bd9643805099c81693a611547aa9764e8a72d18bb7b22bb84994b9745"
+    manifest_sha256 "d4e6ef7d5a70fa5bfd59d867bee879975234464e37bf6c2e603889c12d6a022e"
+    sha256 cellar: :any, tahoe: "9138e33f4e12dba066e1fe06d4ce9413e0ba994b9875ccf30f3616697c979224"
   end
 
   depends_on "bemly/tahoe/cmake" => :build
