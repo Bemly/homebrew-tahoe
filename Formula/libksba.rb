@@ -1,8 +1,8 @@
 class Libksba < Formula
   desc "X.509 and CMS library"
   homepage "https://www.gnupg.org/related_software/libksba/"
-  url "https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.2.tar.bz2"
-  sha256 "c7e7cf0fa8c556bcd80758bf2dc842bc023fd07461ea684789029db4252c1122"
+  url "https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.3.tar.bz2"
+  sha256 "56738cd7b2cf8f614dd3e6da5d54108b94c554d902054426ed479b92986c7217"
   license any_of: ["LGPL-3.0-or-later", "GPL-2.0-or-later"]
   compatibility_version 1
 
@@ -13,8 +13,8 @@ class Libksba < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "ec99be54bb9975030070bd70f08aa970039443d6ad094c36e82a484da0cb992c"
-    sha256 cellar: :any, tahoe: "c9da99481d20688348de1b67f08908e235847ea8f1ac7d859eafff5984437424"
+    manifest_sha256 "1ee3ab0f3485431531b06206c136c81c6677717c9c2be3a5b0c4eff52a87914e"
+    sha256 cellar: :any, tahoe: "713ab2488e86ff0904f19e7a2e5ffcc25393a8f7338b2893318f1af8b7d07983"
   end
 
   depends_on arch: :x86_64
