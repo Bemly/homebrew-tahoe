@@ -4,16 +4,16 @@ class LibimobiledeviceGlue < Formula
   # 代编译模式：上游只发源码，CI 现编出瓶；生态扇入 3（libimobiledevice/
   # libirecovery/libusbmuxd，全是 idevice 系），无枢纽依赖方，故自瓶。
   # 依赖本 tap 全名叶子（libplist），枢纽留 core 裸名（本包无枢纽依赖）。
-  url "https://github.com/libimobiledevice/libimobiledevice-glue/releases/download/1.3.3/libimobiledevice-glue-1.3.3.tar.bz2"
-  sha256 "920ce01382a32695f49b23292b4979a03f0afd16c58e8755d8b7f41804acc1a9"
+  url "https://github.com/libimobiledevice/libimobiledevice-glue/releases/download/1.4.0/libimobiledevice-glue-1.4.0.tar.bz2"
+  sha256 "45904c8efa24e94f2dec1a13bb157daf894c76719d791b9ec12767eb1487a23b"
   license "LGPL-2.1-or-later"
   compatibility_version 1
   head "https://github.com/libimobiledevice/libimobiledevice-glue.git", branch: "master"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "8a1e49e3aa386d45e06245e2a42b0da43d045be580231f0edc0357e8dcab748c"
-    sha256 cellar: :any, tahoe: "34d863624108ac7af973f0c3c7d16adf44ac504fa4bab1a58fd735ae0d0b9973"
+    manifest_sha256 "c0ffbec0390b5fe0fd620a86fcc4aa5aaa0baacd24be14be6bfd1a5653806acd"
+    sha256 cellar: :any, tahoe: "94e4c0d83dac04b866588ed1dc4406adf5ed0b0121d2db577d7c63c6d1af48da"
   end
 
   # 本 tap 只收录 Intel(x86_64) + macOS 26(Tahoe) 及以上可用的二进制。
