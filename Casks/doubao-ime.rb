@@ -1,13 +1,13 @@
 cask "doubao-ime" do
-  version "1.2.1"
-  sha256 "69226315ee717d6074df5ac2891ad866e392d9608a22f451b608baedb3c189f5"
+  version "1.2.2"
+  sha256 "0352ba166a9f188a1823556b14e1138507075352512d10f4677ec4da34f7027a"
 
   # 镜像到本仓 Release（上游 CDN 链接带构建号、每次部署都变，直接引用不稳；
   # 由 watcher 检测新版本后下载并上传到此，URL 即指向 Release 资产）。
   # 外层安装器文件名含构建号（DoubaoImeInstaller_v90703_release.zip），每次部署都变——
   # 文件名部分由 watcher 在每次更新时整条改写（镜像流）；tag 段用 #{version} 插值
   # 过 audit 的 unversioned 检查（AGENTS.md §11.5 同例），watcher 写回字面后需手动改回插值。
-  url "https://github.com/Bemly/homebrew-tahoe/releases/download/doubao-ime-1.2.1/DoubaoImeInstaller_v1020102_release_20261223_173313_9baf16f6.zip"
+  url "https://github.com/Bemly/homebrew-tahoe/releases/download/doubao-ime-1.2.2/DoubaoImeInstaller_v1020202_release_20261229_171925_a86960e4.zip"
   name "Doubao IME"
   desc "Doubao AI input method"
   homepage "https://shurufa.doubao.com/"
