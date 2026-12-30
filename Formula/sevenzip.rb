@@ -1,16 +1,16 @@
 class Sevenzip < Formula
   desc "7-Zip is a file archiver with a high compression ratio"
   homepage "https://www.7-zip.org/"
-  version "26.06"
-  sha256 "3af68b124052da7fc2a246c96b0bea6a68bfee389baa788f4cead1a133445586"
+  version "26.07"
+  sha256 "83490a0d33191e104116c885673b9f1174e78884e70d981dbdc513e027dac359"
   license all_of: ["LGPL-2.1-or-later", "BSD-3-Clause"]
 
   url "https://github.com/ip7z/7zip/releases/download/#{version}/7z#{version.to_s.delete(".")}-mac-x64.tar.xz"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "338aff4d774d061d13ccc5e0cd1ad0677702613013bb5d736c4aedd642d4b270"
-    sha256 cellar: :any_skip_relocation, tahoe: "2190ef8638d74cd14abe1980e936f71094b6a06d2f3d4073a88ef134196d34f5"
+    manifest_sha256 "e6fa6d805e9ce5badabd449e0e3ceca31dfd86b98a1a36e4f37a6ab8e468f6a3"
+    sha256 cellar: :any_skip_relocation, tahoe: "8cd8c1b8c531d1a91fdee632b750b57a90df3c9f5c4090f748e166c898f17e3e"
   end
 
   depends_on arch: :x86_64
