@@ -3,14 +3,14 @@ class DeepseekHarness < Formula
   homepage "https://github.com/deepseek-ai/deepseek-harness"
   # 上游 npm 包直引；包内是纯 JS（lib/bin.js，shebang node），无架构之分，
   # 跑在本 tap 的 node 上（同 cmd.rb 的 npm 路线）。
-  url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.0-rc.1.tgz"
-  sha256 "eaf28241648509bf3ad284941bfa80487603cc80f654664f317a8c3d11ead6ce"
+  url "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.0-rc.2.tgz"
+  sha256 "133eac8e5a8d5b85da6c9d8f1c1197d0d6390f3837a6c80b3d9fc2ed28e66c07"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "b2dfb4c1a6cea971225c77cbf6fea3ff5cd359d57a95e7fde72125d89be60de7"
-    sha256 cellar: :any, tahoe: "dfc12766c3b5a703d2a7973c2e32fbe3530632771bf95067588f283fe7907876"
+    manifest_sha256 "da2cb741da1cdaf9d36f60476660f2f86fcf050938c1af92773b832043db8db3"
+    sha256 cellar: :any, tahoe: "51a857b91c2b5d65709462138a749e042d79e83d509808e1fec1dab39b9d719d"
   end
 
   depends_on arch: :x86_64
