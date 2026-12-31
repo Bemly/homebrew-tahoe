@@ -2,14 +2,14 @@ class Fastfetch < Formula
   desc "Neofetch-like system info tool (Intel x86_64 for macOS Tahoe)"
   homepage "https://github.com/fastfetch-cli/fastfetch"
   # 版本号由 brew 从 URL 扫描得出，不重复声明 version（否则 audit 判为冗余）
-  url "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.1/fastfetch-macos-universal.tar.gz"
-  sha256 "3719dd5eae0867bae61a088496ca35a3acc6bf7a798e5f692399fc6ee5443368"
+  url "https://github.com/fastfetch-cli/fastfetch/releases/download/2.74.0/fastfetch-macos-universal.tar.gz"
+  sha256 "49612f06b81da8c01b3e4cd96db1cd3060a13f22ebd79d4ed1af4843a4f45dc0"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "fe97c9eafe7bcfd3d3f44c3e67a1352c7c50683cdf357ec60cd4e2d5967b0705"
-    sha256 cellar: :any_skip_relocation, tahoe: "a8812e5a447c286f8660d132a35b76f64e8d4cbcee5cb204210e21dec471e1e0"
+    manifest_sha256 "1a918731d8a44cc13f501d8ca227491876e0ad85a3d7a5f8153958c0a4f68e14"
+    sha256 cellar: :any_skip_relocation, tahoe: "21d2ca65b4cbd4eaededc642059ae5972a5a0b1069fe1886439684fcc83606f1"
   end
 
   # 上游 2.70.0 起 macOS 只发布 universal 包（x86_64 + arm64 fat binary），
