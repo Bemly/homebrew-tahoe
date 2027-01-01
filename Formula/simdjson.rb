@@ -1,8 +1,8 @@
 class Simdjson < Formula
   desc "SIMD-accelerated C++ JSON parser"
   homepage "https://simdjson.org"
-  url "https://github.com/simdjson/simdjson/archive/refs/tags/v5.6.0.tar.gz"
-  sha256 "c06a2f5a9d06affb1e6025203eb0b3fd7312ff7d69ab0cbd784cf1630a7b5c95"
+  url "https://github.com/simdjson/simdjson/archive/refs/tags/v5.6.1.tar.gz"
+  sha256 "376812f4f80689f085514720f69196fb22a8db839eb64e77c6b8f1e5bd63e742"
   license "Apache-2.0"
   compatibility_version 3
 
@@ -10,8 +10,8 @@ class Simdjson < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "e072f71189976ac8e61917204f32be43fbe0cfaeb06a04814c9fee038783c3d5"
-    sha256 cellar: :any, tahoe: "0c2d94c87f6edcb08f802565b334707d6c506faa217a1a6c955c295d93b95016"
+    manifest_sha256 "aa632de4d9bf71dca17e2d993b712159beab680e3a09c76e9606a2ad2f64c060"
+    sha256 cellar: :any, tahoe: "eaf82ebe219f58e8ccc44a0beb105449e609c41b8c268d1805c0ca0755b5a732"
   end
 
   depends_on "bemly/tahoe/cmake" => :build
