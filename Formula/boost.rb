@@ -1,10 +1,9 @@
 class Boost < Formula
   desc "Collection of portable C++ source libraries"
   homepage "https://www.boost.org/"
-  url "https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz"
-  sha256 "ea7b982002cc9dfbe59b0b217b206f470dc75f3de0bb2973d844118934d82411"
+  url "https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.xz"
+  sha256 "1baff5ff15cf3a36b09711761b2487bab4ad8a32b752419e60ea0c99ee04320f"
   license "BSL-1.0"
-  revision 1
   compatibility_version 2
   head "https://github.com/boostorg/boost.git", branch: "master"
 
@@ -18,8 +17,8 @@ class Boost < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "addcf22d23628788acae1d6555bfe501151f146dff7d5b51e96a9ddd1bbd83aa"
-    sha256 cellar: :any, tahoe: "c6d70f7a232930fc20f217a622c4a8cff506c65a770a643c99e3e8eec671f4b6"
+    manifest_sha256 "ce1c8f3ee1766c6f12a484faaa02e979ce71288889658a478a6bd35cc182799d"
+    sha256 cellar: :any, tahoe: "490b4b0e7227c74877221c29e623d746c6b1f153c1987ea8a9af57512a7cec41"
   end
 
 
