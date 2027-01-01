@@ -1,6 +1,6 @@
 cask "qoder" do
-  version "0.6.13"
-  sha256 "21d8121d5d6b10bc20c5f2d1c8ac699c9a04dbd302ea0835ad1afd2f03e0f420"
+  version "0.6.14"
+  sha256 "66ace734903659900855a335e84da2bb7be7a5982d7843a69d6fc3112cfb803e"
 
   # 镜像到本仓 Release（tag qoder-<ver>，资产名沿用上游 basename）：
   # 本 tap 政策是所有 cask 都镜像最新版；url 用 #{version} 插值（版本只在 tag
@@ -16,7 +16,7 @@ cask "qoder" do
   # 注意：core 里的 cask "qoder" 是国际版（qoder.com，装 Qoder.app），本 tap 的
   # 同名 cask 是 Qoder CN（装 Qoder CN.app），二者共用 Caskroom/qoder，先卸一方
   # 再装另一方（同 rustup/chisel 的跨 tap 同名规则）。
-  url "https://github.com/Bemly/homebrew-tahoe/releases/download/qoder-0.6.13/Qoder-CN-mac-x64.dmg"
+  url "https://github.com/Bemly/homebrew-tahoe/releases/download/qoder-0.6.14/Qoder-CN-mac-x64.dmg"
   name "Qoder CN"
   desc "Agentic coding platform (China edition)"
   homepage "https://qoder.cn/"
