@@ -1,10 +1,10 @@
 class Pkgconf < Formula
   desc "Package compiler and linker metadata toolkit"
   homepage "https://github.com/pkgconf/pkgconf"
-  url "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz"
-  mirror "https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.11/pkgconf-3.0.11.tar.xz"
-  mirror "http://fresh-center.net/linux/misc/pkgconf-3.0.11.tar.xz"
-  sha256 "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4"
+  url "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.12.tar.xz"
+  mirror "https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.12/pkgconf-3.0.12.tar.xz"
+  mirror "http://fresh-center.net/linux/misc/pkgconf-3.0.12.tar.xz"
+  sha256 "0f97be8a3e716e5fb8b9269dc66585a5904a51e85086c160d37d4d5f7cd1c2df"
   license "ISC"
   compatibility_version 3
 
@@ -15,8 +15,8 @@ class Pkgconf < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "096be32dd83d3ab5e9465fcb62e9de66513e3b1ec8d5bd442c52c49180313cfe"
-    sha256 tahoe: "1349e45b2a5e0c10e47ce28b58afe1c8303de059a4d7694fd11d5020c9875fae"
+    manifest_sha256 "911a582cff5abadab2804847b5bb74bb3d8d92e17169ee834dee5149fa85ed1d"
+    sha256 tahoe: "0d695dbfe19eb75f86551abbfa7c6268c83707c5658c4fc518b601ef425ae58f"
   end
 
 
