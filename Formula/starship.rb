@@ -1,14 +1,14 @@
 class Starship < Formula
   desc "Cross-shell prompt for astronauts"
   homepage "https://starship.rs/"
-  url "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-apple-darwin.tar.gz"
-  sha256 "d889ede64e6adfc030c3c096ba876f36ac2f9ccbf65e77a97541720ebb300f7e"
+  url "https://github.com/starship/starship/releases/download/v1.28.2/starship-x86_64-apple-darwin.tar.gz"
+  sha256 "00723cdcff66d3c1ac6328848b7a1b56c2a6efbfc4adae9878a1425c9dac6709"
   license "ISC"
 
   bottle do
     root_url "https://ghcr.io/v2/bemly/tahoe"
-    manifest_sha256 "0df2b40d61c29542cb94e51a707c33edfeedb326e5e00180c0c50c6f4a85c759"
-    sha256 cellar: :any_skip_relocation, tahoe: "d42b9ddf950e7703924d7a7606dd14ee83530c1f037491440f13d2b5bc8ac40b"
+    manifest_sha256 "24f7f5856ed41d3268017a0b5d63679a159cb1974db0cacd85a51c7a73ceed89"
+    sha256 cellar: :any_skip_relocation, tahoe: "ee70f7f85873f22a5ed136f0d2e8210fc61af049923ddbf45d32720c7a4d2050"
   end
 
   depends_on arch: :x86_64
